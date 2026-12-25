@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champion Ice Hockey - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Champion Ice Hockey">
+  <p class="claim">Hockey sobre hielo, tres contra tres. Aqu&iacute; est&aacute; la pista entera, <b>desde d&oacute;nde entra un tiro y desde d&oacute;nde no entra nunca</b>, y c&oacute;mo juega el ordenador en cada nivel. Y su secreto: <b>deja apretados los dos botones</b> y no volver&aacute; a tirar ni a pasar. Adem&aacute;s, <b>un &aacute;rbitro que no sale</b> y un letrero en japon&eacute;s que se qued&oacute; dentro.</p>
+  <p class="ficha">Sega - <b>(c) 1986</b> - editado por <b>Pony Canyon</b> - <b>32 KB</b> - <b>MSX</b> - Volcado <b>ebb46dd4...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro. Los partidos est&aacute;n jugados solo con las teclas.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="EL-GOL.html">El gol</a><a href="EL-ORDENADOR.html">El ordenador</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>844</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>50,9 %</b><span>del listado comentado</span></div><div class="cifra"><b>14.449</b><span>bytes de código</span></div><div class="cifra"><b>18.319</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: los mandos, el disco, los choques y las reglas.</li><li><a href="EL-GOL.html">El gol</a>: desde d&oacute;nde entra un tiro, y c&oacute;mo usar al portero.</li><li><a href="EL-ORDENADOR.html">El ordenador</a>: c&oacute;mo juega en cada uno de los tres niveles.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: la pista, los jugadores, los porteros y los finales.</li><li><a href="EL-SONIDO.html">El sonido</a>: las cinco m&uacute;sicas y los efectos, en MP3.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: todos, traducidos.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: los dos botones, la m&aacute;quina que se deja la R, el &aacute;rbitro oculto y los fallos.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, las cifras y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Sega, y la imagen del cartucho no se distribuye.</p></footer>

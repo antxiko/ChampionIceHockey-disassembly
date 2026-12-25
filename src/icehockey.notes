@@ -1,0 +1,4607 @@
+# Notas del listado de Champion Ice Hockey. L nombre, C comentario, B cabecera, D datos, F ancho de fila.
+B 0x4000 =====  Cabecera del cartucho y arranque  =====
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB" e INIT en 0x4010
+L 0x4010 arranque    INIT: pila, gancho de la interrupcion, variables y la ranura de la pagina 2
+C 0x4010 sin interrupciones hasta tenerlo todo puesto
+C 0x4011 la pila, justo encima de las variables
+C 0x4014 la BIOS atiende la interrupcion en 0x0038
+C 0x4016 un JP...
+C 0x4018 ...en H.KEYI, que la BIOS llama en cada interrupcion
+C 0x401B a donde salta: la rutina 0x41C4
+C 0x4021 las variables, de 0xE000 a 0xE400
+C 0x402A L vale 0: pone el primer cero y ldir lo repite
+C 0x402B todos iguales
+C 0x402D en que ranura esta la pagina 1, que es donde corre el cartucho
+C 0x4032 los dos bits de la pagina 1
+C 0x4037 EXPTBL: esta expandida esa ranura?
+C 0x403B con la marca de expandida
+C 0x4041 cuatro mas alla, en SLTTBL, las subranuras de esa ranura
+C 0x4042 la de la pagina 3
+C 0x4044 el numero de ranura completo para ENASLT
+C 0x4045 la pagina 2: ahi esta la otra mitad del cartucho
+C 0x4048 y desde aqui se ven los 32 KB
+L 0x404B vuelve_al_titulo    Se vuelve aqui al acabar el partido y su pantalla final
+C 0x404B los registros, la VRAM a cero y los graficos del titulo
+C 0x404E las cinco voces y los tres volumenes
+C 0x4051 en blanco
+C 0x4056 fuera sprites y fichas
+C 0x4059 pantalla encendida
+C 0x405C logotipo, titulo, nivel y demostracion: solo vuelve cuando alguien elige jugar
+C 0x4060 el primer saque, en el centro
+C 0x4063 los goles de los dos a cero
+C 0x4066 los goles del 1
+B 0x4069 =====  El partido  =====
+L 0x4069 empieza_periodo    Veinte minutos en el reloj y saque
+C 0x4069 20:00, parado
+C 0x406C la musica de empezar el periodo
+C 0x406E el sonido pedido
+L 0x4071 saque    Se vuelve aqui en cada saque: gol, icing, disco parado y periodo nuevo
+C 0x4071 se apaga la pantalla mientras se monta
+C 0x4074 las fichas a cero, los sprites fuera y los porteros sin sitio
+C 0x4077 los dos porteros en su sitio
+C 0x407A la pista y el marcador
+C 0x407F los seis jugadores en su sitio, segun donde se saca
+C 0x4082 nadie espera un pase
+C 0x4084 quien espera el pase
+C 0x4087 de cada equipo se lleva al primero
+C 0x408A a quien se lleva del 1
+C 0x408D y las ordenes de los que no se llevan
+C 0x4090 el estado de los seis: su numero, del 1 al 6
+C 0x4093 6 veces
+L 0x409A numera_jugador    Los seis, cada uno con su rutina de aparecer
+C 0x409F la ceremonia del saque: el arbitro y el disco
+C 0x40A2 las marcas del reloj
+C 0x40A5 el reloj echa a andar
+B 0x40A7 -----  La vuelta del partido: un cuadro  -----
+L 0x40A7 vuelta_del_partido    Un cuadro del partido
+C 0x40A7 saca a los que han entrado en la vista
+C 0x40AA si ha cambiado quien lleva el disco, reparte ordenes otra vez
+C 0x40AD la ficha del primer jugador
+C 0x40B1 los sprites del primero
+C 0x40B6 empezando por el 0
+L 0x40B9 un_jugador    Las siete fichas: seis jugadores y el disco
+C 0x40B9 lo suyo: ordenes, velocidad, choques
+C 0x40BC su animacion
+C 0x40BF y su paso en la pantalla
+C 0x40C2 sus sprites
+C 0x40C7 la ficha siguiente
+C 0x40CC que ficha se mira, de 0 a 6
+C 0x40D0 que ficha se mira, de 0 a 6
+C 0x40D3 siete: el disco es la ultima
+C 0x40D5 falta alguno
+C 0x40D7 choques entre jugadores
+C 0x40DA a quien se lleva y a donde se apunta
+C 0x40DD la camara sigue al disco
+C 0x40E0 los porteros
+C 0x40E3 los de fuera de la vista vuelven hacia ella
+C 0x40E6 de quien es el disco
+C 0x40E9 STOP para el juego
+C 0x40EC espera a la interrupcion
+C 0x40EF gol, icing o disco parado?
+C 0x40F4 nada: mira el reloj
+C 0x40F6 las marcas del reloj
+C 0x40F9 el reloj se para
+C 0x40FC lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x40FF la camara, quieta
+C 0x4103 bits 0 y 1: gol, y de quien
+C 0x4105 gol
+C 0x4107 bit 7: el portero ha parado el disco
+C 0x4109 parada: saque sin letrero
+C 0x410B lo que queda es icing
+L 0x410D ha_sido_gol    Un gol: marcador, bocina, letrero y publico
+C 0x410D un gol
+C 0x410F bit 0 de B: a que marcador
+C 0x4112 las cinco voces y los tres volumenes
+C 0x4115 la bocina del gol
+C 0x4117 el sonido pedido
+C 0x411A que la interrupcion no toque la VRAM a la vez
+C 0x411B " GOAL "
+C 0x4120 ya puede
+C 0x4121 dos veces 65.535 vueltas
+C 0x4124 el publico
+C 0x4126 el sonido pedido
+C 0x412B el publico se pone a saltar
+L 0x4130 ha_sido_icing    Icing: silbato y letrero
+C 0x4130 las cinco voces y los tres volumenes
+C 0x4133 el silbato
+C 0x4135 el sonido pedido
+C 0x4138 que la interrupcion no toque la VRAM a la vez
+C 0x4139 " ICING "
+L 0x413E pausa_del_silbato    256 cuadros antes de sacar
+C 0x4141 los cuadros que lleva esta pantalla
+L 0x4144 pausa_vuelta    Mientras, el publico se mueve si ha sido gol
+C 0x4144 pide el cuadro y espera a que lo sirvan
+C 0x4147 que la interrupcion no toque la VRAM a la vez
+C 0x4148 los dos dibujos del publico
+C 0x414B ya puede
+C 0x414C los cuadros que lleva esta pantalla
+C 0x414F 256 cuadros
+C 0x4155 todavia no
+C 0x4158 el publico se sienta
+C 0x415B no hay icing pendiente
+C 0x415E la musica del partido
+C 0x4160 el sonido pedido
+C 0x4163 y saque
+L 0x4166 mira_el_reloj    Se ha acabado el periodo?
+C 0x4166 las marcas del reloj
+C 0x4169 lo pone el reloj al llegar a cero
+C 0x416B sigue el partido
+C 0x416F las marcas de la camara, de lado
+C 0x4172 el fin del periodo
+C 0x4174 el sonido pedido
+C 0x4177 dos veces 65.535 vueltas
+C 0x417A dos veces 65.535 vueltas
+C 0x417D el periodo, de 0 a 2
+C 0x4180 el periodo siguiente
+C 0x4181 hay tres; los letreros del cuarto y del quinto no salen nunca
+C 0x4183 falta algun periodo: descanso
+C 0x4185 que la interrupcion no toque la VRAM a la vez
+C 0x4186 la pista y el marcador
+C 0x418B ya puede
+C 0x418C quien gana y, si toca, el premio
+C 0x418F guarda lo que ha de sobrevivir: jugadores y nivel...
+C 0x4193 el nivel, de 0 a 2
+C 0x4198 ...y los goles
+C 0x419C y borra las variables, tambien las de sonido
+C 0x41A5 a cero
+C 0x41A6 todos iguales
+C 0x41A9 los goles del 1
+C 0x41AE cuantos juegan: 0, uno; 2, dos
+C 0x41B2 el nivel, de 0 a 2
+C 0x41B5 al logotipo de SEGA
+L 0x41B8 descanso    La maquina de pulir el hielo anuncia el periodo que viene
+C 0x41B9 cruza la pantalla dejando las letras a su paso y vuelve borrandolas
+C 0x41BC ya puede
+C 0x41BE el periodo nuevo
+C 0x41C1 otra vez veinte minutos
+B 0x41C4 =====  La interrupcion: pantalla, mandos, reloj y sonido  =====
+L 0x41C4 interrupcion    La llama H.KEYI en cada cuadro
+C 0x41C4 el VDP no pide mas interrupciones hasta acabar esta
+C 0x41C7 los dos juegos de registros a salvo
+C 0x41C9 la ficha de ahora, a salvo
+C 0x41CB y sus sprites
+C 0x41CD lee el estado del VDP, que baja su aviso
+C 0x41D0 la tecla STOP
+C 0x41D3 la pausa
+C 0x41D6 en pausa no se hace nada
+C 0x41D7 avisa al que espera y el VDP vuelve a pedir interrupciones
+C 0x41DA la peticion de cuadro
+C 0x41DE la partida no ha acabado su cuadro: solo suena
+C 0x41E1 la cuenta de cuadros
+C 0x41E4 un cuadro si y otro no...
+C 0x41E8 ...los sprites en su orden...
+L 0x41ED sprites_al_reves    ...o al reves, para repartir el parpadeo de los cuatro por linea
+C 0x41ED los mismos, del ultimo al primero
+L 0x41F0 marcador_y_fondo    El reloj y, si la vista se ha movido, el fondo
+C 0x41F0 trece cuadros por segundo
+C 0x41F3 las marcas de la camara, de lado
+C 0x41F6 bits 6 y 7: hay que pintar el fondo
+C 0x41FA la vista de la pista
+C 0x41FF los porteros van pintados encima
+C 0x4204 que ficha se mira, de 0 a 6
+L 0x4207 un_portero_pintado    Los dos
+C 0x4207 un portero
+C 0x420C cada portero, 8 bytes
+C 0x4213 que ficha se mira, de 0 a 6
+C 0x4217 que ficha se mira, de 0 a 6
+C 0x421E las marcas de la camara, de lado
+C 0x4221 ya esta pintado
+C 0x4223 las marcas de la camara, de lado
+L 0x4226 lee_los_mandos    Marcador de goles, mandos y cuentas
+C 0x4226 los goles
+C 0x422B L, el jugador 1
+C 0x422E lo de antes, para ver solo lo recien apretado
+C 0x4231 el del 1 en el cuadro de antes
+C 0x4234 botones y teclas de los menus
+C 0x4237 los del cuadro de antes
+C 0x423D el mando del 1
+C 0x4240 el mando del 2
+C 0x4243 lo de antes del 2
+C 0x4246 cuatro direcciones y dos botones
+C 0x4249 el mando del 2
+C 0x424F alguien del 2 ha apretado un boton o la tecla 2?
+C 0x4253 bit 7: el 2
+L 0x4255 mira_al_uno    Lo mismo del 1
+C 0x4256 boton o tecla 1
+C 0x425A bit 6: el 1
+L 0x425E apunta_teclas    La marca comun de los dos, para los menus
+C 0x4262 botones y teclas de los menus
+C 0x4265 la cuenta de cuadros
+C 0x4269 la cuenta de cuadros
+C 0x426C los cuadros que lleva esta pantalla
+C 0x4270 los cuadros que lleva esta pantalla
+C 0x4273 la ficha del primer jugador
+C 0x427A las ocho fichas
+L 0x427C cuenta_animacion    Al que esta en pantalla y se mueve le corre la animacion
+C 0x427C en pantalla?
+C 0x4282 animandose?
+C 0x4288 los cuadros que lleva este dibujo
+L 0x428B siguiente_cuenta    La ficha siguiente
+C 0x4290 cuadro servido
+L 0x4293 solo_sonido    El sonido corre siempre, aunque la partida se retrase
+C 0x4293 en cada cuadro
+L 0x4296 sale_de_la_interrupcion    Avisa al que espera y el VDP vuelve a pedir interrupciones
+C 0x4298 el aviso de cuadro hecho
+C 0x42A1 registro 1 = E2
+B 0x42A6 =====  Los saques  =====
+L 0x42A6 coloca_jugadores    Columna y fila de los seis, segun donde se saca y el periodo
+C 0x42A6 donde se saca
+C 0x42AC por 2
+C 0x42AD ocho sitios, uno por marca del saque
+C 0x42B5 el periodo, de 0 a 2
+C 0x42B8 el segundo periodo? van con los campos cambiados
+C 0x42BC en el segundo periodo van cambiados de campo: 12 bytes mas alla
+L 0x42C0 a_las_fichas    Seis parejas
+C 0x42C0 la ficha del primer jugador
+C 0x42C7 6 veces
+L 0x42C9 coloca_uno    Columna y fila
+C 0x42CA su columna en la pista
+C 0x42CF su fila en la pista
+D 0x42D8 0x42E8 donde_se_saca  Ocho direcciones; solo se piden la 0 (centro) y las impares (las cuatro esquinas)
+F 0x42D8 w8
+D 0x42E8 0x4360 sitios_del_saque  Cinco saques; en cada uno, seis parejas (columna, fila) para los periodos primero y tercero, y otras seis para el segundo
+F 0x42E8 12
+B 0x4360 =====  El publico celebra el gol  =====
+L 0x4360 publico_salta    Cada 64 cuadros cambia el dibujo de la grada
+C 0x4360 el publico: bit 7, salta
+C 0x4363 bit 7: hay fiesta
+C 0x4366 una menos
+C 0x4368 cuando los seis bits de abajo llegan a cero
+C 0x436B la columna de la camara
+C 0x436E la vista en la mitad izquierda o en la derecha?
+C 0x4370 la grada que se ve
+C 0x4372 bit 6: cual de los dos dibujos toca
+C 0x4376 vuelve a contar 64
+C 0x4378 treinta caracteres, del 92 al AF, en los tres tercios
+L 0x437B grada_derecha_b    El otro dibujo, a la derecha
+C 0x437D las dos mitades cambiadas
+L 0x4380 grada_izquierda_mira    La de la porteria izquierda
+C 0x4386 del B4 al D1
+L 0x4389 grada_izquierda_b    El otro dibujo, a la izquierda
+C 0x438B lo mismo a la izquierda
+L 0x438E pinta_grada_derecha    Treinta caracteres, del 92 al AF, en los tres tercios
+C 0x438E sus dibujos
+C 0x4391 dibujos del tercio 1, desde el 92
+C 0x4394 treinta caracteres de 8 bytes
+C 0x4397 a_vram sin perder HL ni BC
+C 0x439A dibujos del tercio 2, desde el 92
+C 0x439D a_vram sin perder HL ni BC
+C 0x43A0 dibujos del tercio 3, desde el 92
+C 0x43A3 a_vram sin perder HL ni BC
+C 0x43A6 y sus colores
+C 0x43A9 colores del tercio 1, desde el 92
+C 0x43AC a_vram sin perder HL ni BC
+C 0x43AF colores del tercio 2, desde el 92
+C 0x43B2 a_vram sin perder HL ni BC
+C 0x43B5 Sus colores
+C 0x43B8 colores del tercio 3, desde el 92
+L 0x43BE pinta_grada_izquierda    Del B4 al D1
+C 0x43BE Lo mismo para la grada izquierda
+C 0x43C1 dibujos del tercio 1, desde el B4
+C 0x43C7 a_vram sin perder HL ni BC
+C 0x43CA dibujos del tercio 2, desde el B4
+C 0x43CD a_vram sin perder HL ni BC
+C 0x43D0 dibujos del tercio 3, desde el B4
+C 0x43D3 a_vram sin perder HL ni BC
+C 0x43D6 Sus colores
+C 0x43D9 colores del tercio 1, desde el B4
+C 0x43DC a_vram sin perder HL ni BC
+C 0x43DF colores del tercio 2, desde el B4
+C 0x43E2 a_vram sin perder HL ni BC
+C 0x43E5 colores del tercio 3, desde el B4
+L 0x43EB pinta_grada_derecha_b    Las dos mitades cambiadas: la primera donde estaba la segunda
+C 0x43EB Treinta dibujos
+C 0x43EE dibujos del tercio 1, desde el A1
+C 0x43F1 media grada: quince caracteres
+C 0x43F4 a_vram sin perder HL ni BC
+C 0x43FA dibujos del tercio 1, desde el 92
+C 0x43FD a_vram sin perder HL ni BC
+C 0x4400 Treinta dibujos
+C 0x4403 dibujos del tercio 2, desde el A1
+C 0x4406 a_vram sin perder HL ni BC
+C 0x440C dibujos del tercio 2, desde el 92
+C 0x440F a_vram sin perder HL ni BC
+C 0x4412 Treinta dibujos
+C 0x4415 dibujos del tercio 3, desde el A1
+C 0x4418 a_vram sin perder HL ni BC
+C 0x441E dibujos del tercio 3, desde el 92
+C 0x4421 a_vram sin perder HL ni BC
+C 0x4424 Sus colores
+C 0x4427 colores del tercio 1, desde el A1
+C 0x442A a_vram sin perder HL ni BC
+C 0x4430 colores del tercio 1, desde el 92
+C 0x4433 a_vram sin perder HL ni BC
+C 0x4436 Sus colores
+C 0x4439 colores del tercio 2, desde el A1
+C 0x443C a_vram sin perder HL ni BC
+C 0x4442 colores del tercio 2, desde el 92
+C 0x4445 a_vram sin perder HL ni BC
+C 0x4448 Sus colores
+C 0x444B colores del tercio 3, desde el A1
+C 0x444E a_vram sin perder HL ni BC
+C 0x4454 colores del tercio 3, desde el 92
+L 0x445A pinta_grada_izquierda_b    Lo mismo a la izquierda
+C 0x445A Lo mismo para la grada izquierda
+C 0x445D dibujos del tercio 1, desde el C3
+C 0x4463 a_vram sin perder HL ni BC
+C 0x4469 dibujos del tercio 1, desde el B4
+C 0x446C a_vram sin perder HL ni BC
+C 0x446F Lo mismo para la grada izquierda
+C 0x4472 dibujos del tercio 2, desde el C3
+C 0x4475 a_vram sin perder HL ni BC
+C 0x447B dibujos del tercio 2, desde el B4
+C 0x447E a_vram sin perder HL ni BC
+C 0x4481 Lo mismo para la grada izquierda
+C 0x4484 dibujos del tercio 3, desde el C3
+C 0x4487 a_vram sin perder HL ni BC
+C 0x448D dibujos del tercio 3, desde el B4
+C 0x4490 a_vram sin perder HL ni BC
+C 0x4493 Sus colores
+C 0x4496 colores del tercio 1, desde el C3
+C 0x4499 a_vram sin perder HL ni BC
+C 0x449F colores del tercio 1, desde el B4
+C 0x44A2 a_vram sin perder HL ni BC
+C 0x44A5 Sus colores
+C 0x44A8 colores del tercio 2, desde el C3
+C 0x44AB a_vram sin perder HL ni BC
+C 0x44B1 colores del tercio 2, desde el B4
+C 0x44B4 a_vram sin perder HL ni BC
+C 0x44B7 Sus colores
+C 0x44BA colores del tercio 3, desde el C3
+C 0x44BD a_vram sin perder HL ni BC
+C 0x44C3 colores del tercio 3, desde el B4
+D 0x44C9 0x45B9 grada_derecha  Treinta dibujos: quince de una postura y quince de la otra
+F 0x44C9 8
+D 0x45B9 0x46A9 grada_izquierda  Lo mismo para la grada izquierda
+F 0x45B9 8
+D 0x46A9 0x4799 color_grada_derecha  Sus colores
+F 0x46A9 8
+D 0x4799 0x4889 color_grada_izquierda  Sus colores
+F 0x4799 8
+L 0x4889 copia_y_guarda    a_vram sin perder HL ni BC
+B 0x4891 =====  Quien entra y quien sale de la vista  =====
+L 0x4891 entran_en_la_vista    Los que estan fuera y caen dentro de la pantalla
+C 0x4891 la ficha del primer jugador
+C 0x4895 los siete, con el disco
+L 0x4897 mira_si_entra    Uno
+C 0x4897 que rutina le toca
+C 0x489A 0: esta fuera
+C 0x489D la esquina de la vista
+C 0x48A0 su columna en la pista
+C 0x48A5 a la izquierda de la vista
+C 0x48A7 31 columnas
+C 0x48AB su fila en la pista
+C 0x48B0 por encima
+C 0x48B2 la fila 1
+C 0x48B6 21 filas
+C 0x48BA su numero, del 1 al 7: con ese estado aparece solo
+C 0x48BE que rutina le toca
+L 0x48C1 siguiente_que_entra    Las siete fichas
+C 0x48C1 la ficha siguiente
+C 0x48C8 el equipo 1
+C 0x48CC si no queda ninguno de los tres en la pantalla
+C 0x48CF y el 2, tres fichas mas alla
+L 0x48D4 equipo_fuera    Si no queda ninguno de los tres en la pantalla
+C 0x48D4 en pantalla?
+C 0x48E3 el primero vuelve una casilla en cada cuadro
+C 0x48E6 y las ordenes se reparten otra vez
+C 0x48E9 a quien se llevaba del 1
+B 0x48ED =====  De quien es el disco  =====
+L 0x48ED de_quien_es    Bit 0: lo lleva alguien; bit 1: del equipo 2
+C 0x48ED de quien es el disco
+C 0x48F1 de quien era
+C 0x48F4 el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x48F7 el bit 7 del disco dice si lo lleva alguien
+C 0x48FD quien lleva el disco
+C 0x4900 los tres ultimos son del equipo 2
+L 0x4908 es_del_dos    Del 2
+L 0x490A nadie_espera    Se acabo la espera del pase
+C 0x490A sin tiempo pendiente
+C 0x490D lo que le falta al pase para llegar
+L 0x4910 suelta_al_que_espera    Quien esperaba el pase puede moverse
+C 0x4912 quien espera el pase
+L 0x4916 suelto    El disco va solo
+C 0x491A lo que le falta al pase para llegar
+C 0x4921 uno menos
+C 0x4922 lo que le falta al pase para llegar
+B 0x4926 =====  El final  =====
+L 0x4926 fin_del_partido    GAME OVER, el ganador y el premio
+C 0x4926 los sprites, a la fila 0
+C 0x492F a cero
+C 0x4931 todos iguales
+C 0x4934 las marcas de la camara, de lado
+C 0x4937 que la interrupcion no toque la VRAM a la vez
+C 0x4938 quien ha ganado
+C 0x493D " GAME OVER "
+C 0x4942 cuantos juegan: 0, uno; 2, dos
+C 0x4946 con dos jugadores no hay premio
+C 0x4948 los goles del 2
+C 0x494C los goles del 1
+C 0x494F goles del jugador menos goles del ordenador
+C 0x4950 pierde
+C 0x4952 en decimal
+C 0x4953 cinco o mas de diferencia
+C 0x4957 el premio
+L 0x495C final_puesto    La musica del final
+C 0x495C ya puede
+C 0x495D la musica del final
+C 0x495F el sonido pedido
+C 0x4965 los cuadros que lleva esta pantalla
+L 0x4968 espera_final    258 cuadros
+C 0x4968 pide el cuadro y espera a que lo sirvan
+C 0x496B los cuadros que lleva esta pantalla
+C 0x496E 258
+B 0x4977 =====  La ceremonia del saque  =====
+L 0x4977 ceremonia    Jugadores a sus puestos, el arbitro estira el brazo y aparece el disco
+C 0x4977 la ficha del primer jugador
+C 0x497B los sprites del primero
+C 0x4980 que ficha se mira, de 0 a 6
+L 0x4983 pon_a_cada_uno    Los siete
+C 0x4986 pasa al dibujo siguiente cuando toca
+C 0x4989 suma la velocidad a la posicion, con fraccion
+C 0x498C sus sprites
+C 0x4991 la ficha siguiente
+C 0x4996 que ficha se mira, de 0 a 6
+C 0x499A que ficha se mira, de 0 a 6
+C 0x49A1 se enciende la pantalla
+C 0x49A4 pide el cuadro y espera a que lo sirvan
+C 0x49A7 el arbitro, quieto
+C 0x49AA el arbitro, con el brazo estirado
+C 0x49AF la vista, otra vez entera: borra al arbitro
+C 0x49B4 la cuenta de cuadros
+C 0x49B7 solo el que se ve
+C 0x49BA pide el cuadro y espera a que lo sirvan
+C 0x49BD la ficha del quinto...
+C 0x49C1 ...mas 50: el estado 7 del disco, que aparece en el cuadro siguiente
+D 0x49C6 0x49DE arbitro  Cuatro dibujos del arbitro, dos de ancho por tres de alto: visto desde arriba. En el centro (con el trozo de linea roja) y en las esquinas; quieto y con el brazo estirado
+F 0x49C6 2
+L 0x49DE pinta_arbitro    Tres filas de dos caracteres, donde diga la marca del saque
+C 0x49E0 donde se saca
+C 0x49E3 por 2
+C 0x49E7 donde, segun el saque
+C 0x49EE tres filas
+L 0x49F2 fila_del_arbitro    Una fila
+C 0x49F6 que la interrupcion no toque la VRAM a la vez
+C 0x49FA ya puede
+C 0x49FB la fila de abajo
+L 0x4A04 arbitro_uno    Quieto
+C 0x4A07 los cuadros que lleva esta pantalla
+C 0x4A0A a 4: toca mover los porteros
+C 0x4A0C la cuenta de cuadros
+C 0x4A11 las marcas de la camara, de lado
+C 0x4A14 solo el que se ve
+C 0x4A17 pide el cuadro y espera a que lo sirvan
+C 0x4A1C su dibujo en el centro
+C 0x4A1F donde se saca
+C 0x4A25 y en las esquinas
+L 0x4A28 pinta_arbitro_uno    Lo pone
+C 0x4A28 tres filas de dos caracteres, donde diga la marca del saque
+L 0x4A2B espera_arbitro_uno    64 cuadros
+C 0x4A2B pide el cuadro y espera a que lo sirvan
+C 0x4A2E los cuadros que lleva esta pantalla
+C 0x4A31 64
+L 0x4A3A arbitro_dos    Con el brazo estirado
+C 0x4A3D los cuadros que lleva esta pantalla
+C 0x4A42 la cuenta de cuadros
+C 0x4A47 las marcas de la camara, de lado
+C 0x4A4A solo el que se ve
+C 0x4A4D pide el cuadro y espera a que lo sirvan
+C 0x4A52 el otro dibujo, en el centro
+C 0x4A55 donde se saca
+C 0x4A5B y en las esquinas
+L 0x4A5E pinta_arbitro_dos    Lo pone
+C 0x4A5E tres filas de dos caracteres, donde diga la marca del saque
+L 0x4A61 espera_arbitro_dos    Otros 64
+C 0x4A61 pide el cuadro y espera a que lo sirvan
+C 0x4A64 los cuadros que lleva esta pantalla
+C 0x4A67 64
+D 0x4A70 0x4A80 sitio_del_arbitro  Ocho direcciones de la tabla de nombres, una por marca del saque
+F 0x4A70 w8
+B 0x4A80 =====  Las fichas: que hace cada una  =====
+L 0x4A80 segun_estado    IX: la ficha; salta segun su estado
+C 0x4A80 que rutina le toca
+C 0x4A83 sin la marca de en pantalla
+C 0x4A85 por 2
+C 0x4A89 0 fuera de la vista
+C 0x4A91 a la rutina de la tabla
+D 0x4A92 0x4AA6 estados  0 fuera de la vista; 1 a 6, un jugador; 7, el disco; 8 y 9, nada
+F 0x4A92 w10
+L 0x4AA6 estado_nada    Fuera de la vista: nada
+L 0x4AA7 jugador_1    El primero del equipo 1
+C 0x4AA7 en pantalla?
+C 0x4AAD quien lo lleva: el mando o el programa
+L 0x4AB0 mueve_jugador    Lo comun de los seis
+C 0x4AB0 hacia donde mira
+C 0x4AB3 pase, tiro y caida
+C 0x4AB6 los choques con otro jugador
+C 0x4AB9 si anda, se anima
+C 0x4ABC la velocidad de lado
+C 0x4ABF y la de arriba abajo
+C 0x4AC2 vallas, porterias, disco y portero
+L 0x4AC5 aparece_1    Mirando al campo contrario
+C 0x4AC5 el periodo, de 0 a 2
+C 0x4AC8 el segundo periodo? van con los campos cambiados
+C 0x4ACC arriba a la izquierda
+C 0x4AD0 pone sus sprites donde dice su casilla
+L 0x4AD3 aparece_1_cambiado    En el segundo periodo, al reves
+C 0x4AD3 arriba a la derecha
+L 0x4AD7 aparece    Pone sus sprites donde dice su casilla
+C 0x4AD7 ya esta en pantalla
+C 0x4ADD la espera de lado
+C 0x4AE0 la espera de alto
+C 0x4AE3 con la animacion en marcha
+C 0x4AE6 la columna de la camara
+C 0x4AE9 su columna en la pista
+C 0x4AED por 8
+C 0x4AEF por ocho: de casillas a puntos
+C 0x4AF0 su X
+C 0x4AF3 su X
+C 0x4AF6 su fila en la pista
+C 0x4AFA por 8
+C 0x4AFD la fila empieza un poco mas abajo: arriba van los marcadores
+C 0x4AFF la Y del cuerpo
+C 0x4B02 la Y de la cara
+C 0x4B05 el dibujo que toca, segun el juego, la animacion y hacia donde mira
+L 0x4B08 jugador_2    El segundo del equipo 1
+C 0x4B08 en pantalla?
+C 0x4B11 lo comun de los seis
+L 0x4B14 aparece_2    Mirando arriba a la izquierda
+C 0x4B14 el periodo, de 0 a 2
+C 0x4B17 el segundo periodo? van con los campos cambiados
+C 0x4B1B hacia donde mira
+C 0x4B1F pone sus sprites donde dice su casilla
+L 0x4B22 aparece_2_cambiado    O a la derecha
+C 0x4B22 hacia donde mira
+C 0x4B26 pone sus sprites donde dice su casilla
+L 0x4B29 jugador_3    El tercero del equipo 1
+C 0x4B29 en pantalla?
+C 0x4B32 lo comun de los seis
+L 0x4B35 aparece_3    Mirando abajo a la izquierda
+C 0x4B35 el periodo, de 0 a 2
+C 0x4B38 el segundo periodo? van con los campos cambiados
+C 0x4B3C hacia donde mira
+C 0x4B40 pone sus sprites donde dice su casilla
+L 0x4B43 aparece_3_cambiado    O a la derecha
+C 0x4B43 hacia donde mira
+C 0x4B47 pone sus sprites donde dice su casilla
+L 0x4B4A jugador_4    El primero del equipo 2
+C 0x4B4A en pantalla?
+C 0x4B53 lo comun de los seis
+L 0x4B56 aparece_4    Mirando abajo a la derecha
+C 0x4B56 el periodo, de 0 a 2
+C 0x4B59 el segundo periodo? van con los campos cambiados
+C 0x4B5D hacia donde mira
+C 0x4B61 pone sus sprites donde dice su casilla
+L 0x4B64 aparece_4_cambiado    O a la izquierda
+C 0x4B64 hacia donde mira
+C 0x4B68 pone sus sprites donde dice su casilla
+L 0x4B6B jugador_5    El segundo del equipo 2
+C 0x4B6B en pantalla?
+C 0x4B74 lo comun de los seis
+L 0x4B77 aparece_5    Mirando arriba a la derecha
+C 0x4B77 el periodo, de 0 a 2
+C 0x4B7A el segundo periodo? van con los campos cambiados
+C 0x4B7E hacia donde mira
+C 0x4B82 pone sus sprites donde dice su casilla
+L 0x4B85 aparece_5_cambiado    O a la izquierda
+C 0x4B85 hacia donde mira
+C 0x4B89 pone sus sprites donde dice su casilla
+L 0x4B8C jugador_6    El tercero del equipo 2
+C 0x4B8C en pantalla?
+C 0x4B95 lo comun de los seis
+L 0x4B98 aparece_6    Mirando arriba a la derecha
+C 0x4B98 el periodo, de 0 a 2
+C 0x4B9B el segundo periodo? van con los campos cambiados
+C 0x4B9F hacia donde mira
+C 0x4BA3 pone sus sprites donde dice su casilla
+L 0x4BA6 aparece_6_cambiado    O abajo a la izquierda
+C 0x4BA6 hacia donde mira
+C 0x4BAA pone sus sprites donde dice su casilla
+L 0x4BAD el_disco    Rebotes, porterias, portero y quien lo lleva
+C 0x4BAD en pantalla?
+C 0x4BB3 la Y del disco
+C 0x4BB7 su cuenta
+C 0x4BBD cuadros en los que no se puede coger
+L 0x4BC0 mueve_disco    Lo que le puede pasar
+C 0x4BC0 las vallas
+C 0x4BC3 las porterias
+C 0x4BC6 el portero
+C 0x4BC9 si lo lleva alguien, va pegado a su palo
+C 0x4BCC y si cruza la linea de fondo, el icing
+L 0x4BCF aparece_disco    Donde se saca, con un punto de azar
+C 0x4BCF si: en pantalla
+C 0x4BD3 la Y del disco
+C 0x4BD7 la espera de lado
+C 0x4BDB la espera de alto
+C 0x4BDF que sprites tiene
+C 0x4BE3 y sus sprites
+C 0x4BE6 donde se saca
+C 0x4BEC segun la marca del saque
+C 0x4BF0 la altura en la pantalla
+C 0x4BF3 X 119
+C 0x4BF6 el registro R decide...
+C 0x4BFC X 120, dibujo 70 y color 1
+L 0x4BFF pon_disco    ...si cae un punto a la izquierda
+C 0x4C02 columna, dibujo y color
+C 0x4C05 el saque siguiente, en el centro
+D 0x4C09 0x4C0C disco_a  X 120, dibujo 70 y color 1
+F 0x4C09 3
+D 0x4C0C 0x4C0F disco_b  X 119: un punto mas a la izquierda
+F 0x4C0C 3
+D 0x4C0F 0x4C17 alto_del_disco  La Y del disco por marca de saque
+F 0x4C0F 8
+B 0x4C17 =====  Patinar: la velocidad  =====
+L 0x4C17 acelera_x    De lado: gana un paso cada dos cuadros con la direccion apretada, y pierde uno cada seis sin ella
+C 0x4C17 19 pasos de velocidad como mucho...
+C 0x4C19 lleva el disco?
+C 0x4C1F ...y 17 con el disco: el que lo lleva es mas lento
+L 0x4C21 tope_x    El tope de este cuadro
+C 0x4C21 su tope de velocidad
+C 0x4C24 sin apretar, pierde uno por cuadro
+C 0x4C26 caido no acelera
+C 0x4C2C las teclas del que se mira
+C 0x4C2F izquierda y derecha
+C 0x4C34 se mueve de lado?
+C 0x4C38 parado sale hacia donde se aprieta
+C 0x4C3A su rumbo
+C 0x4C3D sin lo de lado
+C 0x4C40 su rumbo
+L 0x4C43 mismo_lado    Aprieta hacia donde va?
+C 0x4C43 frenar cuesta cinco veces menos si se aprieta al contrario
+C 0x4C45 su rumbo
+C 0x4C4B al contrario: frena
+C 0x4C4D la espera de lado
+C 0x4C50 sube de cuatro en cuatro
+C 0x4C52 y con seis, un paso mas
+C 0x4C56 la espera de lado
+L 0x4C5A paso_mas_x    Un paso mas, hasta el tope
+C 0x4C5A su tope de velocidad
+C 0x4C5D los pasos de velocidad de lado
+C 0x4C63 los pasos de velocidad de lado
+C 0x4C66 si: se mueve de lado
+L 0x4C6C tope_alcanzado_x    Se queda en el tope
+C 0x4C6C los pasos de velocidad de lado
+L 0x4C6F apunta_velocidad_x    A la tabla
+C 0x4C6F la espera de lado
+C 0x4C73 del paso a puntos por cuadro
+L 0x4C76 frena_x    La inercia
+C 0x4C76 la espera de lado
+C 0x4C7A la espera de lado
+C 0x4C7F todavia no toca
+L 0x4C80 paso_menos_x    Un paso menos
+C 0x4C80 la espera de lado
+C 0x4C84 los pasos de velocidad de lado
+C 0x4C8A los pasos de velocidad de lado
+L 0x4C8F parado_x    Parado de lado
+C 0x4C8F no: se mueve de lado
+C 0x4C93 su rumbo
+C 0x4C96 sin rumbo de lado
+C 0x4C98 su rumbo
+C 0x4C9B del paso a puntos por cuadro
+L 0x4C9E sigue_x    Sigue deslizandose
+C 0x4C9E si: se mueve de lado
+C 0x4CA2 seis cuadros mas a esa velocidad
+C 0x4CA6 del paso a puntos por cuadro
+L 0x4CA9 acelera_y    Lo mismo de arriba abajo
+C 0x4CAB caido?
+C 0x4CB1 las teclas del que se mira
+C 0x4CB4 arriba y abajo
+C 0x4CB9 se mueve de alto?
+C 0x4CBF su rumbo
+C 0x4CC2 sin lo de alto
+C 0x4CC5 su rumbo
+L 0x4CC8 mismo_alto    Aprieta hacia donde va?
+C 0x4CCA su rumbo
+C 0x4CD2 la espera de alto
+C 0x4CDB la espera de alto
+L 0x4CDF paso_mas_y    Un paso mas
+C 0x4CDF su tope de velocidad
+C 0x4CE2 los pasos de velocidad de alto
+C 0x4CE8 los pasos de velocidad de alto
+C 0x4CEB si: se mueve de alto
+L 0x4CF1 tope_alcanzado_y    Se queda en el tope
+C 0x4CF1 los pasos de velocidad de alto
+L 0x4CF4 apunta_velocidad_y    A la tabla
+C 0x4CF4 la espera de alto
+C 0x4CF8 del paso a puntos por cuadro
+L 0x4CFB frena_y    La inercia
+C 0x4CFB la espera de alto
+C 0x4CFF la espera de alto
+L 0x4D05 paso_menos_y    Un paso menos
+C 0x4D05 la espera de alto
+C 0x4D09 los pasos de velocidad de alto
+C 0x4D0F los pasos de velocidad de alto
+L 0x4D14 parado_y    Parado de arriba abajo
+C 0x4D14 no: se mueve de alto
+C 0x4D18 su rumbo
+C 0x4D1B sin lo de alto
+C 0x4D1D su rumbo
+C 0x4D20 del paso a puntos por cuadro
+L 0x4D23 sigue_y    Sigue deslizandose
+C 0x4D23 si: se mueve de alto
+C 0x4D27 la espera de alto
+C 0x4D2B del paso a puntos por cuadro
+L 0x4D2E velocidad_x    Del paso a puntos por cuadro
+C 0x4D2E los pasos de velocidad de lado
+C 0x4D34 los puntos por cuadro
+C 0x4D37 su velocidad de lado, la fraccion
+L 0x4D3B velocidad_y    Del paso a puntos por cuadro
+C 0x4D3B los pasos de velocidad de alto
+C 0x4D41 los puntos por cuadro
+C 0x4D44 su velocidad de alto, la fraccion
+L 0x4D48 mira_velocidad    L: el paso. Devuelve en A los puntos y en H la fraccion
+C 0x4D4A por 2
+C 0x4D4B su rumbo
+C 0x4D4E va de lado?
+C 0x4D52 su rumbo
+C 0x4D55 y de arriba abajo?
+C 0x4D59 en diagonal: 22/256 de punto por paso
+L 0x4D5E recto    32/256 de punto por paso
+C 0x4D5E 32 velocidades de 0 a 3,9 puntos por cuadro
+L 0x4D61 lee_velocidad    Byte alto delante
+D 0x4D66 0x4DA6 velocidad_recta  32 velocidades de 0 a 3,9 puntos por cuadro; el juego no pasa de la 19
+F 0x4D66 16
+D 0x4DA6 0x4DE6 velocidad_diagonal  Las mismas por 0,69: en diagonal no se corre mas
+F 0x4DA6 16
+B 0x4DE6 =====  Hacia donde mira, pasar y tirar  =====
+L 0x4DE6 donde_mira    El dibujo: siempre una diagonal
+C 0x4DE6 hacia donde mira
+C 0x4DE9 su estado
+C 0x4DEC tirando, pasando o caido no se gira
+C 0x4DF0 las teclas del que se mira
+C 0x4DF3 izquierda o derecha
+C 0x4DF9 sin lo de lado
+C 0x4DFC hacia donde mira
+L 0x4E00 mira_alto    Arriba o abajo
+C 0x4E00 sus marcas de valla y porteria
+C 0x4E04 pegado a la valla o a la porteria?
+C 0x4E08 su estado
+C 0x4E0F las teclas del que se mira
+C 0x4E12 arriba o abajo
+C 0x4E18 sin lo de alto
+C 0x4E1B hacia donde mira
+C 0x4E1E el dibujo que toca, segun el juego, la animacion y hacia donde mira
+L 0x4E21 mira_adentro    Contra la valla o la porteria mira siempre hacia dentro
+C 0x4E22 sin lo de alto
+L 0x4E2F segun_la_valla    La de arriba o la de abajo
+C 0x4E2F la fila de la camara
+C 0x4E32 la vista esta en la mitad de abajo?
+L 0x4E36 mira_abajo    Abajo
+L 0x4E3A mira_arriba    Arriba
+L 0x4E3C apunta_mirada    Se la guarda
+C 0x4E3C hacia donde mira
+L 0x4E3F dibuja_mirada    Y pone el dibujo
+C 0x4E3F el dibujo que toca, segun el juego, la animacion y hacia donde mira
+L 0x4E42 anima    Mueve las piernas si anda o si se aprieta algo
+C 0x4E42 su estado
+C 0x4E4A bits 0 y 1: se mueve
+C 0x4E4E las teclas del que se mira
+C 0x4E51 alguna direccion
+L 0x4E55 anda    Con la animacion en marcha
+C 0x4E55 su animacion
+C 0x4E5C su animacion
+L 0x4E60 parado    El dibujo quieto
+C 0x4E60 su animacion
+C 0x4E65 su animacion
+L 0x4E69 pasa_o_tira    Boton A pasa, boton B tira
+C 0x4E69 caido, no
+C 0x4E6E su estado
+C 0x4E71 ya esta en ello?
+C 0x4E75 la cuenta del golpe
+C 0x4E7A su cuenta
+C 0x4E7D a la mitad del gesto sale el disco
+L 0x4E82 acaba_el_gesto    Otra vez a patinar
+C 0x4E82 su animacion
+C 0x4E87 su animacion
+C 0x4E8A su estado
+C 0x4E8F su estado
+L 0x4E93 mira_botones    Solo quien lleva el disco
+C 0x4E93 lleva el disco?
+C 0x4E98 las teclas del que se mira
+C 0x4E9B GRAPH o el boton A
+C 0x4EA0 si en el cuadro de antes ya se apretaba, no vale
+C 0x4EA4 va a pasar
+L 0x4EAA mira_tiro    Espacio o el boton B
+C 0x4EAA las teclas del que se mira
+C 0x4EB1 recien apretado
+C 0x4EB4 va a tirar
+L 0x4EB8 empieza_gesto    28 cuadros
+C 0x4EB8 su cuenta
+C 0x4EBC su animacion
+C 0x4EC0 mira hacia donde va a mandar el disco
+L 0x4EC3 sale_el_disco    El palo golpea
+C 0x4EC3 su estado
+C 0x4EC9 el golpe del palo
+C 0x4ECB el sonido pedido
+C 0x4ECE el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x4ED1 sin lo de lado
+C 0x4ED3 el disco se queda con la marca de pase o de tiro
+C 0x4ED4 el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x4ED7 15 cuadros sin que nadie lo coja
+C 0x4ED9 cuadros sin que nadie pueda cogerlo
+C 0x4EDC a donde va
+C 0x4EDF y si puede ser icing
+L 0x4EE2 gira_al_tirar    Mira hacia donde va a mandar el disco
+C 0x4EE2 pasando?
+C 0x4EE8 tirando?
+C 0x4EED la marca de la porteria
+C 0x4EF0 no se ve: tira hacia donde mira
+C 0x4EF3 80: la porteria izquierda
+C 0x4EF7 el periodo, de 0 a 2
+C 0x4EFA el segundo periodo? van con los campos cambiados
+L 0x4F00 mira_porteria_derecha    La derecha
+C 0x4F00 el periodo, de 0 a 2
+C 0x4F03 el segundo periodo? van con los campos cambiados
+L 0x4F07 tira_a_la_izquierda    Solo si es la del contrario
+C 0x4F07 de quien es el disco
+C 0x4F0A el equipo 2?
+L 0x4F11 tira_a_la_derecha    Igual
+C 0x4F11 de quien es el disco
+C 0x4F14 el equipo 2?
+L 0x4F1B gira_al_pasar    Hacia el companero marcado
+C 0x4F1B quien recibe, de 0 a 2: FALLO, al equipo 2 le falta sumar 3 y mira a uno del 1
+C 0x4F21 por 4
+C 0x4F23 cuatro bytes por palo
+C 0x4F29 la X del disco
+C 0x4F2D a la izquierda...
+C 0x4F31 ...o a la derecha
+L 0x4F33 gira    Solo cambia de lado
+C 0x4F33 hacia donde mira
+C 0x4F36 sin lo de lado
+C 0x4F39 hacia donde mira
+B 0x4F3D =====  Los choques entre jugadores  =====
+L 0x4F3D choca    Si acaba de tropezar con otro
+C 0x4F3D caido?
+C 0x4F43 lo que le queda en el hielo
+C 0x4F48 en pie otra vez
+C 0x4F4C mueve las piernas si anda o si se aprieta algo
+L 0x4F4F mira_choque    Con quien
+C 0x4F4F sus choques
+C 0x4F52 bits 3 y 4: ha tropezado
+C 0x4F55 su rumbo
+C 0x4F58 con quien ha tropezado
+C 0x4F5B la ficha de ahora, a salvo
+C 0x4F5D su ficha: 32 bytes por jugador
+C 0x4F65 la ficha del primer jugador
+C 0x4F6B se la guarda
+C 0x4F6F su rumbo
+C 0x4F72 van los dos igual?
+C 0x4F75 el otro rebota
+C 0x4F78 y se separan un punto
+C 0x4F80 se borran las marcas de choque de los dos
+L 0x4F83 choque_de_verdad    Rumbos distintos
+C 0x4F85 caido?
+C 0x4F8B el choque
+C 0x4F8D el sonido pedido
+L 0x4F90 mira_apoyado    El que esta contra la valla no se mueve
+C 0x4F90 sus choques
+C 0x4F97 su estado
+C 0x4F9A bits 0 y 1: iba andando
+L 0x4F9E cambian_velocidad    Se cambian la velocidad y el rumbo
+C 0x4F9E los pasos de velocidad de lado
+C 0x4FA1 sus pasos de velocidad de lado
+C 0x4FA4 los pasos de velocidad de alto
+C 0x4FA7 los de alto
+C 0x4FAA su rumbo
+C 0x4FAD su rumbo
+C 0x4FB0 la ficha de ahora, a salvo
+C 0x4FB2 ahora, la ficha del otro
+C 0x4FB6 sus choques
+C 0x4FBD su estado
+L 0x4FC4 el_otro_libre    Tampoco esta contra la valla: cambio completo
+C 0x4FC4 los pasos de velocidad de alto
+C 0x4FC7 los pasos de velocidad de lado
+C 0x4FCA su rumbo
+C 0x4FCD al otro, lo mio
+C 0x4FD0 los pasos de velocidad de lado
+C 0x4FD3 los de alto
+C 0x4FD6 los pasos de velocidad de alto
+C 0x4FD9 su rumbo
+C 0x4FDC su rumbo
+C 0x4FDF y a mi, lo del otro
+C 0x4FE1 los pasos de velocidad de lado
+C 0x4FE4 los pasos de velocidad de alto
+C 0x4FE7 su rumbo
+L 0x4FEC apoyado_yo    Yo estoy contra la valla
+C 0x4FEC la ficha de ahora, a salvo
+C 0x4FEE la ficha del otro
+C 0x4FF2 sus choques
+C 0x4FF9 su estado
+L 0x5004 rebota_el_otro    El otro sale rebotado
+C 0x5004 el rumbo contrario, en los dos ejes
+L 0x500B apoyado_el_otro    El otro esta contra la valla
+C 0x500B no: ha tropezado
+C 0x500F no: ha tropezado
+C 0x5015 el rumbo contrario, en los dos ejes
+C 0x5018 su rumbo
+C 0x501E si iba deprisa, se cae
+C 0x5021 lo mismo con el otro
+L 0x5024 separa_y_cae    Un punto aparte, y a ver quien cae
+C 0x5024 su rumbo
+C 0x502A con 17 pasos de velocidad o mas en un eje, al hielo
+L 0x502D ahora_el_otro    Lo mismo con el otro
+C 0x502D con quien ha tropezado
+C 0x5030 la ficha de ahora, a salvo
+C 0x5032 y sus sprites
+C 0x5034 por 8
+C 0x503A los sprites del primero
+C 0x5040 por 4
+C 0x5043 la ficha del primer jugador
+C 0x5049 su rumbo
+C 0x504F con 17 pasos de velocidad o mas en un eje, al hielo
+L 0x5056 fuera_marcas    Se borran las marcas de choque de los dos
+C 0x5056 la ficha de ahora, a salvo
+C 0x5058 la ficha del otro
+C 0x505C no: ha tropezado
+C 0x5060 no: ha tropezado
+C 0x5066 no: ha tropezado
+C 0x506A no: ha tropezado
+L 0x506F un_punto    L: el rumbo; mueve el cuerpo un punto hacia alli
+C 0x506F arriba
+C 0x5073 la Y del cuerpo
+C 0x5076 la Y de la cara
+L 0x5079 un_punto_abajo    Abajo
+C 0x507D la Y del cuerpo
+C 0x5080 la Y de la cara
+L 0x5083 un_punto_izquierda    Izquierda
+C 0x5087 su X
+C 0x508A su X
+L 0x508D un_punto_derecha    Derecha
+C 0x5090 su X
+C 0x5093 su X
+L 0x5097 da_la_vuelta    El rumbo contrario, en los dos ejes
+C 0x5097 su rumbo
+C 0x50A0 de lado
+L 0x50A3 vuelta_alto    De arriba abajo
+C 0x50A8 arriba por abajo
+L 0x50AA apunta_vuelta    Lo guarda
+C 0x50AA su rumbo
+L 0x50AE se_cae    Con 17 pasos de velocidad o mas en un eje, al hielo
+C 0x50AE los pasos de velocidad de lado
+C 0x50B1 17 de lado
+C 0x50B5 los pasos de velocidad de alto
+C 0x50B8 o 17 de arriba abajo
+L 0x50BC al_hielo    Se cae y pierde el disco
+C 0x50BC si: caido
+C 0x50C0 la animacion de la caida
+C 0x50C4 el dibujo que toca, segun el juego, la animacion y hacia donde mira
+C 0x50C7 lo llevaba?
+C 0x50CD el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x50D0 el disco queda suelto, como pasado
+C 0x50D4 el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x50D7 15 cuadros sin que nadie lo coja
+C 0x50D9 cuadros sin que nadie pueda cogerlo
+C 0x50DC no: lleva el disco
+C 0x50E0 sin icing
+C 0x50E1 la linea donde seria icing
+L 0x50E4 no_se_cae    Deja el gesto que tuviera
+C 0x50E4 no: ha tropezado
+C 0x50E8 no: ha tropezado
+C 0x50EC su estado
+C 0x50EF sin lo de lado
+C 0x50F1 su estado
+C 0x50F4 40 cuadros en el hielo
+C 0x50F6 su cuenta
+C 0x50F9 del paso a puntos por cuadro
+C 0x50FC del paso a puntos por cuadro
+B 0x50FF =====  El disco: pegado al palo, pasado o tirado  =====
+L 0x50FF va_con_el_jugador    Copia la ficha y el rumbo del que lo lleva y se pone en su palo
+C 0x50FF lo lleva alguien?
+C 0x5105 y sus sprites
+C 0x5107 quien lo lleva
+C 0x510C los sprites del que lo lleva
+C 0x5110 por 8
+C 0x5117 por 4
+C 0x5119 y su ficha
+C 0x511D las velocidades y el rumbo, tal cual
+C 0x5123 los copia
+C 0x5128 y su casilla
+C 0x5129 los pasos de velocidad del disco
+C 0x512F los copia
+C 0x5131 cuatro puntos a un lado
+C 0x5133 segun donde mira
+C 0x513E la distancia, siempre positiva
+L 0x5140 palo_abajo    Mira abajo: 17 puntos mas abajo
+L 0x5144 mira_a_un_lado    Mirando arriba
+C 0x5148 la distancia, siempre positiva
+L 0x514A palo_arriba    17 puntos mas arriba
+L 0x514C pon_en_el_palo    Donde queda el disco
+C 0x514C su X
+C 0x514F la X del disco
+C 0x5153 la Y del cuerpo
+C 0x5156 la Y del disco
+L 0x515B va_solo    No lo lleva nadie
+L 0x515C lanza    Le da velocidad al disco: pase o tiro
+C 0x515C la ficha de ahora, a salvo
+C 0x515E y sus sprites
+C 0x5160 la ficha del disco
+C 0x5164 la Y del disco
+C 0x5168 su estado
+C 0x516B bit 3: tiro; bit 2: pase
+C 0x5172 ya no lo lleva nadie
+C 0x5174 su estado
+C 0x5179 queda en la variable de paso
+C 0x517C a quien iria el pase
+C 0x5180 que ficha se mira, de 0 a 6
+C 0x5183 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x5185 el equipo del que pasa
+L 0x518A pase_del_dos    Los tres ultimos
+L 0x518D hay_companero    Si el marcado es el mismo, tira recto
+C 0x518D quien lo lleva
+C 0x5190 hacia donde se mueve, a 3 puntos por cuadro
+C 0x5193 el pase: 2,5 puntos por cuadro en el eje mas largo
+C 0x5196 la velocidad del pase
+C 0x5199 quien lo recibe se queda quieto esperandolo
+C 0x519F por 4
+C 0x51A1 apunta al palo del que recibe
+L 0x51AC es_tiro    A la porteria marcada
+C 0x51AE su estado
+C 0x51B3 queda en la variable de paso
+C 0x51B6 el dibujo de la mira: 80 izquierda, 7C derecha, F0 ninguna
+C 0x51B9 no se ve porteria: recto
+C 0x51BD la izquierda?
+C 0x51C1 quien lo lleva
+L 0x51CA porteria_derecha_vista    La derecha
+C 0x51CA quien lo lleva
+L 0x51D1 ataca_a_la_izquierda    En el segundo periodo, cada uno a la otra
+C 0x51D1 el periodo, de 0 a 2
+C 0x51D4 el segundo periodo? van con los campos cambiados
+L 0x51DA ataca_a_la_derecha    Igual
+C 0x51DA el periodo, de 0 a 2
+C 0x51DD el segundo periodo? van con los campos cambiados
+L 0x51E1 tiro_apuntado    A la altura de la marca
+C 0x51E1 el tiro: 3 puntos por cuadro en el eje mas largo
+C 0x51E4 la velocidad del tiro
+C 0x51E7 la Y de la mira
+C 0x51EB la X de la mira
+L 0x51EF reparte_velocidad    Un eje a tope y el otro en proporcion
+C 0x51EF la velocidad del tiro
+C 0x51F6 la velocidad de lado
+C 0x51F9 los puntos por cuadro
+C 0x51FC y la de arriba abajo
+C 0x51FF los puntos por cuadro
+C 0x5202 cuadros que tardara en llegar
+C 0x5203 lo que le falta al pase para llegar
+C 0x5207 su byte alto
+L 0x520F tiro_recto    Hacia donde se mueve, a 3 puntos por cuadro
+C 0x5212 su rumbo
+C 0x5216 si esta parado...
+C 0x5218 ...hacia donde mira
+C 0x521B su rumbo
+L 0x521E recto_x    Se mueve de lado?
+C 0x5223 su velocidad de lado, la fraccion
+C 0x5226 los puntos por cuadro
+L 0x522B recto_sin_x    No
+C 0x522B su velocidad de lado, la fraccion
+C 0x522E los puntos por cuadro
+L 0x5231 recto_y    Se mueve de arriba abajo?
+C 0x5236 su velocidad de alto, la fraccion
+C 0x5239 los puntos por cuadro
+L 0x523E recto_sin_y    No
+C 0x523E su velocidad de alto, la fraccion
+C 0x5241 los puntos por cuadro
+L 0x5244 acaba_lanza    Recupera los registros
+L 0x5249 ret_suelto    Un ret detras de otro: no llega nadie
+L 0x524A reparte    HL: a donde; DE: la velocidad mas alta. Devuelve HL y DE, y en BC los cuadros
+C 0x524A su X
+C 0x524D la distancia de lado
+C 0x5250 a que lado cae
+C 0x5252 a la izquierda
+C 0x5256 no: rumbo a la derecha
+L 0x525C reparte_derecha    A la derecha
+C 0x525C la distancia, siempre positiva
+C 0x525E si: rumbo a la derecha
+C 0x5262 no: rumbo a la izquierda
+L 0x5266 reparte_alto    La de arriba abajo
+C 0x5267 la Y del disco
+C 0x526F arriba
+C 0x5273 no: rumbo abajo
+L 0x5279 reparte_abajo    Abajo
+C 0x5279 la distancia, siempre positiva
+C 0x527B si: rumbo abajo
+C 0x527F no: rumbo arriba
+L 0x5283 cual_es_mas    El eje mas largo se lleva la velocidad
+C 0x5286 sin velocidad no hay nada que repartir
+C 0x528A iguales?
+C 0x528C que eje es mas largo
+C 0x528E el largo es el de lado
+C 0x528F por 256: la distancia, con fraccion
+C 0x5291 los cuadros: distancia entre velocidad
+C 0x5297 llega en cero cuadros
+C 0x529C por 256
+C 0x52A0 y el otro eje, distancia entre cuadros
+L 0x52A8 los_dos_iguales    45 grados
+C 0x52AB BC = HL / DE, restando
+L 0x52AE sin_reparto    Los dos a la misma velocidad
+L 0x52B1 largo_el_alto    El largo es el de arriba abajo
+C 0x52B5 BC = HL / DE, restando
+C 0x52C3 BC = HL / DE, restando
+L 0x52CB cuantas_veces    BC = HL / DE, restando
+C 0x52CB todavia ninguna
+L 0x52CE una_resta    Cabe otra vez?
+C 0x52D2 una mas
+L 0x52D5 fin_de_restas    Ya no
+B 0x52D6 =====  Los que no se ven  =====
+L 0x52D6 vuelven_los_de_fuera    Cada 32 cuadros, una casilla hacia la vista
+C 0x52D6 la cuenta de cuadros
+C 0x52D9 uno de cada 32 cuadros
+C 0x52DC la ficha del primer jugador
+C 0x52E0 7 veces
+L 0x52E2 uno_de_fuera    Los siete
+C 0x52E2 en pantalla?
+L 0x52EB siguiente_de_fuera    La ficha siguiente
+C 0x52EB la ficha siguiente
+L 0x52F3 una_casilla    IX: la ficha; se acerca a la vista
+C 0x52F3 su columna en la pista
+C 0x52F6 su fila en la pista
+C 0x52F9 la fila de la camara
+C 0x5300 la vista esta mas abajo
+C 0x5301 su fila en la pista
+L 0x5305 por_debajo    Mas alla de la fila 20 de la vista
+C 0x530C su fila en la pista
+L 0x5310 por_un_lado    De lado
+C 0x5310 la columna de la camara
+C 0x5318 su columna en la pista
+L 0x531C por_la_derecha    Mas alla de la columna 30
+C 0x5323 su columna en la pista
+L 0x5326 ya_dentro    Dentro: nada
+B 0x5327 =====  Icing  =====
+L 0x5327 puede_ser_icing    Al pasar o tirar: desde el campo propio puede ser icing
+C 0x5327 que ficha se mira, de 0 a 6
+C 0x532A la linea de fondo donde seria icing, o cero
+C 0x532D el periodo, de 0 a 2
+C 0x5334 su columna en la pista
+C 0x5337 de que lado de la linea del centro
+C 0x533C desde la mitad izquierda solo cuenta el equipo que ataca a la derecha
+L 0x5340 icing_derecha    La linea derecha: columna 58
+L 0x5344 sin_icing    No cuenta
+L 0x5347 desde_la_derecha    Desde la mitad derecha
+L 0x534C icing_izquierda    La linea izquierda: columna 7
+L 0x5350 segundo_periodo    Los campos, cambiados
+C 0x5350 su columna en la pista
+C 0x5353 la columna 33
+L 0x535E segundo_derecha    Desde la mitad derecha
+L 0x5365 mira_icing    El disco ha llegado solo al fondo?
+C 0x5365 lo lleva alguien: no
+C 0x536A su columna en la pista
+C 0x536D el fondo derecho
+C 0x5371 y el izquierdo
+L 0x5374 en_el_fondo    Es la linea que tocaba?
+C 0x5375 la linea donde seria icing
+C 0x5379 no hay icing pendiente
+C 0x537C la fila del disco
+C 0x537F delante de la porteria, filas 11 a 18, no se pita
+L 0x5386 icing    Se apunta, y el saque en la esquina de ese fondo
+C 0x5386 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x5389 bit 6: icing
+C 0x538B lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x5390 la columna del disco
+C 0x5393 a la derecha del centro
+L 0x5399 icing_abajo    En la mitad de abajo
+C 0x5399 la fila del disco
+L 0x53A2 icing_saque    La marca del saque: siempre impar
+C 0x53A5 donde se saca
+L 0x53A9 resto_fondo    Seis instrucciones que nadie llama: comparan la columna con 63 y con 4 y vuelven, o caen en vallas_y_disco
+C 0x53A9 su columna en la pista
+C 0x53AC la columna 63
+C 0x53B0 la columna 4
+L 0x53B5 resto_fondo_b    ld a,a: no hace nada
+B 0x53B6 =====  Vallas, porterias y disco  =====
+L 0x53B6 vallas_y_disco    Lo que puede tocar un jugador
+C 0x53B6 los cuadros desde que cada equipo apreto un boton
+C 0x53B9 las vallas
+C 0x53BC el disco
+C 0x53BF el portero
+C 0x53C2 y la porteria
+L 0x53C5 vallas_del_jugador    No deja pasar y le quita la velocidad
+C 0x53C5 no: contra la valla
+C 0x53C9 no: cerca de la valla
+C 0x53CD la columna de la camara
+C 0x53D0 las seis primeras columnas: se ve la valla izquierda
+C 0x53D4 o las seis ultimas: la derecha
+L 0x53DA valla_de_lado    La X de la valla segun la camara
+C 0x53DD La X de las vallas de los lados para un jugador
+C 0x53E1 su rumbo
+C 0x53E4 la columna de la camara
+C 0x53EC su X
+C 0x53EF las de arriba y abajo
+C 0x53F2 pierde ese rumbo
+C 0x53F4 la fraccion de X
+L 0x53FA valla_derecha    Lo mismo a la derecha
+C 0x53FA su X
+C 0x5402 la fraccion de X
+L 0x5406 contra_la_valla    Lo pone en la valla y parado de lado
+C 0x5406 su X
+C 0x5409 su X
+C 0x540C los pasos de velocidad de lado
+C 0x5410 no: se mueve de lado
+C 0x5414 su rumbo
+C 0x5417 si: contra la valla
+L 0x541B valla_de_alto    Las de arriba y abajo
+C 0x541B la fila de la camara
+C 0x541E dos filas arriba
+C 0x5422 y dos abajo
+L 0x5428 valla_alto    La Y de la valla segun la camara
+C 0x5428 por 2
+C 0x542C La Y de las vallas de arriba y abajo
+C 0x5430 su rumbo
+C 0x5433 la fila de la camara
+C 0x543B la Y del cuerpo
+C 0x5440 la fraccion de Y
+L 0x5448 valla_abajo    La de abajo
+C 0x5448 la Y del cuerpo
+C 0x5450 la fraccion de Y
+L 0x5454 contra_la_valla_alto    Lo pone en la valla y parado
+C 0x5454 la Y del cuerpo
+C 0x5457 la Y de la cara
+C 0x545A los pasos de velocidad de alto
+C 0x545E no: se mueve de alto
+C 0x5462 su rumbo
+C 0x5465 si: contra la valla
+L 0x5469 cerca_de_la_valla    El segundo valor: esta muy cerca, y mira hacia dentro
+C 0x546F la Y del cuerpo
+L 0x5475 cerca_abajo    Abajo
+C 0x5475 la Y del cuerpo
+L 0x5479 marca_cerca    Lo apunta
+C 0x5479 si: cerca de la valla
+L 0x547E vallas_del_disco    El disco rebota
+C 0x547E no: contra la valla
+C 0x5482 no: cerca de la valla
+C 0x5486 la columna de la camara
+L 0x5493 disco_valla_lado    La X de la valla segun la camara
+C 0x5496 Y para el disco
+C 0x549A su rumbo
+C 0x549D la columna de la camara
+C 0x54A5 su X
+C 0x54A8 las de arriba y abajo
+C 0x54AB la fraccion de X
+C 0x54AF da la vuelta
+L 0x54B5 disco_valla_derecha    A la derecha
+C 0x54B5 su X
+C 0x54BB la fraccion de X
+L 0x54C3 disco_rebota    Rebota y pierde un cuarto de velocidad
+C 0x54C3 su X
+C 0x54C6 su rumbo
+C 0x54C9 las dos velocidades por tres cuartos, y el tiro pasa a ser pase
+C 0x54CC lleva el disco?
+C 0x54D2 el rebote
+C 0x54D4 el sonido pedido
+L 0x54D7 disco_valla_alto    Las de arriba y abajo
+C 0x54D7 la fila de la camara
+L 0x54E3 disco_valla_alto_y    La Y segun la camara
+C 0x54E6 Y para el disco
+C 0x54EA su rumbo
+C 0x54ED la fila de la camara
+C 0x54F5 la Y del disco
+C 0x54F9 la fraccion de Y
+L 0x5504 disco_valla_abajo    La de abajo
+C 0x5504 la Y del disco
+C 0x5509 la fraccion de Y
+L 0x5511 disco_rebota_alto    Rebota
+C 0x5511 la Y del disco
+C 0x5514 su rumbo
+C 0x5517 el rebote
+C 0x5519 el sonido pedido
+C 0x551C las dos velocidades por tres cuartos, y el tiro pasa a ser pase
+L 0x551F pierde_un_cuarto    Las dos velocidades por tres cuartos, y el tiro pasa a ser pase: ya se puede coger
+C 0x551F la ficha de ahora, a salvo
+C 0x5521 la ficha del disco
+C 0x5525 no: tirando
+C 0x5529 si: pasando
+C 0x552F la ficha del disco
+C 0x5535 la ficha del disco
+C 0x5538 su velocidad de alto
+C 0x553E su velocidad de alto
+L 0x5542 por_tres_cuartos    HL
+C 0x5542 una vez
+C 0x5544 por 2
+C 0x5545 tres
+C 0x5548 entre cuatro
+B 0x554F =====  Quien tropieza con quien  =====
+L 0x554F tropiezos    Cada uno de los seis contra los otros cinco
+C 0x554F la ficha del primer jugador
+C 0x5553 los sprites del primero
+C 0x5558 que ficha se mira, de 0 a 6
+L 0x555B tropieza_uno    Si esta en pantalla
+C 0x555B en pantalla?
+C 0x5563 los sprites del primero
+C 0x5566 que rutina le toca al primero
+L 0x5569 contra_otro    El otro
+C 0x556C fuera de la vista: no
+C 0x556F que ficha se mira, de 0 a 6
+C 0x5577 consigo mismo: no
+C 0x557D doce puntos a la derecha...
+C 0x557F la Y del cuerpo
+C 0x5585 ...o a la izquierda
+C 0x5587 la distancia, siempre positiva
+L 0x5589 cerca_de_alto    A menos de 12 puntos de alto
+C 0x558B el siguiente
+C 0x558E la distancia de alto
+C 0x5593 su X
+C 0x559B la distancia, siempre positiva
+L 0x559D cerca_de_lado    Y a menos de 12 de lado
+C 0x55A2 la distancia de alto
+C 0x55A5 por donde se tocan menos
+C 0x55A9 lo aparta de arriba abajo
+C 0x55AA la Y del cuerpo
+C 0x55AD la Y de la cara
+L 0x55B2 aparta_de_lado    Lo aparta de lado
+C 0x55B5 su X
+C 0x55B8 su X
+L 0x55BB apunta_tropiezo    Se guarda con quien
+C 0x55BB si: ha tropezado
+C 0x55C2 con quien ha tropezado
+L 0x55C9 otro_mas    El siguiente
+C 0x55D1 sus sprites
+C 0x55D8 no: ha tropezado
+L 0x55DC siguiente_tropiezo    El jugador siguiente
+C 0x55DC que ficha se mira, de 0 a 6
+C 0x55E0 que ficha se mira, de 0 a 6
+C 0x55E6 sus sprites
+C 0x55EB la ficha siguiente
+C 0x55F0 si esta en pantalla
+B 0x55F3 =====  Coger el disco  =====
+L 0x55F3 coge_el_disco    Le basta tocarlo, con el cuerpo o con el palo
+C 0x55F3 cuadros sin que nadie pueda cogerlo
+C 0x55F6 recien pasado, tirado o robado: todavia no
+C 0x55F8 su estado
+C 0x55FB caido o ya con el: no
+C 0x55FE de quien es el disco
+C 0x5602 lo lleva alguien?
+C 0x5606 que ficha se mira, de 0 a 6
+C 0x560D del mismo equipo no se quita
+L 0x5612 lo_lleva_el_dos    El equipo 2
+L 0x5615 con_el_cuerpo    A menos de 8 puntos
+C 0x5615 la X del disco
+C 0x5618 su X
+C 0x561D la distancia, siempre positiva
+L 0x561F alto_del_cuerpo    Y de alto
+C 0x5621 el mismo equipo no se lo quita
+C 0x5624 la Y del disco
+C 0x5627 la Y del cuerpo
+C 0x562C la distancia, siempre positiva
+L 0x562E dentro_del_cuerpo    Menos de 8
+C 0x5630 el mismo equipo no se lo quita
+L 0x5633 toca_el_disco    Suelto se coge; tirado, le rebota
+C 0x5633 el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x563A se lo quita a quien lo tuviera
+C 0x5640 6 veces
+L 0x5642 quita_a_todos    Los seis
+C 0x5647 si: lleva el disco
+C 0x564B hacia donde mira
+C 0x5652 el disco, a su palo
+L 0x565E cogido_arriba    Mirando arriba
+L 0x5668 cogido    Donde queda
+C 0x5669 su X
+C 0x566C la X del disco
+C 0x5670 la Y del cuerpo
+C 0x5673 la Y del disco
+C 0x5676 el estado del disco: 7, lo llevan; 3, tiro; 2, pase
+C 0x5679 lo lleva alguien, y ya no es pase ni tiro
+C 0x567F que ficha se mira, de 0 a 6
+C 0x5682 quien lleva el disco
+C 0x5685 16 cuadros sin que se lo puedan quitar
+C 0x5687 cuadros sin que nadie pueda cogerlo
+L 0x568B le_da_el_tiro    El tiro le da: rebota a media velocidad
+C 0x568B la ficha de ahora, a salvo
+C 0x568D la ficha del disco
+C 0x5691 el tiro pasa a ser pase
+C 0x5695 si: pasando
+C 0x5699 su rumbo
+C 0x569F da la vuelta de lado
+C 0x56A2 izquierda por derecha
+L 0x56A5 rebota_alto    Y de arriba abajo
+C 0x56AA arriba por abajo
+L 0x56AD media_velocidad    Las dos, a la mitad
+C 0x56AD su rumbo
+C 0x56B0 su velocidad de lado, la fraccion
+C 0x56B3 los puntos por cuadro
+C 0x56BA su velocidad de lado, la fraccion
+C 0x56BD los puntos por cuadro
+C 0x56C0 su velocidad de alto, la fraccion
+C 0x56C3 los puntos por cuadro
+C 0x56CA su velocidad de alto, la fraccion
+C 0x56CD los puntos por cuadro
+C 0x56D0 20 cuadros sin que nadie lo coja
+L 0x56D7 con_el_palo    El mismo equipo no se lo quita
+C 0x56D7 de quien es el disco
+C 0x56DF que ficha se mira, de 0 a 6
+C 0x56E6 del 0 al 2, el equipo 1; del 3 al 5, el 2
+L 0x56EB palo_del_dos    El equipo 2
+L 0x56EE mira_el_palo    La punta del palo segun donde mira
+C 0x56EE y sus sprites
+C 0x56F0 que ficha se mira, de 0 a 6
+C 0x56F6 por 4
+C 0x56F8 el sprite de su palo
+C 0x56F9 el palo del primero
+C 0x56FF hacia donde mira
+L 0x570C palo_hacia_arriba    Mirando arriba
+L 0x5710 palo_de_lado    Y de lado
+L 0x5716 punta_de_lado    A menos de 4 puntos de lado
+C 0x5716 su X
+C 0x571B la X del disco
+C 0x5721 la distancia, siempre positiva
+L 0x5723 punta_cerca    Si
+C 0x5727 la Y del palo
+C 0x572C la Y del disco
+C 0x5732 la distancia, siempre positiva
+L 0x5734 punta_de_alto    Y a menos de 10 de alto
+C 0x5738 suelto se coge
+L 0x573C punta_lejos    No llega
+B 0x573F =====  La porteria y el portero  =====
+L 0x573F porteria_para_jugador    Un jugador no la atraviesa: se queda en el borde
+C 0x573F no: junto a la porteria, por abajo
+C 0x5743 no: junto a la porteria, por arriba
+C 0x5747 no: contra la porteria
+C 0x574B bordes de la porteria en pantalla, en E026 a E029
+C 0x574E FF: no se ve porteria
+C 0x5751 por donde la toca
+C 0x5754 justo encima
+C 0x5758 justo debajo
+C 0x5760 pegado a ella
+C 0x5768 el borde izquierdo de la caja
+C 0x576B su X
+C 0x576E su X
+C 0x5771 la fraccion de X
+C 0x5775 no: rumbo a la derecha
+L 0x577B por_la_derecha_de_la_red    Por la derecha
+C 0x577F el derecho
+C 0x5782 su X
+C 0x5785 su X
+C 0x5788 la fraccion de X
+C 0x578C no: rumbo a la izquierda
+L 0x5790 por_arriba_de_la_red    Por arriba
+C 0x5794 el de arriba
+C 0x5797 la Y del cuerpo
+C 0x579A la Y de la cara
+C 0x579D la fraccion de Y
+C 0x57A1 no: rumbo abajo
+L 0x57A5 mira_hacia_arriba    Marca de arriba
+C 0x57A5 si: junto a la porteria, por arriba
+L 0x57AA por_abajo_de_la_red    Por abajo
+C 0x57AD el de abajo
+C 0x57B0 la Y del cuerpo
+C 0x57B3 la Y de la cara
+C 0x57B6 la fraccion de Y
+C 0x57BA no: rumbo arriba
+L 0x57BE mira_hacia_abajo    Marca de abajo
+C 0x57BE si: junto a la porteria, por abajo
+L 0x57C3 porteria_para_disco    Gol o rebote en la red
+C 0x57C3 bordes de la porteria en pantalla, en E026 a E029
+C 0x57C9 la columna de la camara
+C 0x57CC la vista en la mitad izquierda o en la derecha?
+C 0x57D0 el derecho
+C 0x57D3 la boca de la izquierda, 20 puntos mas adentro que para un jugador
+C 0x57D6 el derecho
+L 0x57DB boca_derecha    La de la derecha
+C 0x57DB el borde izquierdo de la caja
+C 0x57E1 el borde izquierdo de la caja
+L 0x57E4 encoge_porteria    El disco es mas pequeno: 5 puntos menos por cada lado
+C 0x57E4 el borde izquierdo de la caja
+C 0x57EA el borde izquierdo de la caja
+C 0x57ED el derecho
+C 0x57F3 el derecho
+C 0x57F6 el de arriba
+C 0x57F9 seis por arriba
+C 0x57FC el de arriba
+C 0x57FF el de abajo
+C 0x5802 y siete por abajo
+C 0x5805 el de abajo
+C 0x5808 la caja de E026 a E029 contra el sprite IY
+C 0x580B por la izquierda?
+C 0x580F el borde izquierdo de la caja
+C 0x5812 su X
+C 0x5815 la fraccion de X
+C 0x5819 la columna de la camara
+C 0x581C en la porteria derecha, por ahi se entra
+L 0x5820 rebota_en_la_red    Por ahi no hay boca: rebota
+C 0x5820 su rumbo
+C 0x5823 izquierda por derecha
+C 0x5825 su rumbo
+L 0x582A disco_por_la_derecha    Por la derecha?
+C 0x582E el derecho
+C 0x5831 su X
+C 0x5834 la fraccion de X
+C 0x5838 la columna de la camara
+C 0x583B la vista en la mitad izquierda o en la derecha?
+C 0x583D en la izquierda, por ahi se entra
+L 0x583F rebota_en_la_red_b    Rebota
+C 0x583F su rumbo
+C 0x5842 izquierda por derecha
+C 0x5844 su rumbo
+L 0x5847 disco_por_arriba    Por arriba
+C 0x584B el de arriba
+C 0x584E la Y del disco
+C 0x5851 la fraccion de Y
+L 0x5857 disco_por_abajo    O por abajo
+C 0x585A el de abajo
+C 0x585D la Y del disco
+C 0x5860 la fraccion de Y
+L 0x5864 rebota_de_alto    Rebota y pierde un cuarto
+C 0x5864 su rumbo
+C 0x5867 arriba por abajo
+C 0x5869 su rumbo
+C 0x586C las dos velocidades por tres cuartos, y el tiro pasa a ser pase
+C 0x586F el rebote
+C 0x5871 el sonido pedido
+C 0x5874 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x5877 se queda solo lo del portero
+C 0x5879 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+L 0x587D entra_por_la_izquierda    Tiene que ir hacia ella...
+C 0x587D rumbo a la derecha?
+C 0x5883 ...a 1/16 de punto por cuadro o mas
+C 0x5886 su velocidad de lado, la fraccion
+C 0x588A los puntos por cuadro
+C 0x5893 el periodo, de 0 a 2
+C 0x5896 el segundo periodo? van con los campos cambiados
+L 0x589C entra_por_la_derecha    Lo mismo en la izquierda: el disco viene de la derecha
+C 0x589C rumbo a la izquierda?
+C 0x58A2 a 1/16 de punto por cuadro o mas
+C 0x58A5 su velocidad de lado, la fraccion
+C 0x58A9 los puntos por cuadro
+C 0x58B2 el periodo, de 0 a 2
+C 0x58B5 el segundo periodo? van con los campos cambiados
+L 0x58B9 gol_del_dos    Marca el equipo 2
+L 0x58BD gol_del_uno    Marca el equipo 1
+L 0x58BF gol    Se apunta y el disco se para
+C 0x58BF lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x58C2 la ficha del disco
+C 0x58C8 su velocidad de lado, la fraccion
+C 0x58CC sus dos velocidades a cero
+C 0x58CF los copia
+C 0x58D1 la bocina del gol
+C 0x58D3 el sonido pedido
+B 0x58D6 =====  El portero para  =====
+L 0x58D6 portero_para    Al disco suelto que le llega
+C 0x58D6 de quien es el disco
+C 0x58D9 lo lleva alguien?
+C 0x58DB si lo lleva alguien, lo atraviesa
+C 0x58DC lo mismo con el portero
+C 0x58DF FF: no hay portero a la vista
+C 0x58E2 el borde izquierdo de la caja
+C 0x58E5 cinco puntos menos a cada lado: el disco es pequeno
+C 0x58E8 el borde izquierdo de la caja
+C 0x58EB el derecho
+C 0x58F1 el derecho
+C 0x58F4 el de arriba
+C 0x58FA el de arriba
+C 0x58FD el de abajo
+C 0x5903 el de abajo
+C 0x5906 por donde le ha dado
+C 0x5909 la columna de la camara
+C 0x590C la vista en la mitad izquierda o en la derecha?
+C 0x5910 de frente, el de la derecha
+C 0x5914 el borde izquierdo de la caja
+C 0x5917 su X
+C 0x591A su X
+C 0x5920 cuadros desde el ultimo boton del que defiende la derecha
+C 0x5923 la fraccion de X
+L 0x5929 frente_al_izquierdo    De frente, el de la izquierda
+C 0x592D el derecho
+C 0x5930 su X
+C 0x5933 su X
+C 0x5939 cuadros desde el ultimo boton del que defiende la izquierda
+C 0x593C la fraccion de X
+L 0x5940 rechaza_o_atrapa    Con un boton apretado en los 32 cuadros de antes, lo atrapa
+C 0x5944 si no, lo rechaza
+C 0x5947 izquierda por derecha
+C 0x5949 su rumbo
+C 0x594C el portero la para
+C 0x594E el sonido pedido
+L 0x5951 le_da_por_arriba    Por arriba
+C 0x5955 el de arriba
+C 0x5958 la Y del disco
+C 0x595E la fraccion de Y
+L 0x5964 le_da_por_abajo    Por abajo
+C 0x5968 su X
+L 0x5971 rebota_por_abajo    Rebota
+C 0x5971 el de abajo
+C 0x5974 la Y del disco
+C 0x597A la fraccion de Y
+L 0x597E portero_desvia    Desviado de arriba abajo
+C 0x597E su rumbo
+C 0x5981 arriba por abajo
+C 0x5983 su rumbo
+C 0x5987 la linea donde seria icing
+C 0x598A las dos velocidades por tres cuartos, y el tiro pasa a ser pase
+L 0x598E lo_atrapa    Se queda el disco: saque
+C 0x598E su X
+C 0x5994 su rumbo
+C 0x5999 el disco, quieto
+C 0x599F la ficha de ahora, a salvo
+C 0x59A5 a cero
+C 0x59A7 todos iguales
+C 0x59A9 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x59AC bit 7: disco parado
+C 0x59AE lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x59B1 las cinco voces y los tres volumenes
+C 0x59B4 el silbato
+C 0x59B6 el sonido pedido
+C 0x59B9 el saque, en la esquina de ese lado
+C 0x59BB la columna del disco
+L 0x59C4 atrapa_abajo    Abajo o arriba
+C 0x59C4 la fila del disco
+L 0x59CD atrapa_saque    La marca del saque
+C 0x59D0 donde se saca
+L 0x59D4 tocado_por_dentro    FALLO: mira en C un bit que 0x5A9B deja en A; no se cumple nunca
+C 0x59D7 su X
+C 0x59DA se queda el disco
+L 0x59DD portero_para_jugador    Un jugador choca con el portero y sale rebotado
+C 0x59DD lo mismo con el portero
+C 0x59E3 la caja de E026 a E029 contra el sprite IY
+C 0x59EA el borde izquierdo de la caja
+C 0x59ED su X
+C 0x59F0 su X
+C 0x59F3 la fraccion de X
+L 0x59F9 choca_por_la_derecha    Por la derecha
+C 0x59FD el derecho
+C 0x5A00 su X
+C 0x5A03 su X
+C 0x5A06 la fraccion de X
+L 0x5A0A da_la_vuelta_lado    De lado
+C 0x5A0A su rumbo
+C 0x5A0D izquierda por derecha
+C 0x5A0F su rumbo
+L 0x5A12 choca_por_arriba    Por arriba
+C 0x5A16 el de arriba
+C 0x5A19 la Y del cuerpo
+C 0x5A1C la Y de la cara
+C 0x5A1F la fraccion de Y
+L 0x5A25 choca_por_abajo    Por abajo
+C 0x5A28 el de abajo
+C 0x5A2B la Y del cuerpo
+C 0x5A2E la Y de la cara
+C 0x5A31 la fraccion de Y
+L 0x5A35 da_la_vuelta_alto    De arriba abajo
+C 0x5A35 su rumbo
+C 0x5A38 arriba por abajo
+C 0x5A3A su rumbo
+L 0x5A3E por_donde_toca    La caja de E026 a E029 contra el sprite IY. C: 0 arriba, 1 abajo, 2 izquierda, 3 derecha; 6 y 7, a menos de 16 puntos
+C 0x5A40 el borde izquierdo de la caja
+C 0x5A43 su X
+C 0x5A46 a la izquierda de la caja
+C 0x5A47 la distancia, siempre positiva
+C 0x5A49 cuatro puntos de borde
+L 0x5A4F borde_derecho    El derecho
+C 0x5A4F el derecho
+C 0x5A52 su X
+L 0x5A5D borde_de_arriba    El de arriba
+C 0x5A5D el de arriba
+C 0x5A60 la Y del cuerpo
+C 0x5A65 la distancia, siempre positiva
+L 0x5A6D borde_de_abajo    El de abajo
+C 0x5A6D el de abajo
+C 0x5A70 la Y del cuerpo
+L 0x5A7C casi_por_arriba    A menos de 16 por encima
+C 0x5A7E el de arriba
+C 0x5A83 la Y del cuerpo
+L 0x5A8A casi_por_abajo    A menos de 16 por debajo
+C 0x5A8C el de abajo
+C 0x5A91 la Y del cuerpo
+L 0x5A98 fuera_de_la_caja    No la toca
+L 0x5A9B dentro_del_todo    FALLO: el 10 se queda en A, y quien llama lo busca en C
+L 0x5A9E cuenta_botones    Los cuadros desde que cada equipo apreto un boton
+C 0x5A9E a quien se lleva del 2
+C 0x5AA1 al que se lleva del equipo 2
+C 0x5AA4 que ficha se mira, de 0 a 6
+C 0x5AAA a quien se lleva del 1
+C 0x5AAD o del 1
+C 0x5AAF el periodo, de 0 a 2
+C 0x5AB2 el segundo periodo? van con los campos cambiados
+L 0x5AB6 del_portero_izquierdo    El equipo que defiende la izquierda
+C 0x5AB6 las teclas del que se mira
+C 0x5AB9 cualquiera de los dos botones
+C 0x5ABE cuadros desde el ultimo boton del que defiende la izquierda
+L 0x5AC3 sube_la_izquierda    Uno mas, hasta 255
+C 0x5AC3 cuadros desde el ultimo boton del que defiende la izquierda
+C 0x5ACB cuadros desde el ultimo boton del que defiende la izquierda
+L 0x5ACF es_del_dos_boton    El equipo 2
+C 0x5ACF el periodo, de 0 a 2
+C 0x5AD2 el segundo periodo? van con los campos cambiados
+L 0x5AD6 del_portero_derecho    El que defiende la derecha
+C 0x5AD6 las teclas del que se mira
+C 0x5AD9 cualquiera de los dos botones
+C 0x5ADE cuadros desde el ultimo boton del que defiende la derecha
+L 0x5AE3 sube_la_derecha    Uno mas
+C 0x5AE3 cuadros desde el ultimo boton del que defiende la derecha
+C 0x5AEB cuadros desde el ultimo boton del que defiende la derecha
+L 0x5AEE sin_contar    Ya esta
+L 0x5AEF caja_de_la_porteria    Bordes de la porteria en pantalla, en E026 a E029; FF si no se ve
+C 0x5AEF la izquierda
+C 0x5AF2 la columna de la camara
+C 0x5AF5 las doce primeras columnas de la vista
+C 0x5AFD y la derecha
+L 0x5B00 lee_la_caja    Izquierda y derecha, de la tabla
+C 0x5B03 por 2
+C 0x5B06 el borde izquierdo de la caja
+C 0x5B0B el derecho
+C 0x5B0E la fila de la camara
+C 0x5B11 por 8
+C 0x5B15 y la altura, segun la camara
+C 0x5B18 el de arriba
+C 0x5B1B 68 puntos de alto
+C 0x5B1D el de abajo
+L 0x5B21 sin_porteria    Ninguna a la vista
+L 0x5B24 caja_del_portero    Lo mismo con el portero
+C 0x5B24 la altura del portero de la izquierda
+C 0x5B27 Los del portero izquierdo
+C 0x5B2A la columna de la camara
+C 0x5B2D el izquierdo
+C 0x5B35 y el derecho
+C 0x5B38 Los del derecho
+L 0x5B3B lee_caja_portero    De la tabla
+C 0x5B3E por 2
+C 0x5B41 el borde izquierdo de la caja
+C 0x5B46 el derecho
+C 0x5B52 arriba del todo, 4 puntos menos
+L 0x5B56 portero_abajo    Y abajo del todo
+C 0x5B5A 4 puntos mas
+L 0x5B5C alto_del_portero    Su altura, segun la camara
+C 0x5B5C la fila de la camara
+C 0x5B5F por 8
+C 0x5B66 por 4
+C 0x5B6C el de arriba
+C 0x5B6F 28 puntos de alto
+C 0x5B72 el de abajo
+L 0x5B76 sin_portero    Ninguno a la vista
+D 0x5B79 0x5B91 bordes_porteria_izquierda  Los bordes de la porteria izquierda para cada columna de la camara: parejas (izquierda, derecha)
+F 0x5B79 2
+D 0x5B91 0x5BAD bordes_porteria_derecha  Los de la derecha
+F 0x5B91 2
+D 0x5BAD 0x5BC5 bordes_portero_izquierdo  Los del portero izquierdo
+F 0x5BAD 2
+D 0x5BC5 0x5BE1 bordes_portero_derecho  Los del derecho
+F 0x5BC5 2
+D 0x5BE1 0x5BEE valla_x_jugador  La X de las vallas de los lados para un jugador
+F 0x5BE1 13
+D 0x5BEE 0x5BFB valla_x_disco  Y para el disco
+F 0x5BEE 13
+D 0x5BFB 0x5C05 valla_y_jugador  La Y de las vallas de arriba y abajo: donde para y donde ya mira hacia dentro
+F 0x5BFB 2
+D 0x5C05 0x5C0A valla_y_disco  Y para el disco
+F 0x5C05 5
+B 0x5C0A =====  La camara  =====
+L 0x5C0A sigue_al_disco    Salta media pantalla cuando el disco se acerca a un borde
+C 0x5C0A las marcas de la camara, de lado
+C 0x5C0D la X del disco
+C 0x5C10 a 48 puntos del borde izquierdo
+L 0x5C1A borde_derecha    A 48 del derecho
+L 0x5C22 mira_alto_camara    Lo mismo arriba y abajo
+C 0x5C23 la Y del disco
+C 0x5C26 48 puntos
+L 0x5C30 borde_abajo    Abajo
+L 0x5C38 mueve_camara    Dos casillas de lado y dos de alto por cuadro
+C 0x5C38 una casilla de lado
+C 0x5C3B una casilla de lado
+C 0x5C3E una casilla de alto
+C 0x5C41 una casilla de alto
+C 0x5C44 las marcas de la camara, de lado
+L 0x5C4B paso_de_lado    Una casilla de lado
+C 0x5C4B el salto: 18 columnas
+C 0x5C4D lo que mide un salto
+C 0x5C50 y la ultima, la 36
+C 0x5C52 la ultima casilla
+C 0x5C55 las marcas de la camara, de lado
+C 0x5C58 las marcas del eje
+C 0x5C5B la columna de la camara
+C 0x5C5E la casilla de la camara
+C 0x5C61 lo que queda del salto de lado
+C 0x5C64 lo que queda del salto
+C 0x5C67 lo comun de los dos ejes
+C 0x5C6A las marcas de la camara, de lado
+C 0x5C70 las marcas del eje
+C 0x5C74 las marcas de la camara, de lado
+C 0x5C77 la casilla de la camara
+C 0x5C7A la columna de la camara
+C 0x5C7D lo que queda del salto
+C 0x5C80 lo que queda del salto de lado
+L 0x5C84 paso_de_alto    Una casilla de alto
+C 0x5C84 el salto: 5 filas
+C 0x5C86 lo que mide un salto
+C 0x5C89 y la ultima, la 10
+C 0x5C8B la ultima casilla
+C 0x5C8E las marcas de la camara, de alto
+C 0x5C91 las marcas del eje
+C 0x5C94 la fila de la camara
+C 0x5C97 la casilla de la camara
+C 0x5C9A lo que queda del salto de alto
+C 0x5C9D lo que queda del salto
+C 0x5CA0 lo comun de los dos ejes
+C 0x5CA3 las marcas del eje
+C 0x5CA6 las marcas de la camara, de alto
+C 0x5CA9 la casilla de la camara
+C 0x5CAC la fila de la camara
+C 0x5CAF lo que queda del salto
+C 0x5CB2 lo que queda del salto de alto
+L 0x5CB6 un_paso    Lo comun de los dos ejes
+C 0x5CB6 las marcas del eje
+C 0x5CBA bit 4: ya esta moviendose hacia atras
+C 0x5CBE bit 5: hacia delante
+C 0x5CC2 bits 2 y 3: lo pide el disco
+C 0x5CCA bit 0: ya esta en el borde
+C 0x5CD2 lo que mide un salto
+C 0x5CD5 lo que queda del salto
+L 0x5CD8 atras    Una casilla menos
+C 0x5CD8 la casilla de la camara
+C 0x5CDC la casilla de la camara
+C 0x5CE2 bit 0: ha llegado al borde
+L 0x5CE7 atras_cuenta    Queda salto?
+C 0x5CE7 lo que queda del salto
+C 0x5CEB lo que queda del salto
+L 0x5CF2 atras_corre    Todo se mueve 8 puntos al reves
+L 0x5CF6 empieza_adelante    Hacia delante
+C 0x5CFE lo que mide un salto
+C 0x5D01 lo que queda del salto
+L 0x5D04 adelante    Una casilla mas
+C 0x5D04 la ultima casilla
+C 0x5D08 la casilla de la camara
+C 0x5D0C la casilla de la camara
+C 0x5D13 bit 1: ha llegado al otro borde
+L 0x5D18 adelante_cuenta    Queda salto?
+C 0x5D18 lo que queda del salto
+C 0x5D1C lo que queda del salto
+L 0x5D23 adelante_corre    Ocho puntos al reves
+L 0x5D25 corre_todo    Los sprites, con la pista
+C 0x5D25 de que eje se trata
+C 0x5D29 sin lo de lado
+C 0x5D2B las marcas del eje
+C 0x5D2E las marcas de la camara, de lado
+C 0x5D31 el fondo, a pintar
+C 0x5D33 las marcas de la camara, de lado
+L 0x5D37 corre_sprites    De que eje se trata
+C 0x5D38 la ficha del primer jugador
+C 0x5D3C los sprites del primero
+C 0x5D41 que ficha se mira, de 0 a 6
+C 0x5D44 la ultima casilla
+L 0x5D50 corre_de_alto    De arriba abajo
+C 0x5D50 de arriba abajo
+L 0x5D55 corre_lado    De lado
+C 0x5D55 la X del palo del primero
+L 0x5D58 corre_uno_lado    Los seis
+C 0x5D59 en pantalla?
+C 0x5D5F su X
+C 0x5D63 se sale de la pantalla?
+C 0x5D67 su X
+C 0x5D6A su X
+L 0x5D72 sale_por_un_lado    Fuera de la vista
+C 0x5D72 las marcas de la camara, de lado
+L 0x5D7C siguiente_lado    El siguiente
+C 0x5D7D ficha, sprites y palo del siguiente
+C 0x5D84 y el disco
+C 0x5D88 la X del disco
+L 0x5D8C corre_alto    De arriba abajo
+C 0x5D8C el palo del primero
+L 0x5D8F corre_uno_alto    Los seis
+C 0x5D90 en pantalla?
+C 0x5D96 la Y del cuerpo
+C 0x5D9A se sale por abajo?
+C 0x5D9E o por arriba
+C 0x5DA2 la Y del cuerpo
+C 0x5DA5 la Y de la cara
+L 0x5DAD sale_por_arriba    Fuera de la vista
+C 0x5DAD las marcas de la camara, de alto
+L 0x5DB9 siguiente_alto    El siguiente
+C 0x5DBA ficha, sprites y palo del siguiente
+C 0x5DC1 y el disco
+C 0x5DC5 la Y del disco
+L 0x5DC9 otra_ficha    Ficha, sprites y palo del siguiente
+C 0x5DC9 la ficha siguiente
+C 0x5DCE sus sprites
+C 0x5DD3 el siguiente palo
+C 0x5DD7 que ficha se mira, de 0 a 6
+C 0x5DDB que ficha se mira, de 0 a 6
+B 0x5DDF =====  Los porteros  =====
+L 0x5DDF porteros    Solo el que se ve
+C 0x5DDF el portero de la izquierda
+L 0x5DE5 un_portero    Los dos
+C 0x5DE6 sus dibujos, que comparten sitio
+C 0x5DE9 la columna de la camara
+C 0x5DEC la columna del portero
+C 0x5DF0 esta en la vista?
+L 0x5DF8 a_la_vista    Se mueve uno de cada cuatro cuadros
+C 0x5DF8 la cuenta de cuadros
+C 0x5DFF quien lo lleva y si se prepara
+C 0x5E02 media casilla
+L 0x5E05 pinta_portero    Los caracteres y el sprite
+C 0x5E05 lo que hay que pintar de el
+C 0x5E09 la casilla de la pantalla y los seis caracteres
+C 0x5E0C el sprite rojo que lleva encima
+L 0x5E11 portero_fuera    Su sprite, fuera
+C 0x5E11 el sprite del portero
+C 0x5E14 su X
+C 0x5E17 a cero
+C 0x5E1C todos iguales
+C 0x5E1E sus sprites
+L 0x5E27 porteros_a_su_sitio    Las dos fichas del principio
+C 0x5E27 Columna, media fila, marcas y cinco a cero
+C 0x5E2A el portero de la izquierda
+C 0x5E30 los copia
+D 0x5E33 0x5E43 fichas_de_porteros  Columna, media fila, marcas y cinco a cero: el de la izquierda y el de la derecha
+F 0x5E33 8
+L 0x5E43 manda_portero    Quien lo lleva y si se prepara
+C 0x5E43 las teclas, o el programa
+C 0x5E46 las teclas del que se mira
+C 0x5E49 arriba o abajo
+C 0x5E4E sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5E51 sin lo de alto
+C 0x5E54 sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+L 0x5E57 mira_si_se_prepara    Con el disco cerca cambia de postura
+C 0x5E57 la columna del disco
+C 0x5E5A de la columna 8 a la 15
+L 0x5E62 postura_normal    De pie
+C 0x5E62 sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5E6A hay que volver a pintarlo
+C 0x5E6C sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+L 0x5E70 cerca_del_derecho    De la 50 a la 59
+L 0x5E78 postura_de_parar    Agachado
+C 0x5E78 sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5E80 sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+L 0x5E84 mueve_portero    Media casilla
+C 0x5E84 las marcas de la camara, de lado
+C 0x5E87 sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5E8F sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+L 0x5E95 lo_piden    Si se aprieta
+C 0x5E95 las teclas del que se mira
+C 0x5E98 arriba o abajo
+L 0x5E9B sube_portero    Hacia arriba
+C 0x5E9B sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5EA1 hasta la media fila 28
+C 0x5EA3 su altura, en medias filas
+C 0x5EA7 su altura, en medias filas
+L 0x5EAC baja_portero    O hacia abajo, hasta la 35
+C 0x5EAE su altura, en medias filas
+C 0x5EB2 su altura, en medias filas
+L 0x5EB5 a_repintar    La vista, a pintar
+L 0x5EB8 donde_se_pinta    La casilla de la pantalla y los seis caracteres
+C 0x5EB8 la fila de la camara
+C 0x5EBB su altura, en medias filas
+C 0x5EBF entre ocho: de puntos a casillas
+C 0x5EC5 por 32
+C 0x5EC9 32 caracteres por fila
+C 0x5ECF la columna de la camara
+C 0x5ED2 la columna del portero
+L 0x5EE0 asoma_izquierda    Se ve solo la columna derecha
+L 0x5EE3 media_anchura    Una sola columna
+L 0x5EE5 apunta_sitio    En la tabla de nombres
+C 0x5EE8 lo que hay que pintar de el
+C 0x5EEE lo que hay que pintar de el
+C 0x5EF3 la tabla de nombres
+C 0x5EF7 byte alto
+C 0x5EFA su sitio en la pantalla
+C 0x5EFD sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x5F01 que dibujo: porteria...
+C 0x5F04 por 8
+C 0x5F0E ...hacia donde se mueve, si esta preparado...
+C 0x5F10 por 4
+C 0x5F13 por 2
+L 0x5F17 media_fila    ...y si cae en media fila
+C 0x5F17 su altura, en medias filas
+C 0x5F1C por 2
+C 0x5F1E por 2
+C 0x5F24 Doce dibujos de 2 x 3 caracteres
+C 0x5F28 byte alto
+C 0x5F2B sus caracteres
+D 0x5F2F 0x5F77 caracteres_del_portero  Doce dibujos de 2 x 3 caracteres: seis del de la izquierda y seis del de la derecha
+F 0x5F2F 6
+L 0x5F77 dibujos_de_porteros    Los dos porteros usan los mismos 32 caracteres: se cambian al pasar la camara por el centro
+C 0x5F77 donde se saca
+C 0x5F7B al sacar de una esquina, segun donde se saque
+C 0x5F7D la columna de la camara
+C 0x5F80 la vista en la mitad izquierda o en la derecha?
+L 0x5F86 dibujos_al_vuelo    Justo al cruzar el centro
+C 0x5F86 la columna de la camara
+L 0x5F98 dibujos_del_derecho    Los del portero de la derecha, a los tres tercios
+C 0x5F98 que la interrupcion no toque la VRAM a la vez
+C 0x5F99 32 caracteres
+C 0x5F9C dibujos del tercio 1, desde el 10
+C 0x5F9F 256 bytes
+C 0x5FA5 32 caracteres
+C 0x5FA8 dibujos del tercio 2, desde el 10
+C 0x5FAB 256 bytes
+C 0x5FB1 32 caracteres
+C 0x5FB4 dibujos del tercio 3, desde el 10
+C 0x5FB7 256 bytes
+C 0x5FBD Sus colores
+C 0x5FC0 colores del tercio 1, desde el 10
+C 0x5FC3 256 bytes
+C 0x5FC9 Sus colores
+C 0x5FCC colores del tercio 2, desde el 10
+C 0x5FCF 256 bytes
+C 0x5FD5 Sus colores
+C 0x5FD8 colores del tercio 3, desde el 10
+C 0x5FDB 256 bytes
+C 0x5FE1 ya puede
+L 0x5FE3 dibujos_del_izquierdo    Los del de la izquierda
+C 0x5FE3 que la interrupcion no toque la VRAM a la vez
+C 0x5FE4 32 caracteres
+C 0x5FE7 dibujos del tercio 1, desde el 10
+C 0x5FEA 256 bytes
+C 0x5FF0 32 caracteres
+C 0x5FF3 dibujos del tercio 2, desde el 10
+C 0x5FF6 256 bytes
+C 0x5FFC 32 caracteres
+C 0x5FFF dibujos del tercio 3, desde el 10
+C 0x6002 256 bytes
+C 0x6008 Sus colores
+C 0x600B colores del tercio 1, desde el 10
+C 0x600E 256 bytes
+C 0x6014 Sus colores
+C 0x6017 colores del tercio 2, desde el 10
+C 0x601A 256 bytes
+C 0x6020 Sus colores
+C 0x6023 colores del tercio 3, desde el 10
+C 0x6026 256 bytes
+C 0x602C ya puede
+L 0x602E sprite_del_portero    El sprite rojo que lleva encima
+C 0x602E la fila de la camara
+C 0x6031 su altura, en medias filas
+C 0x6035 entre ocho: de puntos a casillas
+C 0x6038 por 8
+C 0x603C sus marcas: 0 sube, 1 baja, 2 el de la derecha, 3 repintar, 7 agachado
+C 0x6042 por 2
+C 0x6044 por 2
+C 0x604E por 8
+L 0x6053 sprite_media_fila    Que sprite
+C 0x6053 su altura, en medias filas
+C 0x6058 por 4
+C 0x605E Doce
+C 0x6064 el sprite del portero
+C 0x6068 la columna de la camara
+C 0x606B la columna del portero
+C 0x606F por 8
+C 0x6075 su X
+C 0x6079 su dibujo
+C 0x607F los copia
+D 0x6082 0x60B2 sprites_del_portero  Doce: cuanto se corre en alto y en ancho, dibujo y color
+F 0x6082 4
+B 0x60B2 =====  Las pantallas y los letreros  =====
+L 0x60B2 pantalla    A: cual de las 22
+C 0x60B2 por 2
+C 0x60B6 Veintidos rutinas
+C 0x60BE a la rutina de la tabla
+D 0x60BF 0x60EB pantallas  Veintidos rutinas; la 0C y la 0D son la misma
+F 0x60BF w4
+L 0x60EB pantalla_00    Nada
+L 0x60EC pantalla_01    Toda la tabla de nombres con espacios
+C 0x60EC fila 0, columna 0
+L 0x60F7 pantalla_02    La pista: marcador, periodo, nivel y la vista
+C 0x60F7 la pista, las letras y el publico, en los tres tercios
+C 0x60FA sin salto pendiente
+C 0x60FB las marcas de la camara, de lado
+C 0x60FE las marcas de la camara, de alto
+C 0x6101 donde se saca
+C 0x6104 por 2
+C 0x6105 la vista, donde se saque
+C 0x610D la columna de la camara
+C 0x6112 la fila de la camara
+C 0x6115 la vista de la pista
+C 0x611A la fila de arriba: 1UP - 2UP TIME
+C 0x611D fila 0, columna 0
+C 0x6120 32 bytes
+C 0x6126 cuantos juegan: 0, uno; 2, dos
+C 0x612D con un jugador, CPU en vez de 2UP
+C 0x6130 fila 0, columna 14
+C 0x6133 3 bytes
+L 0x6139 pantalla_02_abajo    La fila de abajo: PERIOD y LEVEL
+C 0x6139 "PERIOD LEVEL"
+C 0x613C fila 23, columna 0
+C 0x613F 32 bytes
+C 0x6145 el numero de periodo
+C 0x6148 y el nivel
+C 0x614B y el reloj
+C 0x614E cuantos juegan: 0, uno; 2, dos
+C 0x6155 con dos jugadores no hay nivel: lo borra
+C 0x6158 fila 23, columna 19
+C 0x615B 10 bytes
+L 0x6161 pantalla_02_vista    A pintar
+C 0x6161 las marcas de la camara, de lado
+C 0x6166 las marcas de la camara, de lado
+D 0x616A 0x618A texto_1UP  "1UP - 2UP TIME": 32 letras
+F 0x616A 32
+D 0x618A 0x618D texto_CPU  "CPU"
+F 0x618A 3
+D 0x618D 0x61AD texto_PERIOD_LEVEL  "PERIOD LEVEL": 32 letras
+F 0x618D 32
+D 0x61AD 0x61BA texto_sin_nivel  Espacios para borrar el nivel
+F 0x61AD 13
+D 0x61BA 0x61CA vista_del_saque  Columna y fila de la camara por marca de saque
+F 0x61BA 2
+L 0x61CA pantalla_03    El titulo: quince lineas de caracteres
+C 0x61CA el rotulo, doce trozos
+C 0x61CD fila 2, columna 14
+C 0x61D0 5 bytes
+C 0x61D9 fila 3, columna 11
+C 0x61DC 10 bytes
+C 0x61E5 fila 4, columna 8
+C 0x61E8 16 bytes
+C 0x61F1 fila 5, columna 8
+C 0x61F4 16 bytes
+C 0x61FD fila 6, columna 5
+C 0x6200 22 bytes
+C 0x6209 fila 7, columna 5
+C 0x620C 22 bytes
+C 0x6215 fila 8, columna 12
+C 0x6218 8 bytes
+C 0x6221 fila 9, columna 11
+C 0x6224 9 bytes
+C 0x622D fila 10, columna 7
+C 0x6230 18 bytes
+C 0x6239 fila 11, columna 7
+C 0x623C 18 bytes
+C 0x6245 fila 12, columna 7
+C 0x6248 18 bytes
+C 0x6251 fila 13, columna 7
+C 0x6254 17 bytes
+C 0x625A "1PLAY PUSH 1 KEY"
+C 0x625D fila 17, columna 4
+C 0x6260 23 bytes
+C 0x6266 "2PLAY PUSH 2 KEY"
+C 0x6269 fila 19, columna 4
+C 0x626C 23 bytes
+C 0x6272 "(c) SEGA 1986"
+C 0x6275 fila 22, columna 10
+C 0x6278 11 bytes
+D 0x627E 0x6331 rotulo  CHAMPION ICE HOCKEY dibujado con caracteres: doce filas
+F 0x627E 5,10,16,16,22,22,8,9,18,18,18,17
+D 0x6331 0x6348 texto_1PLAY  "1PLAY PUSH 1 KEY"
+F 0x6331 23
+D 0x6348 0x635F texto_2PLAY  "2PLAY PUSH 2 KEY"
+F 0x6348 23
+D 0x635F 0x636A texto_SEGA  "(c) SEGA 1986"
+F 0x635F 11
+L 0x636A pantalla_04    Elegir nivel
+C 0x636A en blanco
+C 0x636F "SELECT LEVEL"
+C 0x6372 fila 7, columna 10
+C 0x6375 12 bytes
+C 0x637B "1 AMATEUR"
+C 0x637E fila 10, columna 8
+C 0x6381 9 bytes
+C 0x6387 "2 SEMI-PROFESSIONAL"
+C 0x638A fila 12, columna 8
+C 0x638D 19 bytes
+C 0x6393 "3 PROFESSIONAL"
+C 0x6396 fila 14, columna 8
+C 0x6399 14 bytes
+D 0x639F 0x63D5 texto_niveles  "SELECT LEVEL", "1 AMATEUR", "2 SEMI-PROFESSIONAL" y "3 PROFESSIONAL"
+F 0x639F 12,9,19,14
+L 0x63D5 pantalla_05    La flecha del nivel elegido
+C 0x63D5 el caracter de la flecha
+L 0x63DA pantalla_06    Borra la flecha
+L 0x63DC pon_flecha    B: el caracter
+C 0x63DC el nivel, de 0 a 2
+C 0x63DF por 2
+C 0x63E3 Tres casillas
+C 0x63EC que la interrupcion no toque la VRAM a la vez
+C 0x63F0 ya puede
+D 0x63F2 0x63F8 sitio_de_la_flecha  Tres casillas
+F 0x63F2 w3
+L 0x63F8 pantalla_07    El reloj
+C 0x63F8 fila 0, columna 24
+C 0x63FB los minutos
+C 0x63FE los minutos, sin el cero de delante
+C 0x6405 los dos puntos
+C 0x640B y los segundos, con el
+L 0x6410 dos_cifras    DE: el numero; C: 0 para quitar el cero de delante
+C 0x6411 entre 16
+L 0x6423 cifra    A caracter
+L 0x6425 pon_cifra    A la pantalla
+L 0x6431 pantalla_08    El numero de periodo
+C 0x6431 el periodo, de 0 a 2
+C 0x6435 por 2
+C 0x643A "1ST2ND3RD4TH5TH"
+C 0x643E fila 23, columna 3
+C 0x6441 3 bytes
+D 0x6447 0x6456 texto_periodos  "1ST2ND3RD4TH5TH": el cuarto y el quinto no se usan
+F 0x6447 3
+L 0x6456 pantalla_09    Los goles
+C 0x6456 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x645B en el titulo no
+C 0x645C los goles del 1
+C 0x645F fila 0, columna 8
+C 0x6465 los goles del 2
+C 0x6468 fila 0, columna 11
+C 0x646E de una cifra, pegado al guion
+C 0x6473 las unidades
+C 0x6476 da tiempo al VDP
+C 0x6478 y borra la de al lado
+C 0x647B los puertos del VDP, como los da la BIOS
+C 0x647F a la VRAM
+L 0x6483 goles_de_dos_cifras    De dos cifras
+L 0x6486 pon_goles    DE: el numero; HL: donde
+C 0x648C entre 16
+L 0x6498 decenas    Las decenas
+L 0x649A escribe_decenas    A la pantalla
+C 0x649B los puertos del VDP, como los da la BIOS
+C 0x649F a la VRAM
+L 0x64A2 unidades    Las unidades
+C 0x64A8 los puertos del VDP, como los da la BIOS
+C 0x64AC a la VRAM
+L 0x64B0 pantalla_0A    El nivel, del 1 al 3
+C 0x64B0 el nivel, de 0 a 2
+C 0x64B8 fila 23, columna 26
+L 0x64BE pantalla_0B    IX: un portero, tres filas de dos caracteres
+C 0x64BE las marcas de la camara, de lado
+C 0x64C1 solo si se ha pintado la vista
+C 0x64C4 lo que hay que pintar de el
+C 0x64C7 y si le toca
+C 0x64CC lo que hay que pintar de el
+C 0x64CF byte alto
+C 0x64D2 su sitio en la pantalla
+C 0x64D5 byte alto
+C 0x64D8 sus caracteres
+C 0x64DB arriba del todo caben dos filas
+L 0x64E6 filas_del_portero    Cuantas
+C 0x64E6 las filas que quedan
+L 0x64E9 fila_del_portero    Una
+C 0x64EF lo que hay que pintar de el
+C 0x64F2 solo media anchura?
+L 0x64FA siguiente_fila    32 menos lo que ha avanzado
+C 0x64FF las filas que quedan
+C 0x6503 las filas que quedan
+L 0x6509 pantalla_0D    " ICING "
+C 0x6509 " ICING "
+C 0x650C fila 12, columna 13
+C 0x650F 7 bytes
+D 0x6515 0x651C texto_ICING  " ICING "
+F 0x6515 7
+L 0x651C pantalla_0E    Quien ha ganado
+C 0x651C los goles del 1
+C 0x6520 los goles del 2
+C 0x6526 un jugador o el ordenador
+C 0x6529 " WINNER PLAYER 1 "
+C 0x652C en la fila 6
+L 0x652F gana_el_segundo    Un jugador o el ordenador
+C 0x652F cuantos juegan: 0, uno; 2, dos
+C 0x6532 juegan dos?
+C 0x6536 " WINNER PLAYER 2 "
+C 0x6539 en la fila 6
+L 0x653C gana_el_ordenador    " WINNER COMPUTER "
+L 0x653F pon_ganador    En la fila 6
+C 0x653F fila 6, columna 8
+C 0x6542 17 bytes
+L 0x6548 empate    " TIED GAME "
+C 0x654B fila 6, columna 11
+C 0x654E 11 bytes
+D 0x6554 0x6592 textos_del_final  " WINNER PLAYER 1 ", " WINNER PLAYER 2 ", " WINNER COMPUTER " y " TIED GAME "
+F 0x6554 17,17,17,11
+L 0x6592 pantalla_0F    "2ND PERIOD" o "3RD PERIOD": no la pide nadie, la pulidora escribe otra copia
+C 0x6592 el periodo, de 0 a 2
+C 0x6596 "2ND PERIOD"
+L 0x659E pantalla_0F_segundo    "2ND PERIOD"
+C 0x659E "2ND PERIOD" y "3RD PERIOD", los de la pantalla 0F
+L 0x65A1 pantalla_0F_pon    En la fila 12
+C 0x65A1 fila 12, columna 11
+C 0x65A4 10 bytes
+D 0x65AA 0x65BE texto_2ND_PERIOD  "2ND PERIOD" y "3RD PERIOD", los de la pantalla 0F
+F 0x65AA 10
+L 0x65BE pantalla_10    " GAME OVER "
+C 0x65BE " GAME OVER "
+C 0x65C1 fila 11, columna 11
+C 0x65C4 11 bytes
+D 0x65CA 0x65D5 texto_GAME_OVER  " GAME OVER "
+F 0x65CA 11
+L 0x65D5 pantalla_11    " GOAL "
+C 0x65D5 " GOAL "
+C 0x65D8 fila 12, columna 14
+C 0x65DB 6 bytes
+D 0x65E1 0x65E7 texto_GOAL  " GOAL "
+F 0x65E1 6
+L 0x65E7 pantalla_12    "KOKOWA DEMO DESUYO": no la pide nadie
+C 0x65E7 "KOKOWA  DEMO  DESUYO"
+C 0x65EA fila 6, columna 6
+C 0x65ED 20 bytes
+L 0x65F3 pantalla_13    Borra el letrero anterior: tampoco la pide nadie
+C 0x65F3 fila 6, columna 6
+C 0x65F8 20 bytes
+D 0x65FE 0x6612 texto_KOKOWA  "KOKOWA  DEMO  DESUYO": japones en letras latinas, "esto es la demostracion"
+F 0x65FE 20
+L 0x6612 pantalla_14    La vista: 22 filas de 32 columnas de la pista
+C 0x6612 la fila de la camara
+C 0x6616 68 columnas por fila
+L 0x6620 baja_filas    Hasta la fila de la camara
+L 0x6623 vista_lista    La pista
+C 0x6623 32 filas de 68 caracteres
+C 0x6627 la columna de la camara
+C 0x662F 22 filas
+C 0x6631 fila 1, columna 0
+L 0x6637 fila_de_la_vista    Una fila
+C 0x663B BC bytes de DE a la VRAM
+C 0x663E 32 pintadas y 36 mas hasta la siguiente
+L 0x6647 pantalla_15    El premio: un dibujo con un bocadillo que dice "NICE"
+C 0x6647 registro 1 = 82
+C 0x664A sus sprites
+C 0x664D sprites
+C 0x6650 256 bytes
+C 0x6656 sus caracteres, del 92 al A7, en los tres tercios
+C 0x6659 dibujos del tercio 1, desde el 92
+C 0x665F a_vram sin perder HL ni BC
+C 0x6662 dibujos del tercio 2, desde el 92
+C 0x6665 a_vram sin perder HL ni BC
+C 0x6668 dibujos del tercio 3, desde el 92
+C 0x666B a_vram sin perder HL ni BC
+C 0x666E y sus colores
+C 0x6671 colores del tercio 1, desde el 92
+C 0x6674 a_vram sin perder HL ni BC
+C 0x6677 colores del tercio 2, desde el 92
+C 0x667A a_vram sin perder HL ni BC
+C 0x667D colores del tercio 3, desde el 92
+C 0x6680 a_vram sin perder HL ni BC
+C 0x6683 los ocho sprites
+C 0x6686 los sprites del primero
+C 0x668C los copia
+C 0x668E el dibujo, tres columnas por cinco filas
+C 0x6691 fila 15, columna 12
+C 0x6694 3 bytes
+C 0x669D fila 16, columna 12
+C 0x66A0 3 bytes
+C 0x66A9 fila 17, columna 12
+C 0x66AC 3 bytes
+C 0x66B5 fila 18, columna 12
+C 0x66B8 3 bytes
+C 0x66C1 fila 19, columna 12
+C 0x66C4 3 bytes
+C 0x66CA el bocadillo, tres filas de ocho
+C 0x66CD fila 14, columna 15
+C 0x66D0 8 bytes
+C 0x66D9 fila 15, columna 15
+C 0x66DC 8 bytes
+C 0x66E5 fila 16, columna 15
+C 0x66E8 8 bytes
+C 0x66EE registro 1 = E2
+L 0x66F1 pantalla_15_fin    Ya esta
+D 0x66F2 0x6712 sprites_del_premio  Ocho sprites: Y, X, dibujo y color
+F 0x66F2 4
+D 0x6712 0x6739 caracteres_del_premio  Cinco filas de tres y tres de ocho, con "NICE"
+F 0x6712 3,3,3,3,3,8
+D 0x6739 0x6839 dibujos_del_premio  Los ocho dibujos de sprite de 16 x 16
+F 0x6739 16
+D 0x6839 0x68E9 patrones_del_premio  Veintidos caracteres
+F 0x6839 8
+D 0x68E9 0x6999 colores_del_premio  Sus colores
+F 0x68E9 8
+B 0x6999 =====  El descanso: una pulidora escribe el periodo que viene  =====
+L 0x6999 pulidora    Cruza la pantalla dejando las letras a su paso y vuelve borrandolas
+C 0x6999 registro 1 = 82
+C 0x699C sus dibujos ocupan el sitio de los jugadores
+C 0x699F sprites
+C 0x69A5 que la interrupcion no toque la VRAM a la vez
+C 0x69A9 la pista y el marcador
+C 0x69AE ya puede
+C 0x69AF usa la ficha y los sprites de un jugador
+C 0x69B3 los sprites del segundo
+C 0x69B7 las fichas a cero, los sprites fuera y los porteros sin sitio
+C 0x69BA seis pasos, y a la vuelta el texto 2: borra las letras...
+C 0x69BD los goles del 1
+C 0x69C1 los goles del 2
+C 0x69C5 la diferencia de goles
+L 0x69CA diferencia    Diez o mas?
+C 0x69CA en decimal
+C 0x69CF ...o nueve y el texto 3, si alguien gana de diez: se deja la R y tiene que volver por ella
+L 0x69D2 prepara_pulidora    Lo coloca
+C 0x69D2 el texto que escribe al volver
+C 0x69D5 hacia donde mira, y que paso
+C 0x69D9 un punto por cuadro
+C 0x69DB los puntos por cuadro
+C 0x69DE los puntos por cuadro
+C 0x69E3 hacia la derecha
+C 0x69E6 hacia donde mira
+C 0x69EB el ultimo dibujo
+C 0x69EE que sprites tiene
+C 0x69F1 el juego de dibujos de la pulidora
+C 0x69F7 animandose
+C 0x69FA en pantalla
+C 0x69FD el dibujo que toca, segun el juego, la animacion y hacia donde mira
+C 0x6A00 registro 1 = E2
+L 0x6A03 paso_de_la_pulidora    Cada paso, su rutina
+C 0x6A03 su estado
+C 0x6A08 por 2
+C 0x6A09 Nueve pasos
+C 0x6A17 la vuelta, en la pila
+C 0x6A18 a la rutina de la tabla
+D 0x6A19 0x6A2B pasos_de_la_pulidora  Nueve pasos: entra, cruza, asoma, se va...
+F 0x6A19 w9
+L 0x6A2B vuelta_del_paso    El paso siguiente
+C 0x6A2B su estado
+C 0x6A32 el paso que sigue
+C 0x6A36 era el ultimo?
+C 0x6A38 su estado
+C 0x6A3B el paso nuevo y hacia donde mira
+C 0x6A3E a por el
+L 0x6A40 acaba_pulidora    Una pausa y la pista otra vez
+C 0x6A40 dos veces 65.535 vueltas
+C 0x6A46 que la interrupcion no toque la VRAM a la vez
+C 0x6A47 registro 1 = 82
+C 0x6A4A las fichas a cero, los sprites fuera y los porteros sin sitio
+C 0x6A4D otra vez los dibujos de los jugadores
+C 0x6A50 sprites
+C 0x6A56 que la interrupcion no toque la VRAM a la vez
+C 0x6A5A ya puede
+L 0x6A5C cruza    Va escribiendo por donde pasa
+C 0x6A5C pasa al dibujo siguiente cuando toca
+C 0x6A5F suma la velocidad a la posicion, con fraccion
+C 0x6A62 el periodo, de 0 a 2
+C 0x6A65 a la ida escribe el periodo
+C 0x6A68 su estado
+C 0x6A6F el primer cruce
+C 0x6A73 en el 7 vuelve a por la R: el texto 2
+C 0x6A78 y si no, segun la diferencia de goles
+L 0x6A7C cruza_vuelta    Un cuadro
+C 0x6A81 la cuenta de cuadros
+C 0x6A84 pide el cuadro y espera a que lo sirvan
+C 0x6A87 su estado
+C 0x6A8C su X
+C 0x6A93 su X
+L 0x6A98 ha_cruzado    Hasta el otro borde
+C 0x6A98 hasta el otro borde
+D 0x6A9C 0x6AA5 resto_pasos  FF FF FF FF 02 FF FF 02 FF: nueve bytes, uno por paso, que no lee nadie
+F 0x6A9C 9
+L 0x6AA5 escribe_letra    D: que texto; el caracter que toca en la columna de la pulidora
+C 0x6AA5 su X
+C 0x6AA8 de la columna 11...
+C 0x6AAB ...a la 20
+C 0x6AB0 entre 8
+C 0x6AB3 diez letras
+C 0x6AB9 diez por texto
+C 0x6ABB por 2
+C 0x6ABD por 4
+C 0x6ABF por diez
+C 0x6AC4 "2ND PERIOD", "3RD PERIOD", el hielo que habia debajo
+C 0x6AC8 fila 12, desde la columna 11
+C 0x6AC9 fila 12, columna 11
+C 0x6ACD que la interrupcion no toque la VRAM a la vez
+C 0x6AD1 ya puede
+D 0x6AD3 0x6AFB textos_de_la_pulidora  "2ND PERIOD", "3RD PERIOD", el hielo que habia debajo (con el que borra las letras) y el mismo hielo con la R de PERIOD, que se deja sin borrar
+F 0x6AD3 10
+L 0x6AFB cambia_de_lado    El paso nuevo y hacia donde mira
+C 0x6AFB su estado
+C 0x6B00 Bits 5 a 7 de cada paso
+C 0x6B06 las marcas de ese paso
+C 0x6B08 su estado
+C 0x6B0E en el 3 y el 6 se da la vuelta
+L 0x6B15 da_media_vuelta    El rumbo y el dibujo
+C 0x6B18 su estado
+C 0x6B1B su rumbo
+C 0x6B1E izquierda por derecha
+C 0x6B20 su rumbo
+C 0x6B23 su animacion
+C 0x6B28 su animacion
+C 0x6B2B el dibujo que toca, segun el juego, la animacion y hacia donde mira
+D 0x6B2E 0x6B37 marcas_del_paso  Bits 5 a 7 de cada paso
+F 0x6B2E 9
+L 0x6B37 paso_entra    La musica; sale de detras de las tapas por la derecha
+C 0x6B37 la musica del descanso
+C 0x6B39 el sonido pedido
+C 0x6B3C dos tapas a la derecha y la pulidora detras
+L 0x6B41 entra_cuadro    Un cuadro
+C 0x6B42 pasa al dibujo siguiente cuando toca
+C 0x6B45 suma la velocidad a la posicion, con fraccion
+C 0x6B4A la cuenta de cuadros
+C 0x6B4D pide el cuadro y espera a que lo sirvan
+C 0x6B53 a la mitad cambia
+C 0x6B55 una tapa a la derecha
+L 0x6B5D paso_se_asoma    Se mete detras de las tapas de la izquierda
+C 0x6B5D una tapa a la izquierda
+L 0x6B62 asoma_cuadro    Un cuadro
+C 0x6B63 pasa al dibujo siguiente cuando toca
+C 0x6B66 suma la velocidad a la posicion, con fraccion
+C 0x6B6B la cuenta de cuadros
+C 0x6B6E pide el cuadro y espera a que lo sirvan
+C 0x6B74 a la mitad cambia
+C 0x6B76 dos tapas a la izquierda
+L 0x6B7D paso_se_va    Vuelve a salir por la izquierda
+L 0x6B7F va_cuadro    Un cuadro
+C 0x6B80 pasa al dibujo siguiente cuando toca
+C 0x6B83 suma la velocidad a la posicion, con fraccion
+C 0x6B88 la cuenta de cuadros
+C 0x6B8B pide el cuadro y espera a que lo sirvan
+C 0x6B91 a la mitad cambia
+C 0x6B93 una tapa a la izquierda
+L 0x6B9B paso_vuelve    Se mete detras de las de la derecha
+C 0x6B9B una tapa a la derecha
+L 0x6BA0 vuelve_cuadro    Un cuadro
+C 0x6BA1 pasa al dibujo siguiente cuando toca
+C 0x6BA4 suma la velocidad a la posicion, con fraccion
+C 0x6BA9 la cuenta de cuadros
+C 0x6BAC pide el cuadro y espera a que lo sirvan
+C 0x6BB2 a la mitad cambia
+C 0x6BB4 dos tapas a la derecha
+L 0x6BBB pose_c    Una tapa a la izquierda
+L 0x6BC0 pose_d    Dos tapas a la izquierda
+L 0x6BC5 pose_entrada    Dos tapas a la derecha y la pulidora detras
+C 0x6BC5 Sprites ya colocados
+L 0x6BCD pose_b    Sin tapas
+L 0x6BD2 pose_a    Una tapa a la derecha
+L 0x6BD7 pose_e    Dos tapas a la derecha
+C 0x6BD7 Sprites ya colocados
+L 0x6BDA dos_sprites    Ocho bytes
+L 0x6BDD copia_sprites    A los sprites
+C 0x6BDD los sprites del primero
+C 0x6BE0 los copia
+D 0x6BE3 0x6C17 poses_de_la_pulidora  Sprites ya colocados: Y, X, dibujo y color. El dibujo 30, del color del hielo, tapa a la pulidora y lo va descubriendo
+F 0x6BE3 4
+B 0x6C17 =====  A quien se lleva, a quien se pasa y a donde se apunta  =====
+L 0x6C17 marcas_de_mando    Las flechas de los llevados, la del pase y la de la porteria
+C 0x6C17 quien se lleva en cada equipo, y la marca de a quien iria el pase
+C 0x6C1A se apuntan
+C 0x6C1D arriba y abajo tambien mueven la mira
+C 0x6C20 la mira en la porteria
+L 0x6C24 el_mas_cerca    De los tres de un equipo, el mas cercano al disco: E027; E026, su distancia
+C 0x6C24 todavia ninguno
+C 0x6C26 la distancia menor
+C 0x6C2B de quien es
+L 0x6C30 distancia_de_uno    Uno
+C 0x6C30 fuera de la vista: no
+C 0x6C36 el que lleva el disco tampoco
+C 0x6C3C la distancia menor
+C 0x6C3F el primero que vale se queda aunque este lejos
+C 0x6C44 la distancia menor
+C 0x6C48 de quien es
+L 0x6C4B alto_al_disco    De alto
+C 0x6C4B la Y del disco
+C 0x6C4E la Y del cuerpo
+C 0x6C53 la distancia, siempre positiva
+L 0x6C55 lado_al_disco    Ocho puntos por paso
+C 0x6C55 a mas de 127, no
+C 0x6C58 la fila de la tabla de distancias
+C 0x6C5B la X del disco
+C 0x6C5E su X
+C 0x6C63 la distancia, siempre positiva
+L 0x6C65 busca_distancia    Y de lado, la columna
+C 0x6C65 entre 8
+C 0x6C6B a mas de 127, no
+C 0x6C75 La distancia
+C 0x6C7A la distancia menor
+C 0x6C7D mas lejos que el que ya hay
+C 0x6C81 la distancia menor
+C 0x6C85 de quien es
+L 0x6C8A otro_cercano    El siguiente
+C 0x6C8A la ficha siguiente
+C 0x6C8F sus sprites
+L 0x6C9B elige_llevados    Con el disco suelto, el mas cercano de cada equipo; si no, el que lo lleva y el mas cercano del otro
+C 0x6C9B de quien es el disco
+C 0x6C9E lo lleva alguien?
+C 0x6CA2 el del equipo 1
+C 0x6CA5 el del 2
+C 0x6CA8 y sin marca de pase
+L 0x6CAB alguien_lo_lleva    De quien es
+C 0x6CAF quien lleva el disco
+C 0x6CB2 el que lo lleva, marcado
+C 0x6CB5 los companeros
+C 0x6CB9 los sprites del primero
+C 0x6CBD el del pase
+C 0x6CC0 y el rival mas cercano
+L 0x6CC3 lo_lleva_el_dos_marca    Lo mismo con los equipos cambiados
+C 0x6CC3 quien lleva el disco
+C 0x6CC6 una flecha azul
+C 0x6CC9 la ficha del primero del 2
+C 0x6CCD los sprites del primero del 2
+C 0x6CD1 el pase va al primero que este en el cuadrante al que mira el que lleva el disco
+L 0x6CD7 llevado_uno    Equipo 1
+C 0x6CD7 la ficha del primer jugador
+C 0x6CDB los sprites del primero
+C 0x6CDF de los tres de un equipo, el mas cercano al disco
+C 0x6CE2 la distancia menor
+C 0x6CE5 FF: ninguno a la vista
+C 0x6CEA de quien es
+C 0x6CED el mas cercano del 1
+L 0x6CF3 llevado_dos    Equipo 2
+C 0x6CF3 la ficha del primero del 2
+C 0x6CF7 los sprites del primero del 2
+C 0x6CFB de los tres de un equipo, el mas cercano al disco
+C 0x6CFE la distancia menor
+C 0x6D01 FF: ninguno a la vista
+C 0x6D06 de quien es
+C 0x6D09 los suyos son del 3 al 5
+C 0x6D0B una flecha azul
+L 0x6D0E sin_marca_de_pase    Fuera de la pantalla
+C 0x6D0E la flecha del pase
+L 0x6D13 sin_flecha_uno    Fuera
+C 0x6D13 la flecha del 1
+L 0x6D18 sin_flecha_dos    Fuera
+C 0x6D18 la flecha del 2
+L 0x6D1B borra_sprite    Los cuatro bytes a F0
+C 0x6D1D 4 veces
+L 0x6D1F borra_sprite_byte    Uno
+L 0x6D24 busca_companero    El pase va al primero que este en el cuadrante al que mira el que lleva el disco
+C 0x6D24 la ficha de ahora, a salvo
+C 0x6D26 quien lleva el disco
+C 0x6D2D 32 bytes por ficha
+C 0x6D33 la ficha del primer jugador
+C 0x6D39 de quien es el disco
+C 0x6D3C el equipo 2?
+C 0x6D41 de 0 a 2
+L 0x6D44 busca_segun_mira    Hacia donde mira
+C 0x6D44 hacia donde mira
+C 0x6D47 y donde esta
+C 0x6D4A su fila en la pista
+C 0x6D53 por 2
+C 0x6D54 Una rutina por mirada
+C 0x6D5C a la rutina de la tabla
+D 0x6D5D 0x6D7D cuadrantes  Una rutina por mirada; las que no son diagonales van a la primera
+F 0x6D5D w8
+L 0x6D7D arriba_izquierda    Companeros arriba a la izquierda
+L 0x6D80 ai_uno    Uno
+C 0x6D80 en pantalla?
+C 0x6D87 el mismo no
+C 0x6D8A su columna en la pista
+C 0x6D8D mas a la izquierda, o en su columna
+C 0x6D91 su fila en la pista
+C 0x6D94 y mas arriba, o en su fila
+C 0x6D96 encontrado
+L 0x6D99 ai_otro    El siguiente
+C 0x6D99 la ficha siguiente
+C 0x6D9E sus sprites
+C 0x6DA9 fuera de la pantalla
+L 0x6DAC abajo_izquierda    Abajo a la izquierda
+L 0x6DAF bi_uno    Uno
+C 0x6DAF en pantalla?
+C 0x6DB9 su columna en la pista
+C 0x6DC0 su fila en la pista
+C 0x6DC5 encontrado
+L 0x6DC8 bi_otro    El siguiente
+C 0x6DC8 la ficha siguiente
+C 0x6DCD sus sprites
+C 0x6DD8 fuera de la pantalla
+L 0x6DDB arriba_derecha    Arriba a la derecha
+L 0x6DDE ad_uno    Uno
+C 0x6DDE en pantalla?
+C 0x6DE8 su columna en la pista
+C 0x6DEF su fila en la pista
+L 0x6DF6 ad_otro    El siguiente
+C 0x6DF6 la ficha siguiente
+C 0x6DFB sus sprites
+C 0x6E06 fuera de la pantalla
+L 0x6E09 abajo_derecha    Abajo a la derecha
+L 0x6E0C bd_uno    Uno
+C 0x6E0C en pantalla?
+C 0x6E16 su columna en la pista
+C 0x6E1D su fila en la pista
+L 0x6E24 bd_otro    El siguiente
+C 0x6E24 la ficha siguiente
+C 0x6E29 sus sprites
+C 0x6E34 fuera de la pantalla
+L 0x6E37 marca_companero    Encontrado: su flecha
+C 0x6E38 a quien iria el pase
+C 0x6E3B arriba o abajo del jugador
+C 0x6E3D mira abajo?
+C 0x6E43 por 2
+L 0x6E44 pon_marca_pase    Encima o debajo
+C 0x6E44 la flecha del pase
+C 0x6E47 la Y del cuerpo
+C 0x6E4C su X
+C 0x6E53 el dibujo de la flecha
+C 0x6E54 de quien es el disco
+C 0x6E57 el equipo 2?
+C 0x6E5B blanca para el equipo 1
+L 0x6E5E marca_del_dos    Amarilla para el 2
+L 0x6E61 marca_llevado_uno    A: cual. Una flecha roja
+C 0x6E61 la ficha del primer jugador
+C 0x6E65 quita la marca a los tres del equipo y se la pone a este
+C 0x6E68 la flecha del 1
+C 0x6E6B el cuerpo mas menos 16
+C 0x6E70 su X
+C 0x6E74 el dibujo de la flecha
+C 0x6E78 roja
+L 0x6E7B marca_llevado_dos    Una flecha azul
+C 0x6E7B la ficha del primero del 2
+C 0x6E7F quita la marca a los tres del equipo y se la pone a este
+C 0x6E82 la flecha del 2
+C 0x6E85 debajo o encima
+C 0x6E8A su X
+C 0x6E8E el dibujo de la flecha
+C 0x6E92 azul
+L 0x6E95 el_llevado    Quita la marca a los tres del equipo y se la pone a este
+C 0x6E95 3 veces
+L 0x6E97 quita_marca    Uno
+C 0x6E97 no: es el que se lleva
+C 0x6E9B la ficha siguiente
+C 0x6EA5 por 8
+C 0x6EA9 los sprites del primero
+C 0x6EB0 por 4
+C 0x6EB3 la ficha del primer jugador
+C 0x6EB9 fuera de la vista: no
+C 0x6EBE si: es el que se lleva
+C 0x6EC2 abajo si mira hacia arriba, arriba si mira hacia abajo
+C 0x6EC4 mira abajo?
+C 0x6EC9 por 2
+L 0x6ECB mira_de_porteria    Donde ira el tiro: una marca que sube y baja por la boca
+C 0x6ECB la Y de la mira
+C 0x6ECF la columna de la camara
+C 0x6ED2 se ve la porteria derecha?
+C 0x6EDB el periodo, de 0 a 2
+C 0x6EDE el segundo periodo? van con los campos cambiados
+C 0x6EE2 azul o roja: la del equipo que ataca ahi
+L 0x6EE7 mira_derecha_cambiada    En el segundo periodo
+L 0x6EEC mira_izquierda    Se ve la izquierda?
+C 0x6EF3 el periodo, de 0 a 2
+C 0x6EF6 el segundo periodo? van con los campos cambiados
+L 0x6EFF mira_izquierda_cambiada    En el segundo periodo
+C 0x6EFF Voz 3 del sonido 85
+L 0x6F02 pon_mira    El dibujo y su sitio
+C 0x6F02 su dibujo
+C 0x6F05 su color
+C 0x6F0B donde esta la porteria, segun la camara
+C 0x6F11 su X
+C 0x6F14 las teclas del que se mira
+C 0x6F17 arriba?
+C 0x6F1B la altura de la mira
+C 0x6F1E tope de arriba
+C 0x6F22 la altura de la mira
+L 0x6F27 baja_mira    Con abajo, baja
+C 0x6F2B la altura de la mira
+C 0x6F2E tope de abajo: 88 puntos de recorrido
+C 0x6F33 la altura de la mira
+L 0x6F36 alto_de_mira    Segun la camara
+C 0x6F36 la fila de la camara
+C 0x6F39 por 8
+C 0x6F3F la distancia, siempre positiva
+C 0x6F42 la altura de la mira
+C 0x6F46 la Y de la marca
+L 0x6F4A sin_mira    Fuera de la vista y otra vez al centro
+C 0x6F4A la mitad del recorrido
+C 0x6F4C la altura de la mira
+C 0x6F4F y sus sprites
+C 0x6F54 4 veces
+L 0x6F56 sin_mira_byte    Uno
+L 0x6F5B apunta_llevados    Quien se lleva en cada equipo
+C 0x6F5B los de antes
+C 0x6F5E a quien se llevaba del 1
+C 0x6F61 a quien se lleva del 2
+C 0x6F64 a quien se llevaba del 2
+C 0x6F67 de quien es el disco
+C 0x6F6A lo lleva alguien?
+C 0x6F6E el equipo 2?
+C 0x6F72 quien lleva el disco
+C 0x6F75 a quien se lleva del 1
+C 0x6F78 el mas cercano del 2
+C 0x6F7B a quien se lleva del 2
+L 0x6F7F apunta_dos    El disco es del 2
+C 0x6F7F quien lleva el disco
+C 0x6F84 a quien se lleva del 2
+C 0x6F87 el mas cercano del 1
+C 0x6F8A a quien se lleva del 1
+L 0x6F8E apunta_suelto    El disco va suelto
+C 0x6F8E el mas cercano del 2
+C 0x6F91 a quien se lleva del 2
+C 0x6F94 el mas cercano del 1
+C 0x6F97 a quien se lleva del 1
+D 0x6F9B 0x6FAB x_de_la_mira  La X de la mira para cada columna de la camara: ocho de la porteria izquierda y ocho de la derecha
+F 0x6F9B 8
+D 0x6FAB 0x70AB distancias  La distancia (raiz de la suma de cuadrados, por diez) para 16 pasos de alto y 16 de ancho de 8 puntos
+F 0x6FAB 16
+B 0x70AB =====  El programa: lo que hace cada jugador que no se lleva  =====
+L 0x70AB decide    E018: las teclas de este jugador, vengan del mando o del programa
+C 0x70AB su orden
+C 0x70AE 0: lo lleva una persona
+C 0x70B1 la cuenta de cuadros
+C 0x70B4 cada uno decide un cuadro de cada ocho
+C 0x70B7 que ficha se mira, de 0 a 6
+C 0x70BB le toca
+C 0x70BD y si no, repite la direccion de la ultima vez
+C 0x70C0 las teclas del que se mira
+L 0x70C4 del_mando    Las teclas de verdad, con las del cuadro de antes detras
+C 0x70C4 que ficha se mira, de 0 a 6
+C 0x70C7 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x70CB el mando del 1
+C 0x70CE las teclas del que se mira
+L 0x70D2 del_mando_dos    Las del equipo 2
+C 0x70D2 el mando del 2
+C 0x70D5 las teclas del que se mira
+L 0x70D9 cumple_orden    Lo que manda su orden
+C 0x70D9 su orden
+C 0x70DF por 2
+C 0x70E0 48 ordenes
+C 0x70E8 a la rutina de la tabla
+D 0x70E9 0x7149 ordenes  48 ordenes: 1 a 8, con el disco; 9 a F, sin repartir a nadie; 10 a 27, a un sitio cerca del que se lleva; 28 a 2F, por el disco
+F 0x70E9 w8
+L 0x7149 orden_00    Nada
+B 0x714A -----  Con el disco  -----
+L 0x714A orden_01    Avanza, de vez en cuando suelta el disco, tira de cerca y no se pega a la valla
+C 0x714A uno de cada ocho turnos
+C 0x714D tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x7150 junto a un borde, aprieta al reves
+C 0x7153 hacia la porteria contraria
+L 0x7159 orden_02    Lo mismo, pero en el fondo pasa siempre y da la vuelta
+C 0x715C tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x715F pasado el fondo, da la vuelta
+C 0x7162 hacia la porteria contraria
+L 0x7168 orden_03    Un cuadro de cada dos tira
+C 0x7168 una vez de cada dos
+C 0x716B tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x716E junto a un borde, aprieta al reves
+C 0x7171 hacia la porteria contraria
+L 0x7177 orden_04    Un cuadro de cada dos pasa
+C 0x7177 una vez de cada dos
+C 0x717A tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x717D pasada la porteria contraria, pasa
+C 0x7180 hacia la porteria contraria
+L 0x7186 orden_05    Se aparta de los rivales que tiene en su fila
+C 0x7186 si un rival esta en su misma fila
+C 0x7189 pasada la porteria contraria, pasa
+C 0x718C junto a un borde, aprieta al reves
+C 0x718F tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x7192 hacia la porteria contraria
+L 0x7198 orden_06    Se aparta de los rivales despues de decidir el tiro
+C 0x7198 pasada la porteria contraria, pasa
+C 0x719B tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x719E si un rival esta en su misma fila
+C 0x71A1 hacia la porteria contraria
+L 0x71A7 orden_07    Avanza, pasa en el fondo y no se pega a la valla
+C 0x71A7 uno de cada ocho turnos
+C 0x71AA tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x71AD pasada la porteria contraria, pasa
+C 0x71B0 junto a un borde, aprieta al reves
+C 0x71B3 hacia la porteria contraria
+L 0x71B9 orden_08    Pasa un cuadro de cada dos y pasa en el fondo
+C 0x71B9 una vez de cada dos
+C 0x71BC tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x71BF pasada la porteria contraria, pasa
+C 0x71C2 junto a un borde, aprieta al reves
+C 0x71C5 hacia la porteria contraria
+L 0x71CB orden_09    No la reparte ninguna tabla
+C 0x71CB hacia la porteria contraria
+C 0x71CE uno de cada ocho turnos
+C 0x71D1 tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x71D4 junto a un borde, aprieta al reves
+L 0x71DA orden_0A    No la reparte ninguna tabla
+C 0x71DA hacia la porteria contraria
+C 0x71DD uno de cada ocho turnos
+C 0x71E0 tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x71E3 junto a un borde, aprieta al reves
+B 0x71E9 -----  Sin el disco  -----
+L 0x71E9 orden_10    Un sitio a tantas casillas del que se lleva
+C 0x71E9 24 distancias
+C 0x71EC su orden
+C 0x71F1 por 2
+C 0x71F7 la fila a la que ir
+C 0x71FC la columna a la que ir
+C 0x71FF el que se lleva de su equipo
+C 0x7202 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x7206 a quien se lleva del 1
+L 0x720B orden_10_dos    Del equipo 2
+C 0x720B a quien se lleva del 2
+L 0x7210 orden_10_sitio    Su casilla mas la distancia
+C 0x7213 por 32
+C 0x7214 32 bytes por ficha
+C 0x7218 la columna del primero
+C 0x721F la columna a la que ir
+C 0x7229 E026 y E027
+L 0x722C orden_28    Va a la casilla del disco
+C 0x722C una vez de cada dos
+C 0x722F la casilla del disco
+C 0x7232 A menos de tres casillas, se para
+L 0x7235 resto_orden_28    Un ret detras de un jp: no llega nadie
+L 0x7236 orden_29    Va derecho al disco
+C 0x7236 una vez de cada dos
+C 0x7239 las cuatro direcciones, por la posicion en la pantalla
+C 0x723C A menos de tres casillas, se para
+D 0x723F 0x7240 resto_orden_29  C9: otro ret detras de un jp
+D 0x7240 0x7270 formaciones  24 distancias (columnas, filas) para las ordenes 10 a 27. Segun haya disco propio o no, el disco este arriba o abajo y el campo que se ataque
+F 0x7240 4
+L 0x7270 a_por_el_disco    La casilla del disco
+C 0x7270 la columna del disco
+C 0x7273 la columna a la que ir
+C 0x7276 E026 y E027
+L 0x7279 suelta_a_ratos    Uno de cada ocho turnos: boton A
+C 0x7279 la cuenta de cuadros
+L 0x7282 avanza    Hacia la porteria contraria
+C 0x7282 que ficha se mira, de 0 a 6
+C 0x7285 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x7289 el periodo, de 0 a 2
+C 0x728C el segundo periodo? van con los campos cambiados
+L 0x7292 avanza_dos    El equipo 2, al reves
+C 0x7292 el periodo, de 0 a 2
+C 0x7295 el segundo periodo? van con los campos cambiados
+L 0x7299 a_la_izquierda    Aprieta izquierda
+C 0x7299 las teclas del que se mira
+C 0x729C y suelta derecha
+C 0x729E aprieta izquierda
+C 0x72A0 las teclas del que se mira
+C 0x72A3 la direccion de la ultima vez
+L 0x72A7 a_la_derecha    Aprieta derecha
+C 0x72A7 las teclas del que se mira
+C 0x72AA y suelta izquierda
+C 0x72AC aprieta derecha
+C 0x72AE las teclas del que se mira
+C 0x72B1 la direccion de la ultima vez
+L 0x72B5 tira_de_cerca    Tres veces de cada cuatro, si ya esta en su zona de tiro
+C 0x72B5 el azar
+C 0x72B7 el registro R es el azar
+C 0x72BA que ficha se mira, de 0 a 6
+C 0x72BD del 0 al 2, el 1
+C 0x72C1 el periodo, de 0 a 2
+C 0x72C4 el segundo periodo? van con los campos cambiados
+L 0x72CA tira_de_cerca_dos    El equipo 2
+C 0x72CA el periodo, de 0 a 2
+C 0x72CD el segundo periodo? van con los campos cambiados
+L 0x72D1 zona_derecha    De la columna 42 en adelante
+C 0x72D3 su columna en la pista
+L 0x72D9 zona_izquierda    De la 25 hacia atras
+C 0x72DB su columna en la pista
+L 0x72E1 tira_o_pasa    Si no ha rebasado la porteria, tira; si la ha rebasado, pasa
+C 0x72E1 que ficha se mira, de 0 a 6
+C 0x72E4 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x72E8 el periodo, de 0 a 2
+C 0x72EB el segundo periodo? van con los campos cambiados
+L 0x72F1 tira_o_pasa_dos    El equipo 2
+C 0x72F1 el periodo, de 0 a 2
+C 0x72F4 el segundo periodo? van con los campos cambiados
+L 0x72F8 detras_derecha    Pasada la columna 58
+C 0x72F8 su columna en la pista
+C 0x72FB la columna 58
+L 0x7301 detras_izquierda    Antes de la 9
+C 0x7301 su columna en la pista
+C 0x7304 la columna 9
+L 0x7308 aprieta_tiro    Boton B
+C 0x7308 las teclas del que se mira
+C 0x730B y suelta boton A: pasar
+C 0x730D aprieta boton B: tirar
+C 0x730F las teclas del que se mira
+L 0x7313 aprieta_pase    Boton A
+C 0x7313 las teclas del que se mira
+C 0x7316 y suelta boton B: tirar
+C 0x7318 aprieta boton A: pasar
+C 0x731A las teclas del que se mira
+L 0x731E tira_a_medias    Una vez de cada dos
+C 0x731E el azar
+C 0x7320 uno de cada 2
+L 0x7325 pasa_a_medias    Una vez de cada dos
+C 0x7325 el azar
+C 0x7327 uno de cada 2
+L 0x732C vuelve_del_fondo    Pasado el fondo, da la vuelta
+C 0x732E su columna en la pista
+C 0x7333 aprieta izquierda
+L 0x7336 vuelve_del_fondo_b    El otro fondo
+C 0x7338 su columna en la pista
+C 0x733C aprieta derecha
+L 0x733F pasa_en_el_fondo    Pasada la porteria contraria, pasa
+C 0x733F el periodo, de 0 a 2
+C 0x7342 el segundo periodo? van con los campos cambiados
+C 0x7346 que ficha se mira, de 0 a 6
+C 0x7349 del 0 al 2, el equipo 1; del 3 al 5, el 2
+L 0x734F pasa_en_el_fondo_cambiado    En el segundo periodo
+C 0x734F que ficha se mira, de 0 a 6
+C 0x7352 del 0 al 2, el equipo 1; del 3 al 5, el 2
+L 0x7356 fondo_derecho    Columna 58
+C 0x7358 su columna en la pista
+L 0x735E fondo_izquierdo    Columna 9
+C 0x7360 su columna en la pista
+L 0x7366 esquiva    Si un rival esta en su misma fila
+C 0x7366 la fila del primero
+C 0x7369 que ficha se mira, de 0 a 6
+C 0x736C del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x7370 los del equipo 1 miran a los del 2
+L 0x7373 esquiva_a_tres    Los tres
+C 0x7373 3 veces
+L 0x7375 esquiva_a_uno    Uno
+C 0x7376 su fila en la pista
+C 0x737B la ficha siguiente
+L 0x7382 se_aparta    Hacia fuera: arriba si esta en la mitad de arriba
+C 0x7382 su fila en la pista
+C 0x7385 la fila 16
+C 0x7387 la mitad de la pista
+C 0x7389 las teclas del que se mira
+C 0x738C y suelta abajo
+C 0x738E aprieta arriba
+C 0x7390 las teclas del que se mira
+C 0x7393 la direccion de la ultima vez
+L 0x7397 se_aparta_abajo    Y si no, abajo
+C 0x7397 las teclas del que se mira
+C 0x739A y suelta arriba
+C 0x739C aprieta abajo
+C 0x739E las teclas del que se mira
+C 0x73A1 la direccion de la ultima vez
+L 0x73A5 derecho_al_disco    Las cuatro direcciones, por la posicion en la pantalla
+C 0x73A7 la X del disco
+C 0x73AA su X
+L 0x73B3 disco_a_la_derecha    A la derecha
+L 0x73B5 disco_de_alto    Arriba...
+C 0x73B5 la Y del disco
+C 0x73B8 la Y del cuerpo
+L 0x73C1 disco_abajo    ...o abajo
+L 0x73C3 pon_direccion    Pierde los botones que se hubieran apretado
+C 0x73C3 las teclas del que se mira
+C 0x73C6 suelta las direcciones
+C 0x73C9 las teclas del que se mira
+C 0x73CC la direccion de la ultima vez
+L 0x73D0 para_si_llega    A menos de tres casillas, se para
+C 0x73D0 la columna del disco
+C 0x73D4 su columna en la pista
+C 0x73D9 la distancia, siempre positiva
+L 0x73DB para_de_lado    Cerca de lado
+C 0x73DF la fila del disco menos la COLUMNA del jugador: FALLO, tenia que ser su fila
+C 0x73E0 su columna en la pista
+C 0x73E5 la distancia, siempre positiva
+L 0x73E7 para_de_alto    Y de alto
+C 0x73EA las teclas del que se mira
+C 0x73ED suelta las direcciones
+C 0x73EF las teclas del que se mira
+L 0x73F3 resto_acercarse    Aprieta hacia el disco, solo de lado: no la llama nadie
+C 0x73F3 la X del disco
+C 0x73F6 su X
+C 0x73FB las teclas del que se mira
+C 0x73FE aprieta izquierda
+C 0x7400 y suelta derecha
+C 0x7402 las teclas del que se mira
+L 0x7406 resto_acercarse_b    La otra direccion
+C 0x7406 las teclas del que se mira
+C 0x7409 aprieta derecha
+C 0x740B y suelta izquierda
+C 0x740D las teclas del que se mira
+L 0x7411 pase_prohibido    FALLO: compara E03A, que solo vale de 0 a 2, como si llegara a 5: al equipo 2 le quita siempre el boton A. Solo en este cuadro: 0x7282 ya lo ha guardado en IX+1D y vuelve en los siguientes
+C 0x7411 a quien iria el pase
+C 0x7418 que ficha se mira, de 0 a 6
+C 0x741B del 0 al 2, el equipo 1; del 3 al 5, el 2
+L 0x7420 pase_prohibido_dos    No se llega nunca
+C 0x7420 que ficha se mira, de 0 a 6
+C 0x7423 del 0 al 2, el equipo 1; del 3 al 5, el 2
+L 0x7426 quita_pase    Suelta el boton A
+C 0x7426 las teclas del que se mira
+C 0x7429 y suelta boton A: pasar
+C 0x742B las teclas del que se mira
+L 0x742F resto_bordes    Suelta las direcciones junto a la valla o a la porteria: no la llama nadie
+C 0x742F su columna en la pista
+C 0x7432 la columna 6
+C 0x7436 la columna 60
+C 0x743A su fila en la pista
+C 0x743D la fila 3
+C 0x7441 la fila 28
+C 0x7444 las teclas del que se mira
+C 0x7447 suelta las direcciones
+C 0x7449 las teclas del que se mira
+L 0x744D huye_de_la_valla    Junto a un borde, aprieta al reves
+C 0x744D su columna en la pista
+C 0x7450 la columna 6
+C 0x7454 la columna 60
+C 0x7458 su fila en la pista
+C 0x745B la fila 3
+C 0x745F la fila 28
+L 0x7462 al_reves_alto    Arriba por abajo
+C 0x7462 las teclas del que se mira
+C 0x7465 arriba por abajo
+C 0x7467 las teclas del que se mira
+L 0x746B al_reves_lado    Izquierda por derecha
+C 0x746B las teclas del que se mira
+C 0x746E izquierda por derecha
+C 0x7470 las teclas del que se mira
+L 0x7474 resto_al_centro    Aprieta hacia la mitad de la pantalla: no la llama nadie
+C 0x7474 la Y del cuerpo
+C 0x747B las teclas del que se mira
+C 0x747E aprieta abajo
+C 0x7480 y suelta arriba
+C 0x7482 las teclas del que se mira
+L 0x7486 resto_al_centro_b    La otra mitad
+C 0x7486 las teclas del que se mira
+C 0x7489 aprieta arriba
+C 0x748B y suelta abajo
+C 0x748D las teclas del que se mira
+L 0x7491 hacia_la_casilla    E026 y E027: la columna y la fila a la que ir
+C 0x7493 la columna a la que ir
+C 0x7496 la pista mide 68 columnas
+C 0x7498 pasada la 68, rebota
+L 0x74A0 casilla_de_lado    De lado
+C 0x74A0 su columna en la pista
+L 0x74A9 casilla_a_la_derecha    A la derecha
+L 0x74AB casilla_de_alto    De alto
+C 0x74AB la fila a la que ir
+C 0x74B5 y 32 filas
+L 0x74B8 casilla_de_alto_b    De alto
+C 0x74B8 su fila en la pista
+L 0x74C1 casilla_abajo    Abajo
+L 0x74C3 casilla_puesta    Las teclas
+C 0x74C4 las teclas del que se mira
+C 0x74C7 la direccion de la ultima vez
+B 0x74CB =====  La mira y los porteros: persona o programa  =====
+L 0x74CB manda_la_mira    Quien mueve la marca de la porteria
+C 0x74CB donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x74CF en la demostracion, el programa
+C 0x74D1 el periodo, de 0 a 2
+C 0x74D4 el segundo periodo? van con los campos cambiados
+C 0x74D8 la columna de la camara
+C 0x74DB la vista en la mitad izquierda o en la derecha?
+C 0x74DD la derecha no es la que ataca el 1
+C 0x74DF el mando del 1
+C 0x74E2 las teclas del que se mira
+L 0x74E6 mira_cambiada    En el segundo periodo
+C 0x74E6 la columna de la camara
+C 0x74E9 la vista en la mitad izquierda o en la derecha?
+C 0x74ED el mando del 1
+C 0x74F0 las teclas del que se mira
+L 0x74F4 mira_del_dos    La del equipo 2
+C 0x74F4 cuantos juegan: 0, uno; 2, dos
+C 0x74FA el mando del 2
+C 0x74FD las teclas del que se mira
+L 0x7501 mira_del_programa    Segun el nivel
+C 0x7501 el nivel, de 0 a 2
+C 0x7507 por 2
+C 0x7508 Una rutina por nivel
+C 0x7510 a la rutina de la tabla
+D 0x7511 0x7517 miras_por_nivel  Una rutina por nivel; la del 2 y la del 3 son iguales
+F 0x7511 w3
+D 0x7517 0x7518 resto_7517  C9: un ret suelto
+L 0x7518 mira_nivel_1    Lejos del disco, tres veces de cada cuatro
+C 0x7518 la Y del disco
+L 0x7523 mira_nivel_1_abajo    Aprieta abajo
+C 0x7523 el azar
+C 0x7525 uno de cada 4
+C 0x7528 las teclas del que se mira
+C 0x752B y suelta arriba
+C 0x752D aprieta abajo
+C 0x752F las teclas del que se mira
+L 0x7533 mira_nivel_1_arriba    Aprieta arriba
+C 0x7533 el azar
+C 0x7535 uno de cada 4
+C 0x7538 las teclas del que se mira
+C 0x753B y suelta abajo
+C 0x753D aprieta arriba
+C 0x753F las teclas del que se mira
+L 0x7543 mira_nivel_2    Va y viene
+C 0x7543 la Y del disco
+C 0x7547 la Y de la mira
+C 0x754B la mira esta mas abajo que el disco?
+C 0x754D el rumbo del disco
+C 0x7550 el disco va hacia abajo?
+L 0x7556 resto_7556    La otra mitad de la comprobacion: el jr de antes se la salta siempre
+C 0x7556 el rumbo del disco
+C 0x7559 va hacia arriba?
+L 0x755D mira_n2_baja    Baja...
+C 0x755D la altura de la mira
+L 0x7564 aprieta_abajo    Abajo
+C 0x7564 las teclas del que se mira
+C 0x7567 aprieta abajo
+C 0x7569 las teclas del que se mira
+L 0x756D mira_n2_sube    Sube...
+C 0x756D la altura de la mira
+L 0x7574 aprieta_arriba    Arriba
+C 0x7574 las teclas del que se mira
+C 0x7577 aprieta arriba
+C 0x7579 las teclas del que se mira
+L 0x757D mira_nivel_3    Copia de la del nivel 2
+C 0x757D la Y del disco
+C 0x7581 la Y de la mira
+C 0x7587 el rumbo del disco
+C 0x758A va hacia abajo?
+L 0x7590 resto_7590    Saltada tambien
+C 0x7590 el rumbo del disco
+C 0x7593 va hacia arriba?
+L 0x7597 mira_n3_baja    Baja
+C 0x7597 la altura de la mira
+L 0x759E aprieta_abajo_3    Abajo
+C 0x759E las teclas del que se mira
+C 0x75A1 aprieta abajo
+C 0x75A3 las teclas del que se mira
+L 0x75A7 mira_n3_sube    Sube
+C 0x75A7 la altura de la mira
+L 0x75AE aprieta_arriba_3    Arriba
+C 0x75AE las teclas del que se mira
+C 0x75B1 aprieta arriba
+C 0x75B3 las teclas del que se mira
+L 0x75B7 teclas_del_portero    Las de la persona que defiende esa porteria, o el programa
+C 0x75B7 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x75BB en la demostracion, el programa
+C 0x75BD el periodo, de 0 a 2
+C 0x75C0 el segundo periodo? van con los campos cambiados
+C 0x75C4 la columna de la camara
+C 0x75C7 la vista en la mitad izquierda o en la derecha?
+C 0x75C9 el equipo 1 defiende la derecha
+L 0x75CD portero_cambiado    En el segundo periodo, la izquierda
+C 0x75CD la columna de la camara
+C 0x75D0 la vista en la mitad izquierda o en la derecha?
+L 0x75D4 portero_del_uno    Las mismas teclas que mueven al jugador
+C 0x75D4 el mando del 1
+C 0x75D7 las teclas del que se mira
+L 0x75DB portero_del_dos    Si hay segunda persona
+C 0x75DB cuantos juegan: 0, uno; 2, dos
+C 0x75DE juegan dos?
+C 0x75E2 el mando del 2
+C 0x75E5 las teclas del que se mira
+L 0x75E9 portero_del_programa    Segun el nivel
+C 0x75E9 el nivel, de 0 a 2
+C 0x75EF por 2
+C 0x75F0 Una rutina por nivel
+C 0x75F8 a la rutina de la tabla
+D 0x75F9 0x75FF porteros_por_nivel  Una rutina por nivel
+F 0x75F9 w3
+D 0x75FF 0x7600 resto_75FF  C9: un ret suelto
+L 0x7600 portero_nivel_1    Sigue al disco cinco de cada ocho veces
+C 0x7601 las teclas del que se mira
+C 0x7604 la columna de la camara
+C 0x7607 solo si se ve la porteria
+L 0x760E n1_altura    A la altura del portero
+C 0x760E la fila de la camara
+C 0x7611 por 8
+C 0x7614 menos 2 y por cuatro, menos la camara: su Y en la pantalla
+C 0x7615 su altura, en medias filas
+C 0x761A por 4
+C 0x7620 la Y del disco
+C 0x7628 el azar
+C 0x762A uno de cada 8
+C 0x762F las teclas del que se mira
+C 0x7632 aprieta arriba
+C 0x7634 y suelta abajo
+C 0x7636 las teclas del que se mira
+L 0x763B n1_abajo    El disco esta mas abajo
+C 0x763B el azar
+C 0x763D uno de cada 8
+C 0x7642 las teclas del que se mira
+C 0x7645 y suelta arriba
+C 0x7647 aprieta abajo
+C 0x7649 las teclas del que se mira
+L 0x764C n1_boton    Un boton, una vez de cada ocho: no lo mira nadie
+C 0x764C el azar
+C 0x764E uno de cada 8
+C 0x7651 las teclas del que se mira
+C 0x7656 las teclas del que se mira
+L 0x765A portero_nivel_2    Hacia arriba, siete de cada ocho; hacia abajo, una de cada dos
+C 0x765B las teclas del que se mira
+C 0x765E la columna de la camara
+C 0x7661 solo si se ve la porteria
+L 0x7668 n2_altura    A la altura del portero
+C 0x7668 la fila de la camara
+C 0x766B por 8
+C 0x766F su altura, en medias filas
+C 0x7674 por 4
+C 0x767A la Y del disco
+C 0x7682 el azar
+C 0x7684 uno de cada 8
+C 0x7687 las teclas del que se mira
+C 0x768A aprieta arriba
+C 0x768C y suelta abajo
+C 0x768E las teclas del que se mira
+L 0x7693 n2_abajo    El disco esta mas abajo
+C 0x7693 el azar
+C 0x7695 uno de cada 2
+C 0x7698 las teclas del que se mira
+C 0x769B y suelta arriba
+C 0x769D aprieta abajo
+C 0x769F las teclas del que se mira
+L 0x76A2 n2_boton    Un boton, una vez de cada dos: no lo mira nadie
+C 0x76A2 el azar
+C 0x76A4 uno de cada 2
+C 0x76A7 las teclas del que se mira
+C 0x76AC las teclas del que se mira
+L 0x76B0 portero_nivel_3    31 de cada 32 veces
+C 0x76B1 las teclas del que se mira
+C 0x76B4 la columna de la camara
+C 0x76B7 solo si se ve la porteria
+L 0x76BE n3_altura    A la altura del portero
+C 0x76BE la fila de la camara
+C 0x76C1 por 8
+C 0x76C5 su altura, en medias filas
+C 0x76CA por 4
+C 0x76D0 la Y del disco
+C 0x76D8 el azar
+C 0x76DA uno de cada 32
+C 0x76DD las teclas del que se mira
+C 0x76E0 aprieta arriba
+C 0x76E2 y suelta abajo
+C 0x76E4 las teclas del que se mira
+L 0x76E9 n3_abajo    El disco esta mas abajo
+C 0x76E9 el azar
+C 0x76EB uno de cada 32
+C 0x76EE las teclas del que se mira
+C 0x76F1 y suelta arriba
+C 0x76F3 aprieta abajo
+C 0x76F5 las teclas del que se mira
+L 0x76F8 n3_boton    Un boton, una vez de cada 32: no lo mira nadie
+C 0x76F8 el azar
+C 0x76FA uno de cada 32
+C 0x76FD las teclas del que se mira
+C 0x7702 las teclas del que se mira
+B 0x7706 =====  El reparto de ordenes  =====
+L 0x7706 reparte_si_cambia    Solo si ha cambiado quien se lleva o de quien es el disco
+C 0x7706 a quien se lleva del 1
+C 0x770A a quien se llevaba del 1
+C 0x7710 a quien se lleva del 2
+C 0x7714 a quien se llevaba del 2
+C 0x771A de quien es el disco
+C 0x771E de quien era
+L 0x7723 reparte_ordenes    A los dos que no se llevan y, si es el programa, al que se lleva
+C 0x7723 de quien es el disco
+C 0x7729 la Y del disco
+C 0x772C 88 puntos
+C 0x772E en que mitad de la pantalla esta el disco
+L 0x7732 que_campo    Bit 0: el campo que ataca
+C 0x7732 el periodo, de 0 a 2
+C 0x7735 el segundo periodo? van con los campos cambiados
+L 0x773B que_situacion    Nadie, el 1 o el 2
+C 0x773C mitad de la pantalla, campo y equipo
+C 0x7743 disco suelto: formacion 14
+C 0x7745 la formacion
+C 0x7748 la ficha del equipo 1
+C 0x774B a quien se lleva del 1
+C 0x774E cual se lleva
+C 0x7751 las ordenes del que va a por el disco
+C 0x7754 la tabla de ordenes
+C 0x7757 los dos companeros a su formacion y la orden del que se lleva
+C 0x775A mitad de la pantalla, campo y equipo
+C 0x775D el equipo 2, en el otro campo y con el bit 2
+C 0x775F mitad de la pantalla, campo y equipo
+C 0x7762 la ficha del equipo 2
+C 0x7765 a quien se lleva del 2
+C 0x7768 cual se lleva
+C 0x776B Ocho por nivel
+C 0x776E la tabla de ordenes
+C 0x7771 los dos companeros a su formacion y la orden del que se lleva
+C 0x7774 en los tres primeros segundos de la demostracion, el que se lleva del 2 va sin orden
+L 0x7777 lo_tiene_uno    El 1 ataca y el 2 defiende
+C 0x777B formacion 10: atacar
+C 0x777D la formacion
+C 0x7780 la orden del primero
+C 0x7783 a quien se lleva del 1
+C 0x7786 cual se lleva
+C 0x7789 Ocho por nivel
+C 0x778C la tabla de ordenes
+C 0x778F los dos companeros a su formacion y la orden del que se lleva
+C 0x7792 formacion 18: defender
+C 0x7794 la formacion
+C 0x7797 mitad de la pantalla, campo y equipo
+C 0x779C mitad de la pantalla, campo y equipo
+C 0x779F la orden del primero del 2
+C 0x77A2 a quien se lleva del 2
+C 0x77A5 cual se lleva
+C 0x77A8 Ocho por nivel
+C 0x77AB la tabla de ordenes
+C 0x77AE los dos companeros a su formacion y la orden del que se lleva
+C 0x77B1 en los tres primeros segundos de la demostracion, el que se lleva del 2 va sin orden
+L 0x77B4 lo_tiene_dos    Al reves
+C 0x77B6 la formacion
+C 0x77B9 la orden del primero
+C 0x77BC a quien se lleva del 1
+C 0x77BF cual se lleva
+C 0x77C2 Ocho por nivel
+C 0x77C5 la tabla de ordenes
+C 0x77C8 los dos companeros a su formacion y la orden del que se lleva
+C 0x77CD la formacion
+C 0x77D0 mitad de la pantalla, campo y equipo
+C 0x77D5 mitad de la pantalla, campo y equipo
+C 0x77D8 la orden del primero del 2
+C 0x77DB a quien se lleva del 2
+C 0x77DE cual se lleva
+C 0x77E1 Ocho por nivel
+C 0x77E4 la tabla de ordenes
+C 0x77E7 los dos companeros a su formacion y la orden del que se lleva
+C 0x77EA en los tres primeros segundos de la demostracion, el que se lleva del 2 va sin orden
+L 0x77ED ordena_equipo    Los dos companeros a su formacion y la orden del que se lleva
+C 0x77EE mitad de la pantalla, campo y equipo
+C 0x77F2 cual se lleva
+C 0x77F5 cual de los tres se lleva
+L 0x77FF ordena_segundo    El segundo
+L 0x7809 ordena_resto    Los otros dos
+L 0x780D que_formacion    Segun la mitad de la pantalla
+C 0x780D la formacion
+L 0x7816 formacion_campo    Y segun el campo
+L 0x781C reparte_pareja    A cual le toca cada sitio: tres de cada cuatro veces, de un modo
+C 0x781D el azar
+C 0x781F uno de cada 4
+L 0x7829 reparte_pareja_b    El otro modo
+L 0x782D orden_del_llevado    Una persona o el programa
+C 0x782D en la demostracion, el programa
+C 0x7837 cuantos juegan: 0, uno; 2, dos
+C 0x783A juegan dos?
+L 0x783E persona    Orden 0: el mando
+L 0x7842 programa    Ocho ordenes por nivel, una al azar
+C 0x7842 el nivel, de 0 a 2
+C 0x7845 por 8
+C 0x7849 el azar
+C 0x784B uno de cada 8
+C 0x7851 la tabla de ordenes
+L 0x7856 pon_orden    Se la da
+C 0x7857 cual se lleva
+L 0x7867 pon_orden_tercero    Al tercero
+L 0x786D pon_orden_primero    Al primero
+L 0x7870 arranque_de_la_muestra    En los tres primeros segundos de la demostracion, el que se lleva del 2 va sin orden
+C 0x7870 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x7875 a las 19:57 o mas
+C 0x787B los segundos
+D 0x7884 0x789C ordenes_con_disco  Ocho por nivel: AMATEUR, SEMI-PROFESSIONAL y PROFESSIONAL
+F 0x7884 8
+D 0x789C 0x78B4 ordenes_en_defensa  Ocho por nivel: AMATEUR va siempre a la casilla del disco; los otros, casi siempre derechos a el
+F 0x789C 8
+D 0x78B4 0x78CC ordenes_disco_suelto  Ocho por nivel
+F 0x78B4 8
+B 0x78CC =====  El sonido  =====
+L 0x78CC sonido    En cada cuadro: atiende el pedido y hace andar las cinco voces
+C 0x78CC el numero pedido, de 81 a 8F
+C 0x78CF tres voces de musica y dos de efectos
+L 0x78D5 una_voz    Si suena
+C 0x78D6 en marcha?
+C 0x78DA cuenta la nota, pone el tono y pone el volumen
+L 0x78E6 atiende_pedido    El numero pedido, de 81 a 8F
+C 0x78E6 el sonido pedido
+C 0x78EB menos de 80: silencio
+C 0x78F0 de 90 en adelante, tambien
+C 0x78F5 80: nada pendiente
+C 0x78F6 por 2
+C 0x78FA Una por sonido, del 81 al 8F
+C 0x7901 la rutina que le toca esta 30 bytes mas alla
+C 0x7909 lo que manda el efecto que suena
+C 0x790D a la rutina de la tabla
+D 0x790E 0x792C fichas_de_sonidos  Una por sonido, del 81 al 8F
+F 0x790E w5
+D 0x792C 0x794A clases_de_sonido  La rutina de cada uno
+F 0x792C w5
+L 0x794A efecto_que_manda    88 y 89: tapan la musica y no los corta otro efecto
+C 0x794C lo que manda el efecto que suena
+L 0x7954 musica    81 a 85: la musica
+C 0x7954 las cinco voces y los tres volumenes
+L 0x7957 en_las_tres    Desde la primera voz
+C 0x7957 la primera voz
+L 0x795C efecto_flojo    86 y 87
+L 0x795F efecto_medio    8A a 8D
+L 0x7963 efecto_fuerte    8E y 8F
+L 0x7965 si_puede    Un efecto no corta a otro mas fuerte
+C 0x7968 lo que manda el efecto que suena
+C 0x796B la musica calla en los dos canales de los efectos
+C 0x7970 la voz de musica del canal C
+C 0x7978 la primera voz de efectos
+L 0x797B pon_sonido    HL: cuantas voces y nueve bytes por voz; DE, la primera
+C 0x797E el mezclador: los tres tonos y sin ruido
+C 0x7985 que la interrupcion no toque la VRAM a la vez
+L 0x7989 pon_voz    Nueve bytes de la ROM y 19 de cuentas
+C 0x798D los copia
+C 0x798F la cima de la pila de esta voz
+C 0x7993 la primera nota, en el cuadro que viene
+C 0x7998 17 veces
+L 0x799A cero_en_voz    Uno
+L 0x79A1 pedido_atendido    80: nada pendiente
+C 0x79A1 nada pendiente
+C 0x79A3 el sonido pedido
+L 0x79A7 anda_voz    Cuenta la nota, pone el tono y pone el volumen
+C 0x79A7 los cuadros que lleva
+C 0x79AA byte alto
+C 0x79AD un cuadro mas
+C 0x79AE los cuadros que lleva
+C 0x79B1 byte alto
+C 0x79B4 lo que dura la nota
+C 0x79B7 byte alto
+C 0x79BB ha llegado a lo que dura la nota?
+C 0x79BD se ha acabado la nota
+C 0x79C0 el periodo de la nota
+C 0x79C3 byte alto
+C 0x79C8 periodo cero: silencio
+C 0x79CA el volumen que suena
+C 0x79CE el registro del volumen
+L 0x79D1 pon_periodo    Seguido, deslizando o con vibrato
+C 0x79D1 deslizando?
+C 0x79D5 hacia la nota siguiente, poco a poco
+C 0x79D7 el vibrato
+C 0x79DB oscila
+C 0x79DD el periodo que suena
+C 0x79E0 byte alto
+C 0x79E3 fijo o por lista
+L 0x79E6 puntero_uno    HL, la palabra A de la tabla, contando desde 1
+C 0x79E8 dos bytes por entrada
+C 0x79EF HL, la lista
+L 0x79F1 con_vibrato    Una lista de correcciones
+C 0x79F1 Una lista
+C 0x79F4 HL, la palabra A de la tabla, contando desde 1
+C 0x79F7 dos valores por byte
+L 0x79FC desliza    Del periodo al siguiente, en proporcion al tiempo
+C 0x79FC el periodo de esta nota
+C 0x79FD el periodo al que se desliza
+C 0x7A00 byte alto
+C 0x7A04 lo que va de una a la otra
+C 0x7A06 el signo, para luego
+C 0x7A08 lo que lleva por lo que falta, entre lo que dura
+C 0x7A0B la distancia, siempre positiva
+L 0x7A0D proporcion    Lo que lleva por lo que falta, entre lo que dura
+C 0x7A0D la distancia...
+C 0x7A0E ...por los cuadros que lleva...
+C 0x7A11 HL = H x E
+C 0x7A14 ...entre los que dura
+C 0x7A17 A = HL / E
+C 0x7A1D otra vez el signo
+C 0x7A1F el periodo de este cuadro
+C 0x7A22 la distancia, siempre positiva
+C 0x7A26 hacia abajo: un numero negativo
+L 0x7A28 suma_proporcion    El periodo de este cuadro
+C 0x7A29 el periodo de la nota mas ese trozo
+C 0x7A2B el periodo que suena
+C 0x7A2E byte alto
+C 0x7A31 el vibrato
+C 0x7A35 una lista de correcciones
+L 0x7A38 volumen    Fijo o por lista
+C 0x7A38 la lista de volumen
+C 0x7A3E el volumen
+C 0x7A41 cuatro bits
+C 0x7A43 el volumen que suena
+L 0x7A48 volumen_por_lista    Las diez listas
+C 0x7A4A Diez listas
+C 0x7A4D HL, la palabra A de la tabla, contando desde 1
+C 0x7A50 dos valores por byte
+L 0x7A53 al_psg    Tapada no escribe
+C 0x7A53 sin periodo?
+C 0x7A57 sin tono, solo el volumen
+C 0x7A59 Registro del PSG por canal
+C 0x7A5C el de este canal
+C 0x7A5F el periodo que suena
+C 0x7A64 si no la tapa un efecto
+C 0x7A67 Tono, byte alto
+C 0x7A6A el de este canal
+C 0x7A6E el 6 es el ruido
+C 0x7A70 el del ruido no tiene byte alto
+C 0x7A72 byte alto
+C 0x7A75 el PSG usa cuatro bits
+C 0x7A79 si no la tapa un efecto
+L 0x7A7C pon_volumen    El registro del volumen
+C 0x7A7C Volumen
+C 0x7A7F el de este canal
+C 0x7A82 el volumen que suena
+C 0x7A85 con sitio para la envolvente, que no se usa
+C 0x7A89 si no la tapa un efecto
+D 0x7A8C 0x7A90 registros_bajo  Registro del PSG por canal: tono, byte bajo; el cuarto es el ruido
+F 0x7A8C 4
+D 0x7A90 0x7A94 registros_alto  Tono, byte alto
+F 0x7A90 4
+D 0x7A94 0x7A98 registros_volumen  Volumen: el ruido usa el del canal C
+F 0x7A94 4
+L 0x7A98 lista_desde    Vuelve al principio de la lista
+C 0x7A98 el paso de la lista de volumen
+L 0x7A9B lee_volumen    Dos valores por byte
+C 0x7A9C el paso de la lista de volumen
+C 0x7A9F dos por byte
+C 0x7AA9 el segundo, en la mitad de abajo
+C 0x7AAB entre 16
+C 0x7AB0 0: otra vez desde el principio
+C 0x7AB4 1: se queda en el ultimo
+C 0x7AB6 el paso de la lista de volumen
+L 0x7ABB mira_corte    2: silencio
+L 0x7ABF suma_volumen    Del 3 al F, contra el de la voz
+C 0x7ABF el paso de la lista de volumen
+C 0x7AC2 lo que falta hasta 15, en negativo
+C 0x7AC4 el volumen
+C 0x7AC7 se quedan los dos: volumen de la voz menos lo que falta
+L 0x7ACA mudo    Volumen 0
+L 0x7ACB apunta_volumen    El de este cuadro
+C 0x7ACB el volumen que suena
+L 0x7ACF vibrato_desde    Vuelve al principio de la lista
+C 0x7ACF el paso del vibrato
+L 0x7AD2 lee_vibrato    Dos valores por byte
+C 0x7AD3 el paso del vibrato
+C 0x7AD6 entre 2
+C 0x7AE2 entre 16
+C 0x7AE7 vuelve al principio de la lista
+C 0x7AEE el paso del vibrato
+L 0x7AF3 resto_corte    Detras de un jr: no llega nadie
+L 0x7AF6 suma_vibrato    Lo que falta hasta 15, sumado al periodo
+C 0x7AF6 el paso del vibrato
+C 0x7AF9 lo que falta hasta 15
+C 0x7B00 se suma al periodo: baja un poco el tono
+C 0x7B01 el periodo que suena
+C 0x7B04 byte alto
+L 0x7B08 lee_partitura    La voz ha acabado la nota
+C 0x7B08 por donde va leyendo
+C 0x7B0B byte alto
+L 0x7B0E sigue_leyendo    Otro byte
+C 0x7B10 E0 o mas: una orden
+C 0x7B15 periodos sueltos?
+C 0x7B19 periodos sueltos: sin tabla
+C 0x7B1C menos de 80: es una duracion, con la nota de antes
+C 0x7B1F 80 es el silencio
+C 0x7B23 el transporte
+L 0x7B26 busca_periodo    Dos bytes por nota
+C 0x7B26 Silencio y 72 notas
+C 0x7B2C dos bytes por nota
+C 0x7B2F el periodo de la nota
+C 0x7B34 byte alto
+C 0x7B37 deslizando?
+C 0x7B3F la nota a la que se desliza
+C 0x7B41 el transporte
+C 0x7B44 Silencio y 72 notas
+C 0x7B4D el periodo al que se desliza
+C 0x7B52 byte alto
+L 0x7B55 lee_duracion    Detras de la nota
+L 0x7B56 tras_duracion    DE, lo siguiente
+L 0x7B57 pon_duracion    Por el compas
+C 0x7B59 cuantas veces el compas
+C 0x7B5C HL = H x E
+C 0x7B60 lo que dura la nota
+C 0x7B63 byte alto
+L 0x7B66 nota_nueva    Las cuentas a cero
+C 0x7B67 el paso de la lista de volumen
+C 0x7B6A el paso del vibrato
+C 0x7B6D por donde va leyendo
+C 0x7B70 byte alto
+C 0x7B74 los cuadros que lleva
+C 0x7B77 byte alto
+L 0x7B7B periodo_suelto    Dos bytes, el alto primero
+C 0x7B7B byte alto
+C 0x7B80 el periodo de la nota
+C 0x7B83 deslizando?
+C 0x7B8B byte alto
+C 0x7B90 el periodo al que se desliza
+L 0x7B95 misma_duracion    Si lo que sigue es otra nota, dura lo mismo
+C 0x7B96 otra nota detras?
+C 0x7B97 DE, lo siguiente
+L 0x7B9C orden_de_partitura    E0 a EE
+C 0x7BA0 E0 es la 0
+C 0x7BA2 Quince rutinas
+C 0x7BAE a la rutina de la tabla
+L 0x7BAF tras_orden    Lo siguiente
+C 0x7BB0 otro byte
+D 0x7BB3 0x7BD1 ordenes_de_partitura  Quince rutinas
+F 0x7BB3 w5
+L 0x7BD1 orden_E0    El compas
+C 0x7BD2 el compas
+L 0x7BD6 orden_E1    El volumen
+C 0x7BD7 el volumen
+L 0x7BDB orden_E3    El mezclador, con ruido
+C 0x7BDD C, al registro 7
+C 0x7BE0 no lleva numero
+L 0x7BE2 orden_E4    La lista de volumen
+C 0x7BE3 la lista de volumen
+L 0x7BE7 orden_ED    El vibrato
+C 0x7BE8 el vibrato
+L 0x7BEC orden_E5    Salta
+C 0x7BED la direccion que sigue
+L 0x7BF2 orden_E6    Desde aqui, deslizando
+C 0x7BF2 si: deslizando
+L 0x7BF8 orden_E7    Deja de deslizar
+C 0x7BF8 no: deslizando
+L 0x7BFE orden_E8    Periodos sueltos
+C 0x7BFE si: periodos sueltos
+L 0x7C04 orden_E9    Otra vez notas
+C 0x7C04 no: periodos sueltos
+L 0x7C0A orden_EE    Fin, y empieza la musica 83
+C 0x7C0A volumen 0
+C 0x7C0F Sonido 83, 3 voces
+L 0x7C15 orden_E2    Fin de la voz
+C 0x7C15 volumen 0
+C 0x7C19 lo que manda el efecto que suena
+C 0x7C1C las marcas de la voz
+C 0x7C1F la voz, libre
+C 0x7C22 el canal
+C 0x7C24 que canal
+C 0x7C28 la voz de musica del canal B
+L 0x7C2D voz_del_canal_c    El otro
+C 0x7C2D la voz de musica del canal C
+L 0x7C30 destapa_musica    La musica de ese canal vuelve a oirse
+C 0x7C32 la del ruido deja el mezclador como estaba
+C 0x7C38 C, al registro 7
+L 0x7C3B fin_de_voz    Sale tambien de la que la llamo
+L 0x7C3E orden_EA    Llama
+C 0x7C43 a donde
+C 0x7C44 la ficha de ahora, a salvo
+C 0x7C47 la pila de la voz
+C 0x7C4A la pila de la voz
+C 0x7C4D la pila de la voz
+C 0x7C53 de donde
+L 0x7C59 orden_EB    Vuelve
+C 0x7C59 la ficha de ahora, a salvo
+C 0x7C5C la pila de la voz
+C 0x7C65 la pila de la voz
+C 0x7C68 la pila de la voz
+L 0x7C6C orden_EC    Repite: cual cuenta, cuantas veces y desde donde
+C 0x7C6E sus dos cuentas, en la ficha de la voz
+C 0x7C73 la ficha de ahora, a salvo
+C 0x7C79 ya estaba contando
+C 0x7C7C empieza: cuantas veces
+L 0x7C7D una_menos    Hasta cero
+C 0x7C82 se acabo: sigue adelante
+L 0x7C84 mezclador    C, al registro 7
+C 0x7C85 el valor
+C 0x7C88 si no la tapa un efecto
+L 0x7C8D registro_de    El de este canal
+C 0x7C8D el canal
+C 0x7C96 el registro
+L 0x7C98 calla_canal    Volumen 0
+C 0x7C98 Volumen
+C 0x7C9B el de este canal
+L 0x7CA1 escribe_psg    Si no la tapa un efecto
+C 0x7CA1 tapada?
+C 0x7CA5 un efecto suena por ese canal
+C 0x7CA9 que la interrupcion no toque la VRAM a la vez
+L 0x7CAB calla_todo    Las cinco voces y los tres volumenes
+C 0x7CAE la primera voz
+C 0x7CB4 las tres voces de la musica; el ultimo byte son las marcas de la primera de efectos
+C 0x7CB7 a cero
+C 0x7CB9 todos iguales
+C 0x7CBC la segunda voz de efectos
+L 0x7CC2 volumenes_a_cero    Los tres
+C 0x7CC5 3 veces
+L 0x7CC9 un_volumen    Uno
+C 0x7CCB del 8 al 10
+C 0x7CCC si no la tapa un efecto
+L 0x7CD7 resto_calla    Otra copia de volumenes_a_cero que no llama nadie
+C 0x7CD7 3 veces
+L 0x7CDB resto_calla_b    Uno
+D 0x7CE6 0x7CEA resto_sn76489  9F BF DF FF: las cuatro ordenes que callan el chip de sonido SN76489, que el MSX no lleva. No las lee nadie
+D 0x7CEA 0x7D7C periodos  Silencio y 72 notas: 1023 a 17
+F 0x7CEA w8
+L 0x7D7C multiplica    HL = H x E
+C 0x7D7F 8 veces
+L 0x7D81 bit_multiplica    Uno
+C 0x7D81 por 2
+L 0x7D85 sin_sumar    El siguiente
+L 0x7D88 divide_8    A = HL / E
+C 0x7D88 8 veces
+L 0x7D8A bit_divide    Uno
+L 0x7D92 cabe    Se resta
+L 0x7D95 no_cabe    El siguiente
+B 0x7D9B =====  Los sonidos: fichas y partituras  =====
+D 0x7D9B 0x7DB7 ficha_81_titulo  Sonido 81, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x7D9B 1,9
+D 0x7DB7 0x7DD7 partitura_81_1  Voz 1 del sonido 81
+F 0x7DB7 16
+D 0x7DD7 0x7DE3 partitura_81_2  Voz 2 del sonido 81
+F 0x7DD7 16
+D 0x7DE3 0x7DEF partitura_81_3  Voz 3 del sonido 81
+F 0x7DE3 16
+D 0x7DEF 0x7E0B ficha_82_empieza_periodo_m  Sonido 82, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x7DEF 1,9
+D 0x7E0B 0x7E1A partitura_82_1  Voz 1 del sonido 82
+F 0x7E0B 16
+D 0x7E1A 0x7E29 partitura_82_2  Voz 2 del sonido 82
+F 0x7E1A 16
+D 0x7E29 0x7E38 partitura_82_3  Voz 3 del sonido 82
+F 0x7E29 16
+D 0x7E38 0x7E54 ficha_83_partido  Sonido 83, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x7E38 1,9
+D 0x7E54 0x7EB7 partitura_83_1  Voz 1 del sonido 83
+F 0x7E54 16
+D 0x7EB7 0x7EFC partitura_83_2  Voz 2 del sonido 83
+F 0x7EB7 16
+D 0x7EFC 0x7F3E partitura_83_3  Voz 3 del sonido 83
+F 0x7EFC 16
+D 0x7F3E 0x7F5A ficha_84_descanso_m  Sonido 84, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x7F3E 1,9
+D 0x7F5A 0x7FB1 partitura_84_1  Voz 1 del sonido 84
+F 0x7F5A 16
+D 0x7FB1 0x7FB6 partitura_84_2  Voz 2 del sonido 84
+F 0x7FB1 16
+D 0x7FB6 0x7FCD partitura_84_3  Voz 3 del sonido 84
+F 0x7FB6 16
+D 0x7FCD 0x7FE9 ficha_85_final  Sonido 85, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x7FCD 1,9
+D 0x7FE9 0x8000 partitura_85_1  Voz 1 del sonido 85
+F 0x7FE9 16
+D 0x8000 0x8005 partitura_85_2  Voz 2 del sonido 85
+F 0x8000 16
+D 0x8005 0x8018 partitura_85_3  Voz 3 del sonido 85
+F 0x8005 16
+D 0x8018 0x802B ficha_86_sin_uso_86  Sonido 86, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen. No lo pide nadie
+F 0x8018 1,9
+D 0x802B 0x8032 partitura_86_1  Voz 1 del sonido 86
+F 0x802B 16
+D 0x8032 0x803A partitura_86_2  Voz 2 del sonido 86
+F 0x8032 16
+D 0x803A 0x804D ficha_87_golpe_de_palo  Sonido 87, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x803A 1,9
+D 0x804D 0x8054 partitura_87_1  Voz 1 del sonido 87
+F 0x804D 16
+D 0x8054 0x8065 partitura_87_2  Voz 2 del sonido 87
+F 0x8054 16
+D 0x8065 0x8078 ficha_8A_portero  Sonido 8A, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x8065 1,9
+D 0x8078 0x807C partitura_8A_1  Voz 1 del sonido 8A
+F 0x8078 16
+D 0x807C 0x8080 partitura_8A_2  Voz 2 del sonido 8A
+F 0x807C 16
+D 0x8080 0x8093 ficha_8B_choque  Sonido 8B, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x8080 1,9
+D 0x8093 0x80AE partitura_8B_1  Voz 1 del sonido 8B
+F 0x8093 16
+D 0x80AE 0x80C9 partitura_8B_2  Voz 2 del sonido 8B
+F 0x80AE 16
+D 0x80C9 0x80DC ficha_8C_rebote  Sonido 8C, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x80C9 1,9
+D 0x80DC 0x80DF partitura_8C_1  Voz 1 del sonido 8C
+F 0x80DC 16
+D 0x80DF 0x80E4 partitura_8C_2  Voz 2 del sonido 8C
+F 0x80DF 16
+D 0x80E4 0x80F7 ficha_8E_bocina  Sonido 8E, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x80E4 1,9
+D 0x80F7 0x8108 partitura_8E_1  Voz 1 del sonido 8E
+F 0x80F7 16
+D 0x8108 0x8119 partitura_8E_2  Voz 2 del sonido 8E
+F 0x8108 16
+D 0x8119 0x8135 ficha_88_fin_de_periodo  Sonido 88, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x8119 1,9
+D 0x8135 0x813E partitura_88_1  Voz 1 del sonido 88
+F 0x8135 16
+D 0x813E 0x8147 partitura_88_2  Voz 2 del sonido 88
+F 0x813E 16
+D 0x8147 0x8150 partitura_88_3  Voz 3 del sonido 88
+F 0x8147 16
+D 0x8150 0x816C ficha_89_el_publico  Sonido 89, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x8150 1,9
+D 0x816C 0x818F partitura_89_1  Voz 1 del sonido 89
+F 0x816C 16
+D 0x818F 0x81B2 partitura_89_2  Voz 2 del sonido 89
+F 0x818F 16
+D 0x81B2 0x81D6 partitura_89_3  Voz 3 del sonido 89
+F 0x81B2 16
+D 0x81D6 0x81E9 ficha_8F_silbato  Sonido 8F, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen.
+F 0x81D6 1,9
+D 0x81E9 0x81FC partitura_8F_1  Voz 1 del sonido 8F
+F 0x81E9 16
+D 0x81FC 0x820F partitura_8F_2  Voz 2 del sonido 8F
+F 0x81FC 16
+D 0x820F 0x8222 ficha_8D_sin_uso_8D  Sonido 8D, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen. No lo pide nadie
+F 0x820F 1,9
+D 0x8222 0x822F partitura_8D_1  Voz 1 del sonido 8D
+F 0x8222 16
+D 0x822F 0x823D partitura_8D_2  Voz 2 del sonido 8D
+F 0x822F 16
+D 0x823D 0x8251 donde_listas_de_volumen  Diez listas
+F 0x823D w5
+D 0x8251 0x8258 lista_de_volumen_1  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8251 16
+D 0x8258 0x8262 lista_de_volumen_2  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8258 16
+D 0x8262 0x826A lista_de_volumen_3  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8262 16
+D 0x826A 0x8277 lista_de_volumen_4  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x826A 16
+D 0x8277 0x827E lista_de_volumen_5  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8277 16
+D 0x827E 0x8281 lista_de_volumen_6  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x827E 16
+D 0x8281 0x8286 lista_de_volumen_7  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8281 16
+D 0x8286 0x828F lista_de_volumen_8  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8286 16
+D 0x828F 0x8294 lista_de_volumen_9  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x828F 16
+D 0x8294 0x8296 lista_de_volumen_10  Dos valores por byte: 0, repite; 1, se queda; 2, silencio; de 3 a F, volumen
+F 0x8294 16
+D 0x8296 0x8298 donde_vibratos  Una lista
+F 0x8296 w1
+D 0x8298 0x829B vibrato_1  Correcciones del periodo, dos por byte: ninguna partitura lo pide
+B 0x829B =====  Los graficos y el VDP  =====
+L 0x829B prepara_pantalla    Los registros, la VRAM a cero y los graficos del titulo
+C 0x829B dos veces 65.535 vueltas
+C 0x829E lee el estado del VDP
+C 0x82A1 los ocho registros
+C 0x82A7 los 16 KB
+C 0x82AB todo a cero
+C 0x82AE letras y rotulo del titulo, en los tres tercios
+C 0x82B1 Comprimido
+C 0x82B4 sprites
+C 0x82B7 2048 bytes
+C 0x82BD la tabla de nombres, con espacios
+C 0x82C8 los sprites, fuera de la pantalla
+C 0x82D3 registro 1 = C2
+L 0x82D6 graficos_del_titulo    Letras y rotulo del titulo, en los tres tercios
+C 0x82D6 los dibujos, comprimidos
+C 0x82D9 dibujos del tercio 1, desde el 00
+C 0x82DC 2048 bytes
+C 0x82E2 Comprimido
+C 0x82E5 dibujos del tercio 2, desde el 00
+C 0x82E8 2048 bytes
+C 0x82EE Comprimido
+C 0x82F1 dibujos del tercio 3, desde el 00
+C 0x82F4 2048 bytes
+C 0x82FA y los colores
+C 0x82FD colores del tercio 1, desde el 00
+C 0x8300 2048 bytes
+C 0x8306 Comprimido
+C 0x8309 colores del tercio 2, desde el 00
+C 0x830C 2048 bytes
+C 0x8312 Comprimido
+C 0x8315 colores del tercio 3, desde el 00
+C 0x8318 2048 bytes
+L 0x831E graficos_de_la_pista    La pista, las letras y el publico, en los tres tercios
+C 0x831E los dibujos, comprimidos
+C 0x8321 dibujos del tercio 1, desde el 00
+C 0x8324 2048 bytes
+C 0x832A Comprimido
+C 0x832D dibujos del tercio 2, desde el 00
+C 0x8330 2048 bytes
+C 0x8336 Comprimido
+C 0x8339 dibujos del tercio 3, desde el 00
+C 0x833C 2048 bytes
+C 0x8342 y los colores
+C 0x8345 colores del tercio 1, desde el 00
+C 0x8348 2048 bytes
+C 0x834E Comprimido
+C 0x8351 colores del tercio 2, desde el 00
+C 0x8354 2048 bytes
+C 0x835A Comprimido
+C 0x835D colores del tercio 3, desde el 00
+C 0x8360 2048 bytes
+L 0x8366 sube_sprites    Treinta sprites
+C 0x8366 los sprites
+C 0x8369 los sprites del primero
+C 0x836C 30 x 4 bytes
+L 0x8372 sube_sprites_al_reves    Los mismos, del ultimo al primero
+C 0x8372 los sprites del primero
+C 0x8375 el ultimo sprite
+C 0x8378 del 29 al 0
+L 0x837A sube_un_sprite    Cuatro bytes
+C 0x837B 4 bytes
+C 0x8385 cuatro mas atras
+L 0x838C tecla_stop    STOP para y reanuda; en el titulo y en la demostracion no hace nada
+C 0x838C donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x8393 la pausa
+C 0x8396 el rebote de STOP
+L 0x839A mira_stop    Solo el cambio cuenta
+C 0x839A la fila 7 del teclado
+C 0x83A0 STOP
+C 0x83A3 STOP en el cuadro de antes
+C 0x83A6 ha cambiado?
+C 0x83A8 STOP en el cuadro de antes
+C 0x83AD tres cuadros para que no rebote
+C 0x83AF el rebote de STOP
+L 0x83B3 stop_estable    Se ha quedado asi?
+C 0x83B3 el rebote de STOP
+C 0x83B9 el rebote de STOP
+C 0x83BD STOP en el cuadro de antes
+C 0x83C2 cambia de parado a en marcha
+C 0x83C6 la pausa
+L 0x83CA pausa    Calla y espera
+C 0x83CA la pausa
+L 0x83D2 en_pausa    Hasta otra vez STOP
+C 0x83D2 ya puede
+C 0x83D3 la pausa
+C 0x83D9 que la interrupcion no toque la VRAM a la vez
+L 0x83DB lee_mandos    L, el jugador 1; H, el 2. Bits: 0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 boton A, 5 boton B, 6 tecla 1 o 2
+C 0x83DB el registro 15 del PSG: que mando se lee
+C 0x83E3 el mando 1
+C 0x83EE a 1, apretado
+C 0x83F7 el mando 2
+C 0x83FD el registro 14: el mando
+C 0x8407 la fila 8 del teclado
+C 0x840C espacio
+C 0x8410 es el boton B del 1
+L 0x8412 cursor_derecha    Derecha
+C 0x8415 jugador 1: derecha
+L 0x8417 cursor_abajo    Abajo
+C 0x841A jugador 1: abajo
+L 0x841C cursor_arriba    Arriba
+C 0x841F jugador 1: arriba
+L 0x8421 cursor_izquierda    Izquierda
+C 0x8424 jugador 1: izquierda
+L 0x8426 teclas_del_dos    Las del jugador 2
+C 0x842B TAB: boton B del 2
+C 0x842F jugador 2: boton B: tirar
+L 0x8431 tecla_ctrl    CTRL: boton A del 2
+C 0x843A jugador 2: boton A: pasar
+L 0x843C tecla_graph    GRAPH: boton A del 1
+C 0x8440 jugador 1: boton A: pasar
+L 0x8442 tecla_x    X: abajo
+C 0x844B jugador 2: abajo
+L 0x844D tecla_s    S: izquierda
+C 0x8450 jugador 2: izquierda
+L 0x8452 tecla_f    F: derecha
+C 0x845B jugador 2: derecha
+L 0x845D tecla_e    E: arriba
+C 0x8461 jugador 2: arriba
+C 0x8463 con la E apretada no se miran el 1 ni el 2
+L 0x8464 teclas_1_y_2    El 1 y el 2
+C 0x846D jugador 1: la tecla 1 o 2
+L 0x846F tecla_2    El 2
+C 0x8472 jugador 2: la tecla 1 o 2
+L 0x8475 pausa_larga    Dos veces 65.535 vueltas: algo mas de un segundo
+C 0x8475 2 veces
+L 0x8477 pausa_larga_una    Una
+L 0x847A pausa_vuelta_corta    65.535
+L 0x8482 espera_cuadro    Hasta que la interrupcion diga que ha pasado
+C 0x8482 el aviso de cuadro hecho
+L 0x8487 espera_marca    Lo pone 0x4296
+L 0x848C calla_al_vdp    Registro 1 = C2: pantalla encendida y sin interrupciones
+C 0x8490 los puertos del VDP, como los da la BIOS
+C 0x8494 el de las ordenes
+C 0x8495 una orden al VDP
+C 0x8499 una orden al VDP
+L 0x849E enciende    Registro 1 = E2: pantalla encendida y con interrupciones
+C 0x84A2 los puertos del VDP, como los da la BIOS
+C 0x84A6 el de las ordenes
+C 0x84A7 una orden al VDP
+C 0x84AB una orden al VDP
+L 0x84B0 apaga_todo    Registro 1 = 82: pantalla apagada y sin interrupciones
+C 0x84B4 los puertos del VDP, como los da la BIOS
+C 0x84B8 el de las ordenes
+C 0x84B9 una orden al VDP
+C 0x84BD una orden al VDP
+L 0x84C2 llena_vram    HL: donde; BC, cuantos; A, con que
+C 0x84C7 da tiempo al VDP
+L 0x84C9 llena_uno    Uno
+C 0x84CB los puertos del VDP, como los da la BIOS
+C 0x84CF a la VRAM
+L 0x84D9 registros_del_vdp    Los ocho
+C 0x84D9 SCREEN 2
+L 0x84E0 un_registro    Uno
+D 0x84EA 0x84F2 valores_del_vdp  SCREEN 2: nombres en 3800, colores en 2000, dibujos en 0000, sprites en 3B00 y sus dibujos en 1800, de 16 x 16
+F 0x84EA 8
+L 0x84F2 resto_lee_direccion    La VRAM, para leer: solo la usa resto_lee_vram
+C 0x84F3 los puertos del VDP, como los da la BIOS
+C 0x84F7 el de las ordenes
+C 0x84F9 una orden al VDP
+C 0x84FE una orden al VDP
+L 0x8502 pon_direccion_vram    HL: la VRAM, para escribir
+C 0x8505 los puertos del VDP, como los da la BIOS
+C 0x8509 el de las ordenes
+C 0x850A una orden al VDP
+C 0x8511 una orden al VDP
+L 0x8516 pon_registro    C: cual; B: con que
+C 0x851A los puertos del VDP, como los da la BIOS
+C 0x851E el de las ordenes
+C 0x851F una orden al VDP
+C 0x8526 los puertos del VDP, como los da la BIOS
+C 0x852A el de las ordenes
+C 0x852B una orden al VDP
+L 0x8531 lee_estado    El estado del VDP
+C 0x8532 los puertos del VDP, como los da la BIOS
+C 0x8536 el de las ordenes
+C 0x8537 del VDP
+L 0x853B a_vram    HL: la ROM; DE: la VRAM; BC, cuantos
+C 0x853F da tiempo al VDP
+L 0x8541 vuelca    BC bytes de DE a la VRAM
+C 0x8543 los puertos del VDP, como los da la BIOS
+C 0x8547 a la VRAM
+L 0x8551 un_caracter    A, a HL
+C 0x8555 da tiempo al VDP
+C 0x8559 los puertos del VDP, como los da la BIOS
+C 0x855D a la VRAM
+L 0x8561 resto_lee_vram    Lee un byte de la VRAM: no la llama nadie
+C 0x8561 la VRAM, para leer
+C 0x8564 da tiempo al VDP
+C 0x8567 los puertos del VDP, como los da la BIOS
+C 0x856B del VDP
+L 0x856F fuera_fichas    Las fichas a cero, los sprites fuera y los porteros sin sitio
+C 0x856F la ficha del primer jugador
+C 0x8578 a cero
+C 0x857A todos iguales
+C 0x857C los sprites del primero
+C 0x8587 todos iguales
+C 0x8589 el portero de la izquierda
+C 0x858C la altura del portero de la izquierda
+C 0x8592 a cero
+C 0x8594 todos iguales
+B 0x8597 =====  El logotipo, el titulo, el nivel y la demostracion  =====
+L 0x8597 portada    El logotipo de SEGA, hasta que acabe o se pulse algo
+C 0x8599 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x859C que la interrupcion no toque la VRAM a la vez
+C 0x859D un paso de la animacion
+C 0x85A0 pide el cuadro y espera a que lo sirvan
+C 0x85A3 los del cuadro de antes
+C 0x85A6 lo de antes...
+C 0x85A9 ...y lo de ahora: boton, 1 o 2
+C 0x85AD boton, 1 o 2 de alguno?
+C 0x85B1 solo recien apretado
+L 0x85B9 logotipo_acabado    Los bits 0 y 1 puestos: ha acabado
+C 0x85B9 las marcas del logotipo
+L 0x85C0 titulo    El titulo
+C 0x85C0 registro 1 = 82
+C 0x85C3 que la interrupcion no toque la VRAM a la vez
+C 0x85C4 en blanco
+C 0x85C9 letras y rotulo del titulo, en los tres tercios
+C 0x85CC los letreros
+C 0x85D1 ya puede
+C 0x85D2 registro 1 = E2
+C 0x85D5 la musica del titulo
+C 0x85D7 el sonido pedido
+C 0x85DB los cuadros que lleva esta pantalla
+C 0x85DE su byte alto
+L 0x85E1 espera_titulo    255 cuadros sin tocar nada, y la demostracion
+C 0x85E1 pide el cuadro y espera a que lo sirvan
+C 0x85E4 los del cuadro de antes
+C 0x85EA botones y teclas de los menus
+C 0x85EE boton, 1 o 2 de alguno?
+C 0x85F5 2 o el boton del mando 2: dos jugadores, sin elegir nivel
+C 0x85FD 1 o el boton del mando 1
+L 0x8601 titulo_sin_tecla    Cuenta
+C 0x8601 los cuadros que lleva esta pantalla
+L 0x860E elige_nivel    Uno, dos o tres
+C 0x860E las cinco voces y los tres volumenes
+C 0x8611 registro 1 = 82
+C 0x8614 que la interrupcion no toque la VRAM a la vez
+C 0x8615 elegir nivel
+C 0x861A la flecha
+C 0x861F ya puede
+C 0x8621 los cuadros que lleva esta pantalla
+C 0x8624 su byte alto
+C 0x8627 ocho cuadros entre un cambio y otro
+C 0x8629 la espera entre cambios de nivel
+C 0x862C dos veces 65.535 vueltas
+C 0x862F registro 1 = E2
+L 0x8632 espera_nivel    Lo mismo: 255 cuadros sin tocar nada
+C 0x8632 pide el cuadro y espera a que lo sirvan
+C 0x8635 arriba y abajo, cada ocho cuadros
+C 0x8638 los del cuadro de antes
+C 0x863E botones y teclas de los menus
+C 0x8642 boton, 1 o 2 de alguno?
+C 0x864E un jugador
+L 0x864F a_jugar    A: 0, uno; 2, dos
+C 0x864F cuantos juegan: 0, uno; 2, dos
+C 0x8652 las cinco voces y los tres volumenes
+C 0x8655 ya no es la demostracion
+L 0x865B nivel_sin_tecla    Cuenta
+C 0x865B los cuadros que lleva esta pantalla
+L 0x8666 demostracion    El programa juega con los dos equipos
+C 0x8668 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x866B el reloj a 20:00
+C 0x8671 los cuadros que lleva esta pantalla
+C 0x8674 las cinco voces y los tres volumenes
+C 0x8677 la musica del partido
+C 0x8679 el sonido pedido
+C 0x867C registro 1 = 82
+C 0x867F fuera fichas y sprites
+C 0x8682 las dos fichas del principio
+C 0x8685 la pista y el marcador
+C 0x868A columna y fila de los seis, segun donde se saca y el periodo
+C 0x8690 a quien se lleva del 1
+C 0x8693 las ordenes de salida
+C 0x8696 los siete, tambien el disco: no hay ceremonia
+C 0x8699 7 veces
+L 0x86A0 numera_en_demo    Uno
+C 0x86A5 registro 1 = E2
+C 0x86A8 las marcas del reloj
+C 0x86AB el reloj echa a andar
+L 0x86AD vuelta_de_la_demo    Igual que la del partido
+C 0x86AD los que estan fuera y caen dentro de la pantalla
+C 0x86B0 solo si ha cambiado quien se lleva o de quien es el disco
+C 0x86B3 la ficha del primer jugador
+C 0x86B7 los sprites del primero
+C 0x86BC que ficha se mira, de 0 a 6
+L 0x86BF un_jugador_demo    Las siete fichas
+C 0x86C2 pasa al dibujo siguiente cuando toca
+C 0x86C5 suma la velocidad a la posicion, con fraccion
+C 0x86C8 sus sprites
+C 0x86CD la ficha siguiente
+C 0x86D2 que ficha se mira, de 0 a 6
+C 0x86D6 que ficha se mira, de 0 a 6
+C 0x86DD cada uno de los seis contra los otros cinco
+C 0x86E0 las flechas de los llevados, la del pase y la de la porteria
+C 0x86E3 salta media pantalla cuando el disco se acerca a un borde
+C 0x86E6 solo el que se ve
+C 0x86E9 cada 32 cuadros, una casilla hacia la vista
+C 0x86EF calla y espera
+C 0x86F2 pide el cuadro y espera a que lo sirvan
+C 0x86F5 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x86F8 gol, icing o disco parado?
+C 0x86FC las marcas del reloj
+C 0x8702 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+C 0x8706 las marcas de la camara, de lado
+C 0x8712 el silbato
+L 0x8715 gol_en_la_demo    Letrero, bocina y publico
+C 0x8715 las cinco voces y los tres volumenes
+C 0x8718 la bocina del gol
+C 0x871A el sonido pedido
+C 0x871D que la interrupcion no toque la VRAM a la vez
+C 0x871E " GOAL "
+C 0x8723 ya puede
+C 0x8724 dos veces 65.535 vueltas
+C 0x8727 el publico
+C 0x8729 el sonido pedido
+C 0x872E el publico: bit 7, salta
+L 0x8733 sigue_la_demo    Cualquier boton la corta
+C 0x8733 los del cuadro de antes
+C 0x8739 botones y teclas de los menus
+C 0x873D boton, 1 o 2 de alguno?
+C 0x8747 otra vez al logotipo
+L 0x874A demo_sin_tecla    1023 cuadros
+C 0x874A los cuadros que lleva esta pantalla
+C 0x8750 1023
+C 0x8753 igual que la del partido
+L 0x8758 icing_en_la_demo    El silbato
+C 0x8758 las cinco voces y los tres volumenes
+C 0x875B el silbato
+C 0x875D el sonido pedido
+C 0x8761 donde se saca
+C 0x8764 que la interrupcion no toque la VRAM a la vez
+C 0x8765 " ICING "
+L 0x876A espera_en_la_demo    255 cuadros...
+C 0x876D los cuadros que lleva esta pantalla
+L 0x8770 publico_en_la_demo    ...con el publico saltando
+C 0x8770 pide el cuadro y espera a que lo sirvan
+C 0x8773 que la interrupcion no toque la VRAM a la vez
+C 0x8774 cada 64 cuadros cambia el dibujo de la grada
+C 0x8777 ya puede
+C 0x8778 los cuadros que lleva esta pantalla
+C 0x8784 el publico: bit 7, salta
+L 0x8787 fin_de_la_demo    Otra vez al logotipo
+C 0x8787 las marcas del reloj
+C 0x878C las cinco voces y los tres volumenes
+C 0x878F dos veces 65.535 vueltas
+C 0x8792 registro 1 = 82
+C 0x8795 que la interrupcion no toque la VRAM a la vez
+C 0x8796 en blanco
+C 0x879B las fichas a cero, los sprites fuera y los porteros sin sitio
+C 0x879E registro 1 = E2
+C 0x87A1 ya puede
+C 0x87A2 el logotipo, desde el principio
+C 0x87A3 las marcas del logotipo
+C 0x87A6 los cuadros del logotipo
+C 0x87A9 el paso del brillo
+C 0x87AC sin uso
+C 0x87AF el logotipo de SEGA, hasta que acabe o se pulse algo
+L 0x87B2 cambia_el_nivel    Arriba y abajo, cada ocho cuadros
+C 0x87B2 la espera entre cambios de nivel
+C 0x87B6 la espera entre cambios de nivel
+C 0x87BC la espera entre cambios de nivel
+C 0x87BF arriba o abajo
+C 0x87C2 arriba o abajo
+C 0x87C5 vuelve a contar los 255
+C 0x87C6 los cuadros que lleva esta pantalla
+C 0x87C9 su byte alto
+C 0x87CC que la interrupcion no toque la VRAM a la vez
+C 0x87CD borra la flecha
+C 0x87D2 ya puede
+C 0x87D3 botones y teclas de los menus
+C 0x87D6 arriba?
+C 0x87DA el nivel, de 0 a 2
+L 0x87E3 del_primero_al_ultimo    De AMATEUR a PROFESSIONAL
+L 0x87E7 nivel_abajo    El siguiente
+C 0x87E7 el nivel, de 0 a 2
+L 0x87F1 del_ultimo_al_primero    Y al reves
+L 0x87F2 pon_nivel    Lo guarda y mueve la flecha
+C 0x87F2 el nivel, de 0 a 2
+C 0x87F5 que la interrupcion no toque la VRAM a la vez
+C 0x87F6 la flecha
+C 0x87FB ya puede
+L 0x87FD espera    Pide el cuadro y espera a que lo sirvan
+C 0x87FF la peticion de cuadro
+C 0x8802 ya puede
+C 0x8803 hasta que la interrupcion diga que ha pasado
+L 0x8806 anima_logotipo    Un paso de la animacion del logotipo
+C 0x8806 las marcas del logotipo
+C 0x880A bit 0: ya esta puesto
+C 0x880D bit 1: ha acabado
+L 0x8811 pon_logotipo    Los 24 caracteres
+C 0x8811 que la interrupcion no toque la VRAM a la vez
+C 0x8814 256 cuadros
+C 0x8815 los cuadros del logotipo
+C 0x8818 del C8 al DF, en el tercio del medio
+C 0x881E dibujos del tercio 2, desde el C8
+C 0x8824 Tres filas de ocho
+C 0x8827 fila 9, columna 12
+C 0x882A tres filas de ocho
+L 0x8832 cuenta_logotipo    Queda?
+C 0x8832 los cuadros del logotipo
+C 0x8838 las marcas del logotipo
+L 0x883D color_del_logotipo    La banda de brillo baja un punto cada cuadro
+C 0x883D el paso del brillo
+C 0x8844 25 pasos, del 0 al 24
+L 0x8848 pinta_brillo    Las tres filas
+C 0x884B 48 lineas de color
+C 0x884F los colores de la fila de arriba
+C 0x8852 las ocho columnas, con los mismos ocho colores
+C 0x8855 sus sprites
+C 0x885C las ocho columnas, con los mismos ocho colores
+C 0x885F sus sprites
+L 0x8866 ocho_iguales    Las ocho columnas, con los mismos ocho colores
+L 0x886C un_color    Una columna
+C 0x8870 vuelca sin perder DE ni BC
+L 0x8878 caja_de_caracteres    HL: de donde; DE: la VRAM; B filas de C
+L 0x887B fila_de_caja    Una fila
+C 0x8882 la ficha siguiente
+L 0x888F vuelca_y_repite    vuelca sin perder DE ni BC
+C 0x8891 BC bytes de DE a la VRAM
+D 0x8897 0x88AF caracteres_del_logotipo  Tres filas de ocho: del C8 al DF
+F 0x8897 8
+D 0x88AF 0x88DF colores_del_logotipo  48 lineas de color: azules, blanco y azules; se ven 24, desde un sitio distinto en cada cuadro
+F 0x88AF 24
+D 0x88DF 0x899F dibujos_del_logotipo  Veinticuatro caracteres
+F 0x88DF 8
+B 0x899F =====  El reloj  =====
+L 0x899F reloj_a_veinte    20:00, parado
+C 0x899F en cifras decimales
+C 0x89A1 los minutos
+C 0x89A5 los segundos
+C 0x89A8 los cuadros del segundo
+C 0x89AB las marcas del reloj
+L 0x89AF anda_el_reloj    Trece cuadros por segundo
+C 0x89AF las marcas del reloj
+C 0x89B2 bit 7: en marcha; bit 0: ya acabado
+C 0x89B5 los cuadros del segundo
+C 0x89B9 los cuadros del segundo
+C 0x89BC todavia no
+C 0x89BF 12 y el que pasa a 255: trece
+C 0x89C1 los cuadros del segundo
+C 0x89C4 los segundos
+C 0x89C8 en decimal
+C 0x89C9 los segundos
+C 0x89CC ha pasado de 00
+C 0x89D0 vuelve a 59
+C 0x89D2 los segundos
+C 0x89D5 los minutos
+C 0x89D9 en decimal
+C 0x89DA los minutos
+C 0x89DF se acabo
+C 0x89E1 bit 0: fin del periodo
+C 0x89E3 las marcas del reloj
+C 0x89E7 los minutos
+C 0x89EA los segundos
+C 0x89ED los cuadros del segundo
+L 0x89F1 pinta_reloj    Las cifras
+B 0x89F6 =====  Los dibujos y el movimiento  =====
+L 0x89F6 anima_ficha    Pasa al dibujo siguiente cuando toca
+C 0x89F6 su animacion
+C 0x89F9 bit 7: animandose
+C 0x89FC los cuadros que lleva este dibujo
+C 0x89FF los que dura
+C 0x8A03 los cuadros que lleva este dibujo
+C 0x8A07 el dibujo...
+C 0x8A0A era el ultimo?
+C 0x8A10 desde el primero
+C 0x8A12 su animacion
+L 0x8A17 dibujo_siguiente    Uno mas
+C 0x8A17 su animacion
+L 0x8A1A pon_dibujo    El dibujo que toca, segun el juego, la animacion y hacia donde mira
+C 0x8A1A la tabla de juegos: cuatro bytes por juego
+C 0x8A1D su juego de dibujos
+C 0x8A25 por 4
+C 0x8A28 su animacion
+C 0x8A2B bits 3 y 4: que animacion
+C 0x8A33 la animacion
+C 0x8A38 lo que dura cada dibujo
+C 0x8A3D el ultimo
+C 0x8A42 cuantos sprites
+C 0x8A47 hacia donde mira
+C 0x8A4F De las cuatro diagonales al 0, 1, 2 y 3
+C 0x8A58 los dibujos de una mirada
+C 0x8A5C por 8
+L 0x8A63 salta_miradas    Hasta la suya
+C 0x8A64 ya esta
+C 0x8A66 otra mirada
+D 0x8A6A 0x8A7A numero_de_mirada  De las cuatro diagonales al 0, 1, 2 y 3
+F 0x8A6A 16
+L 0x8A7A sprites_del_dibujo    Uno, dos y palo, o tres
+C 0x8A7D que sprites tiene
+C 0x8A81 0: un sprite
+C 0x8A83 2: un jugador
+C 0x8A87 tres sprites: la pulidora del descanso
+C 0x8A8A que paso de la animacion
+C 0x8A8C por 8
+C 0x8A93 cuerpo
+C 0x8A94 su dibujo
+C 0x8A99 su color
+C 0x8A9D segundo
+C 0x8A9E su dibujo
+C 0x8AA3 su color
+C 0x8AA7 tercero
+C 0x8AA8 su dibujo
+C 0x8AAD su color
+L 0x8AB1 un_sprite    Uno solo
+C 0x8AB1 su animacion
+C 0x8AB4 que paso
+C 0x8AB6 por 2
+C 0x8ABC su dibujo
+C 0x8AC1 su color
+L 0x8AC5 sprites_de_jugador    El cuerpo, la cara y el palo
+C 0x8AC5 su animacion
+C 0x8AC8 que paso
+C 0x8ACA por 8
+C 0x8AD1 cuerpo
+C 0x8AD2 su dibujo
+C 0x8AD6 que ficha se mira, de 0 a 6
+C 0x8AD9 del 0 al 2, el equipo 1; del 3 al 5, el 2
+C 0x8ADD azul el equipo 2...
+L 0x8AE1 rojo    ...y rojo el 1
+L 0x8AE3 color_del_equipo    El cuerpo
+C 0x8AE3 su color
+C 0x8AE7 cara
+C 0x8AE8 su dibujo
+C 0x8AED su color
+C 0x8AF0 la Y del cuerpo
+C 0x8AF3 su X
+C 0x8AF6 donde esta el cuerpo
+C 0x8AFA y sus sprites
+C 0x8AFC que ficha se mira, de 0 a 6
+C 0x8AFF el sprite del palo, aparte
+C 0x8B04 el palo del primero
+C 0x8B0C su dibujo
+C 0x8B11 su color
+C 0x8B15 donde esta el cuerpo
+C 0x8B19 cuanto se separa del cuerpo
+C 0x8B1A respecto al cuerpo, de alto
+C 0x8B1B la Y del palo
+C 0x8B20 y de lado
+C 0x8B21 su X
+D 0x8B27 0x8B37 juegos_de_dibujos  Dos direcciones por animacion: jugador (patinar, tirar, caido) y pulidora del descanso
+F 0x8B27 w8
+D 0x8B37 0x8B9A dibujos_patinar  Cuadros por dibujo, el ultimo, tipo, y cuatro miradas de tres dibujos: (dibujo, color) del cuerpo, de la cara y del palo, y donde va el palo
+F 0x8B37 3,8
+D 0x8B9A 0x8C9D dibujos_tirar  Ocho dibujos por mirada
+F 0x8B9A 3,8
+D 0x8C9D 0x8CE0 dibujos_caido  Dos por mirada
+F 0x8C9D 3,8
+D 0x8CE0 0x8CF3 dibujos_pulidora_a  Dos dibujos de tres sprites
+F 0x8CE0 3,8
+D 0x8CF3 0x8D06 dibujos_pulidora_b  Los de vuelta
+F 0x8CF3 3,8
+L 0x8D06 mueve_ficha    Suma la velocidad a la posicion, con fraccion
+C 0x8D06 quien espera el pase
+C 0x8D0A que ficha se mira, de 0 a 6
+C 0x8D0D el que espera un pase no se mueve
+C 0x8D0E lo esta esperando
+C 0x8D0F su rumbo
+C 0x8D12 a la derecha
+C 0x8D19 hacia delante
+L 0x8D1C mueve_a_la_izquierda    A la izquierda
+C 0x8D24 hacia atras
+L 0x8D26 mira_borde_lado    Se sale de la pantalla?
+C 0x8D26 la fraccion de X
+C 0x8D2A 241: el borde derecho, o el izquierdo si ha pasado de cero
+C 0x8D2C un jugador que se sale queda fuera de la vista
+L 0x8D2F aplica_lado    Todos sus sprites, lo mismo
+C 0x8D2F su X
+C 0x8D32 los puntos enteros que ha andado
+C 0x8D33 que sprites tiene
+C 0x8D3B su X
+C 0x8D3F 0: el disco, un solo sprite
+C 0x8D41 el segundo sprite
+C 0x8D45 su X
+C 0x8D49 1: la pulidora del descanso
+C 0x8D4D y sus sprites
+C 0x8D4F el palo
+C 0x8D52 su X
+C 0x8D56 su X
+L 0x8D5D tercer_sprite_lado    O el tercer sprite
+C 0x8D5D su X
+C 0x8D61 su X
+L 0x8D64 mueve_de_alto    Abajo
+C 0x8D68 lo mismo de arriba abajo
+C 0x8D6B hacia abajo
+L 0x8D6E mueve_arriba    Arriba
+C 0x8D72 lo mismo de arriba abajo
+C 0x8D76 hacia arriba
+L 0x8D78 mira_borde_alto    Se sale?
+C 0x8D78 la fraccion de Y
+C 0x8D7C por debajo de la fila 21
+C 0x8D80 por encima de la primera
+L 0x8D84 aplica_alto    Todos sus sprites
+C 0x8D84 la Y del cuerpo
+C 0x8D87 los puntos enteros que ha andado
+C 0x8D88 que sprites tiene
+C 0x8D90 la Y del cuerpo
+C 0x8D96 la Y de la cara
+C 0x8D9A la Y de la cara
+C 0x8D9E 1: la pulidora del descanso
+C 0x8DA2 y sus sprites
+C 0x8DA7 la Y del cuerpo
+C 0x8DAB la Y del cuerpo
+L 0x8DB2 tercer_sprite_alto    O el tercer sprite
+C 0x8DB2 la Y del tercero
+C 0x8DB6 la Y del tercero
+L 0x8DB9 acaba_mueve    Su casilla
+C 0x8DB9 de puntos de la pantalla a casillas de la pista
+L 0x8DBD sale_de_lado    Un jugador que se sale queda fuera de la vista
+C 0x8DBD de puntos de la pantalla a casillas de la pista
+C 0x8DC0 que sprites tiene
+C 0x8DC3 1: la pulidora da la vuelta a la pantalla
+C 0x8DC6 todos sus sprites, lo mismo
+C 0x8DC9 su rumbo
+L 0x8DCF sale_de_alto    Lo mismo de alto
+C 0x8DCF que sprites tiene
+C 0x8DD2 1: la pulidora
+C 0x8DD7 su rumbo
+L 0x8DDD sprite_del_palo    IY: cuatro bytes por jugador
+C 0x8DDD que ficha se mira, de 0 a 6
+C 0x8DE0 por 4
+C 0x8DE5 el palo del primero
+L 0x8DEC fuera_por_alto    E: hacia donde
+C 0x8DEF su rumbo
+C 0x8DF2 iba hacia abajo?
+L 0x8DF6 fuera_abajo    Una fila mas abajo
+L 0x8DFA fuera_arriba    O mas arriba
+C 0x8DFA iba hacia arriba?
+L 0x8E02 fuera_quieto    Sin moverse
+C 0x8E02 su fila en la pista
+C 0x8E05 la fila 28
+L 0x8E0D fuera_por_lado    De lado
+C 0x8E10 su rumbo
+C 0x8E13 iba a la derecha?
+L 0x8E17 fuera_derecha    Una columna a la derecha
+L 0x8E1B fuera_izquierda    O a la izquierda
+C 0x8E1B iba a la izquierda?
+L 0x8E23 fuera_quieto_lado    Sin moverse
+C 0x8E23 su columna en la pista
+C 0x8E26 la columna 60
+L 0x8E2C fuera_de_la_vista    Se queda en su casilla de la pista, sin sprites
+C 0x8E2C su columna en la pista
+C 0x8E2F la columna nueva
+C 0x8E31 su fila en la pista
+C 0x8E34 y la fila
+C 0x8E36 que rutina le toca
+C 0x8E3B el disco no se borra
+C 0x8E3F A cero, menos la orden
+C 0x8E43 su columna en la pista
+C 0x8E47 su fila en la pista
+L 0x8E4A fuera_ya_esta    Recupera HL
+L 0x8E4C posicion_y_paso_x    HL: donde esta, con fraccion; DE: lo que avanza
+C 0x8E4C su X
+C 0x8E4F la fraccion de X
+C 0x8E52 los puntos por cuadro
+C 0x8E55 su velocidad de lado, la fraccion
+L 0x8E59 posicion_y_paso_y    Lo mismo de arriba abajo
+C 0x8E59 la Y del cuerpo
+C 0x8E5C la fraccion de Y
+C 0x8E5F los puntos por cuadro
+C 0x8E62 su velocidad de alto, la fraccion
+L 0x8E66 vacia_ficha    A cero, menos la orden; y sus sprites fuera
+C 0x8E67 que sprites tiene
+C 0x8E6A la orden se conserva
+C 0x8E6B su orden
+C 0x8E6F la ficha de ahora, a salvo
+C 0x8E75 a cero
+C 0x8E77 31 bytes
+C 0x8E7A todos iguales
+C 0x8E7D su orden
+C 0x8E81 y sus sprites
+C 0x8E87 fuera de la pantalla
+C 0x8E8D un solo sprite: no tiene palo
+C 0x8E92 los copia
+C 0x8E94 y el palo
+C 0x8E97 que ficha se mira, de 0 a 6
+C 0x8E9A por 4
+C 0x8EA8 todos iguales
+L 0x8EAC sin_palo    Solo el cuerpo
+C 0x8EAC los copia
+L 0x8EAE vacia_ya_esta    Recupera HL
+L 0x8EB0 suma_goles    C goles al marcador que diga B
+C 0x8EB0 donde estamos: 0 partido, 1 portada, 2 demostracion
+C 0x8EB4 en la demostracion no cuentan
+C 0x8EB5 los goles del 1
+C 0x8EB8 bit 0 a cero: el 1
+C 0x8EBC los goles del 2
+L 0x8EBF suma_en_decimal    El marcador
+C 0x8EC0 en decimal, dos cifras
+C 0x8EC1 en decimal
+C 0x8EC4 lo que ha pasado: bits 0 y 1, gol; 6, icing; 7, disco parado
+L 0x8EC8 su_casilla    De puntos de la pantalla a casillas de la pista
+C 0x8EC8 en pantalla?
+C 0x8ECC fuera de la vista no
+C 0x8ECE la Y del cuerpo
+C 0x8ED1 entre ocho
+C 0x8ED4 entre ocho: de puntos a casillas
+C 0x8ED6 menos la fila del marcador
+C 0x8ED8 la fila de la camara
+C 0x8EDB mas la de la camara
+C 0x8EDC su fila en la pista
+C 0x8EDF su X
+C 0x8EE2 entre 8
+C 0x8EE5 entre ocho: de puntos a casillas
+C 0x8EE8 la columna de la camara
+C 0x8EEB mas la de la camara
+C 0x8EEC su columna en la pista
+L 0x8EF1 despliega    HL: lo comprimido; DE: la VRAM; BC, cuantos bytes salen
+L 0x8EF6 grupo    El byte de cuenta
+C 0x8EF7 bit 7: seguidos; si no, repetido
+C 0x8EFC el que se repite
+L 0x8EFD repite    El mismo byte
+C 0x8EFE los puertos del VDP, como los da la BIOS
+C 0x8F02 a la VRAM
+C 0x8F09 ya estan todos
+C 0x8F0B queda del grupo?
+L 0x8F0E otro_grupo    El siguiente
+L 0x8F11 seguidos    Tal cual
+C 0x8F11 cuantos seguidos
+L 0x8F13 uno_seguido    Uno
+C 0x8F14 el siguiente
+C 0x8F16 los puertos del VDP, como los da la BIOS
+C 0x8F1A a la VRAM
+C 0x8F20 ya estan todos
+C 0x8F21 queda del grupo?
+D 0x8F26 0x9200 hueco  730 bytes a FF
+F 0x8F26 16
+D 0x9200 0x9691 letras_titulo  Comprimido: 256 dibujos del titulo
+F 0x9200 16
+D 0x9691 0x9D61 letras_pista  Comprimido: 256 dibujos del partido
+F 0x9691 16
+D 0x9D61 0x9FE3 colores_titulo  Comprimido: sus colores
+F 0x9D61 16
+D 0x9FE3 0xA3C3 colores_pista  Comprimido: sus colores
+F 0x9FE3 16
+D 0xA3C3 0xAA44 dibujos_sprites  Comprimido: 64 sprites de 16 x 16
+F 0xA3C3 16
+D 0xAA44 0xB2C4 pista  32 filas de 68 caracteres
+F 0xAA44 34
+D 0xB2C4 0xB464 dibujos_pulidora  Trece sprites de 16 x 16: la pulidora y la tapa
+F 0xB2C4 16
+D 0xB464 0xB564 dibujos_portero_izquierdo  32 caracteres
+F 0xB464 8
+D 0xB564 0xB664 dibujos_portero_derecho  32 caracteres
+F 0xB564 8
+D 0xB664 0xB764 colores_portero_izquierdo  Sus colores
+F 0xB664 8
+D 0xB764 0xB864 colores_portero_derecho  Sus colores
+F 0xB764 8
+D 0xB864 0xBA14 resto_arbitro  27 caracteres y sus colores: tres figuras de 3 x 3 de un arbitro de pie, visto de frente (brazos abajo, uno levantado y el otro). No los apunta nadie
+F 0xB864 8
+D 0xBA14 0xC000 libre  1516 bytes a FF: lo que sobra
+F 0xBA14 16

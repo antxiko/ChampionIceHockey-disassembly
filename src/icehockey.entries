@@ -1,0 +1,95 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4010   # INIT
+0x41C4   # gancho H.KEYI: el JP que monta INIT en 0xFD9A
+0x6A2B   # vuelta que 0x6A17 mete en la pila antes del jp (hl)
+0x4AA6   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 0 de la tabla 0x4A92
+0x4AA7   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 1 de la tabla 0x4A92
+0x4B08   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 2 de la tabla 0x4A92
+0x4B29   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 3 de la tabla 0x4A92
+0x4B4A   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 4 de la tabla 0x4A92
+0x4B6B   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 5 de la tabla 0x4A92
+0x4B8C   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 6 de la tabla 0x4A92
+0x4BAD   # estado del jugador (IX+10), jp (hl) de 0x4A91: entrada 7 de la tabla 0x4A92
+0x60EB   # pantalla o letrero, jp (hl) de 0x60BE: entrada 0 de la tabla 0x60BF
+0x60EC   # pantalla o letrero, jp (hl) de 0x60BE: entrada 1 de la tabla 0x60BF
+0x60F7   # pantalla o letrero, jp (hl) de 0x60BE: entrada 2 de la tabla 0x60BF
+0x61CA   # pantalla o letrero, jp (hl) de 0x60BE: entrada 3 de la tabla 0x60BF
+0x636A   # pantalla o letrero, jp (hl) de 0x60BE: entrada 4 de la tabla 0x60BF
+0x63D5   # pantalla o letrero, jp (hl) de 0x60BE: entrada 5 de la tabla 0x60BF
+0x63DA   # pantalla o letrero, jp (hl) de 0x60BE: entrada 6 de la tabla 0x60BF
+0x63F8   # pantalla o letrero, jp (hl) de 0x60BE: entrada 7 de la tabla 0x60BF
+0x6431   # pantalla o letrero, jp (hl) de 0x60BE: entrada 8 de la tabla 0x60BF
+0x6456   # pantalla o letrero, jp (hl) de 0x60BE: entrada 9 de la tabla 0x60BF
+0x64B0   # pantalla o letrero, jp (hl) de 0x60BE: entrada 10 de la tabla 0x60BF
+0x64BE   # pantalla o letrero, jp (hl) de 0x60BE: entrada 11 de la tabla 0x60BF
+0x6509   # pantalla o letrero, jp (hl) de 0x60BE: entrada 12 de la tabla 0x60BF
+0x651C   # pantalla o letrero, jp (hl) de 0x60BE: entrada 14 de la tabla 0x60BF
+0x6592   # pantalla o letrero, jp (hl) de 0x60BE: entrada 15 de la tabla 0x60BF
+0x65BE   # pantalla o letrero, jp (hl) de 0x60BE: entrada 16 de la tabla 0x60BF
+0x65D5   # pantalla o letrero, jp (hl) de 0x60BE: entrada 17 de la tabla 0x60BF
+0x65E7   # pantalla o letrero, jp (hl) de 0x60BE: entrada 18 de la tabla 0x60BF
+0x65F3   # pantalla o letrero, jp (hl) de 0x60BE: entrada 19 de la tabla 0x60BF
+0x6612   # pantalla o letrero, jp (hl) de 0x60BE: entrada 20 de la tabla 0x60BF
+0x6647   # pantalla o letrero, jp (hl) de 0x60BE: entrada 21 de la tabla 0x60BF
+0x6B37   # paso de la pelea o descanso, jp (hl) de 0x6A18: entrada 0 de la tabla 0x6A19
+0x6A5C   # paso de la pelea o descanso, jp (hl) de 0x6A18: entrada 1 de la tabla 0x6A19
+0x6B5D   # paso de la pelea o descanso, jp (hl) de 0x6A18: entrada 2 de la tabla 0x6A19
+0x6B7D   # paso de la pelea o descanso, jp (hl) de 0x6A18: entrada 3 de la tabla 0x6A19
+0x6B9B   # paso de la pelea o descanso, jp (hl) de 0x6A18: entrada 5 de la tabla 0x6A19
+0x6D7D   # direccion del que lleva el disco, jp (hl) de 0x6D5C: entrada 0 de la tabla 0x6D5D
+0x6DAC   # direccion del que lleva el disco, jp (hl) de 0x6D5C: entrada 6 de la tabla 0x6D5D
+0x6DDB   # direccion del que lleva el disco, jp (hl) de 0x6D5C: entrada 9 de la tabla 0x6D5D
+0x6E09   # direccion del que lleva el disco, jp (hl) de 0x6D5C: entrada 10 de la tabla 0x6D5D
+0x7518   # nivel, jp (hl) de 0x7510: entrada 0 de la tabla 0x7511
+0x7543   # nivel, jp (hl) de 0x7510: entrada 1 de la tabla 0x7511
+0x757D   # nivel, jp (hl) de 0x7510: entrada 2 de la tabla 0x7511
+0x7600   # nivel, jp (hl) de 0x75F8: entrada 0 de la tabla 0x75F9
+0x765A   # nivel, jp (hl) de 0x75F8: entrada 1 de la tabla 0x75F9
+0x76B0   # nivel, jp (hl) de 0x75F8: entrada 2 de la tabla 0x75F9
+0x7149   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 0 de la tabla 0x70E9
+0x714A   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 1 de la tabla 0x70E9
+0x7159   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 2 de la tabla 0x70E9
+0x7168   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 3 de la tabla 0x70E9
+0x7177   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 4 de la tabla 0x70E9
+0x7186   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 5 de la tabla 0x70E9
+0x7198   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 6 de la tabla 0x70E9
+0x71A7   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 7 de la tabla 0x70E9
+0x71B9   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 8 de la tabla 0x70E9
+0x71CB   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 9 de la tabla 0x70E9
+0x71DA   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 10 de la tabla 0x70E9
+0x71E9   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 16 de la tabla 0x70E9
+0x722C   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 40 de la tabla 0x70E9
+0x7236   # orden del jugador llevado por el programa (IX+1E), jp (hl) de 0x70E8: entrada 41 de la tabla 0x70E9
+0x7954   # clase de sonido, jp (hl) de 0x790D: entrada 0 de la tabla 0x792C
+0x795C   # clase de sonido, jp (hl) de 0x790D: entrada 5 de la tabla 0x792C
+0x794A   # clase de sonido, jp (hl) de 0x790D: entrada 7 de la tabla 0x792C
+0x795F   # clase de sonido, jp (hl) de 0x790D: entrada 9 de la tabla 0x792C
+0x7963   # clase de sonido, jp (hl) de 0x790D: entrada 13 de la tabla 0x792C
+0x7BD1   # orden de la partitura, jp (hl) de 0x7BAE: entrada 0 de la tabla 0x7BB3
+0x7BD6   # orden de la partitura, jp (hl) de 0x7BAE: entrada 1 de la tabla 0x7BB3
+0x7C15   # orden de la partitura, jp (hl) de 0x7BAE: entrada 2 de la tabla 0x7BB3
+0x7BDB   # orden de la partitura, jp (hl) de 0x7BAE: entrada 3 de la tabla 0x7BB3
+0x7BE2   # orden de la partitura, jp (hl) de 0x7BAE: entrada 4 de la tabla 0x7BB3
+0x7BEC   # orden de la partitura, jp (hl) de 0x7BAE: entrada 5 de la tabla 0x7BB3
+0x7BF2   # orden de la partitura, jp (hl) de 0x7BAE: entrada 6 de la tabla 0x7BB3
+0x7BF8   # orden de la partitura, jp (hl) de 0x7BAE: entrada 7 de la tabla 0x7BB3
+0x7BFE   # orden de la partitura, jp (hl) de 0x7BAE: entrada 8 de la tabla 0x7BB3
+0x7C04   # orden de la partitura, jp (hl) de 0x7BAE: entrada 9 de la tabla 0x7BB3
+0x7C3E   # orden de la partitura, jp (hl) de 0x7BAE: entrada 10 de la tabla 0x7BB3
+0x7C59   # orden de la partitura, jp (hl) de 0x7BAE: entrada 11 de la tabla 0x7BB3
+0x7C6C   # orden de la partitura, jp (hl) de 0x7BAE: entrada 12 de la tabla 0x7BB3
+0x7BE7   # orden de la partitura, jp (hl) de 0x7BAE: entrada 13 de la tabla 0x7BB3
+0x7C0A   # orden de la partitura, jp (hl) de 0x7BAE: entrada 14 de la tabla 0x7BB3
+0x7BAF   # vuelta que 0x7B9F mete en la pila antes del jp (hl)
+0x7AF3   # dos instrucciones detras de un jr, a las que no llega nadie
+0x7556   # comprobacion saltada por el jr de 0x7554: no llega nadie
+0x7590   # comprobacion saltada por el jr de 0x758E: no llega nadie
+0x5249   # ret suelto detras de otro ret: no llega nadie
+0x53A9   # comparacion de la columna que no llama nadie
+0x7235   # ret detras de un jp: no llega nadie
+0x73F3   # rutina que no llama nadie
+0x742F   # rutina que no llama nadie
+0x7474   # rutina que no llama nadie
+0x7CD7   # otra copia de volumenes_a_cero, sin llamadas
+0x84F2   # direccion de la VRAM para leer: solo la llama 0x8561
+0x8561   # lee un byte de la VRAM: no la llama nadie
